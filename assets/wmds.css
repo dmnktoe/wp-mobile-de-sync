@@ -1189,10 +1189,6 @@
 	margin: 0 0 32px;
 }
 
-.wmds-scope .wmds-single__main--no-gallery {
-	grid-template-columns: minmax(0, 560px);
-}
-
 @media (max-width: 960px) {
 	.wmds-scope .wmds-single__main {
 		grid-template-columns: minmax(0, 1fr);
@@ -1212,6 +1208,10 @@
 	overflow: hidden;
 	border-radius: var(--wmds-radius);
 	background: var(--wmds-canvas);
+}
+
+.wmds-scope .wmds-gallery__main--empty {
+	aspect-ratio: 4 / 3;
 }
 
 .wmds-scope .wmds-gallery__main img {
@@ -1649,7 +1649,8 @@ html.wmds-lightbox-open {
 	display: none;
 }
 
-.wmds-scope .wmds-share__link {
+.wmds-scope a.wmds-share__link,
+.wmds-scope button.wmds-share__link {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -1657,7 +1658,7 @@ html.wmds-lightbox-open {
 	margin: 0;
 	padding: 0 12px;
 	border: 1px solid var(--wmds-line-strong);
-	border-radius: 999px;
+	border-radius: var(--wmds-radius-md);
 	background: var(--wmds-surface);
 	box-shadow: none;
 	color: inherit;
@@ -1671,8 +1672,10 @@ html.wmds-lightbox-open {
 	transition: border-color .15s ease;
 }
 
-.wmds-scope .wmds-share__link:hover,
-.wmds-scope .wmds-share__link:focus-visible {
+.wmds-scope a.wmds-share__link:hover,
+.wmds-scope button.wmds-share__link:hover,
+.wmds-scope a.wmds-share__link:focus-visible,
+.wmds-scope button.wmds-share__link:focus-visible {
 	border-color: var(--wmds-accent);
 	color: inherit;
 }
@@ -1896,6 +1899,13 @@ html.wmds-lightbox-open {
 	border-radius: var(--wmds-radius-md);
 	background: var(--wmds-canvas);
 	font-size: 15px;
+}
+
+.wmds-scope .wmds-section.wmds-similar {
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
 }
 
 .wmds-scope .wmds-similar .wmds-grid {
