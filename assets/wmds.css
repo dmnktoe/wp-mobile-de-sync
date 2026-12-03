@@ -1658,7 +1658,7 @@ html.wmds-lightbox-open {
 	margin: 0;
 	padding: 0 12px;
 	border: 1px solid var(--wmds-line-strong);
-	border-radius: var(--wmds-radius-md);
+	border-radius: var(--wmds-radius-md) !important;
 	background: var(--wmds-surface);
 	box-shadow: none;
 	color: inherit;
