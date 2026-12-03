@@ -16,6 +16,7 @@ while ( have_posts() ) :
 	$phone    = $vehicle->seller_phone();
 	$email    = $vehicle->seller_email();
 	$sticker  = $vehicle->emission_sticker_url();
+	$energy   = $vehicle->energy();
 	$subtitle = array_filter(
 		array(
 			$vehicle->get( 'category' ),
@@ -81,6 +82,17 @@ while ( have_posts() ) :
 				</dl>
 			<?php endif; ?>
 
+			<?php if ( $energy->summary() ) : ?>
+				<dl class="wmds-energy-summary">
+					<?php foreach ( $energy->summary() as $row ) : ?>
+						<div>
+							<dt><?php echo esc_html( $row['label'] ); ?></dt>
+							<dd><?php echo esc_html( $row['value'] ); ?></dd>
+						</div>
+					<?php endforeach; ?>
+				</dl>
+			<?php endif; ?>
+
 			<?php if ( $vehicle->inspection() || '' !== $sticker ) : ?>
 				<div class="wmds-summary__badges">
 					<?php if ( '' !== $sticker ) : ?>
@@ -122,6 +134,12 @@ while ( have_posts() ) :
 			<?php if ( $vehicle->seller() ) : ?>
 				<p class="wmds-summary__seller"><?php echo esc_html( $vehicle->seller() ); ?></p>
 			<?php endif; ?>
+
+			<?php
+			if ( WMDS_Settings::flag( 'share_enabled' ) ) {
+				WMDS_Templates::render( 'parts/share-buttons.php', array( 'vehicle_id' => get_the_ID() ) );
+			}
+			?>
 		</aside>
 	</div>
 
@@ -134,7 +152,7 @@ while ( have_posts() ) :
 		</section>
 	<?php endif; ?>
 
-	<?php $specs = $vehicle->specifications(); ?>
+	<?php $specs = $vehicle->specifications( false ); ?>
 	<?php if ( $specs ) : ?>
 		<section class="wmds-section wmds-specs">
 			<h2 class="wmds-section__title"><?php esc_html_e( 'Specifications', 'wp-mobile-de-sync' ); ?></h2>
@@ -155,6 +173,8 @@ while ( have_posts() ) :
 			</div>
 		</section>
 	<?php endif; ?>
+
+	<?php WMDS_Templates::render( 'parts/vehicle-energy.php', array( 'vehicle_id' => get_the_ID() ) ); ?>
 
 	<?php $features = $vehicle->features(); ?>
 	<?php if ( $features ) : ?>
@@ -180,7 +200,7 @@ while ( have_posts() ) :
 	}
 	?>
 
-	<?php if ( $vehicle->has( 'emissionFuelConsumption_Combined' ) || $vehicle->has( 'emissionFuelConsumption_CO2' ) ) : ?>
+	<?php if ( $energy->has_values() ) : ?>
 		<footer class="wmds-legal">
 			<p>
 				<?php

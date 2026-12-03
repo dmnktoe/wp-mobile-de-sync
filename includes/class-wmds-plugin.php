@@ -45,6 +45,7 @@ class WMDS_Plugin {
 		WMDS_Lead_Form::init();
 		WMDS_Challenge::init();
 		WMDS_Seo::init();
+		WMDS_Merchant::init();
 		WMDS_Smtp::init();
 
 		add_action( 'plugins_loaded', array( 'WMDS_Cf7', 'init' ) );

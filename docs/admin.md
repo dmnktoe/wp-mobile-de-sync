@@ -27,9 +27,9 @@ surface reads it from the same place, so they cannot contradict each other:
 | Tab | Holds |
 |---|---|
 | **Overview** | the status, the getting-started checklist, *Sync now* with live progress, the newest enquiries and log entries — the page it opens on |
-| **Settings** | credentials and which inventory, interval and label language, the address on the site, similar vehicles, notifications about problems |
+| **Settings** | credentials and which inventory, interval and label language, the address on the site, similar vehicles, share buttons, notifications about problems |
 | **Enquiries** | the form on a vehicle page, its recipients and privacy notice, mail delivery and the test mail |
-| **Embedding** | blocks, shortcodes and widgets; Contact Form 7 and FacetWP |
+| **Embedding** | blocks, shortcodes and widgets; Contact Form 7, FacetWP and the [Google vehicle ads](website.md#google-vehicle-ads) feed with its checklist |
 | **Tools & system** | the connection test, maintenance, the log, the server requirements, version and help |
 
 *Sync now* drives one batch per request and shows real progress instead of a

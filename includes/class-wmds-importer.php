@@ -12,6 +12,7 @@ class WMDS_Importer {
 
 	const OPT_LAST_RUN  = 'wmds_last_run';
 	const OPT_WATERMARK = 'wmds_watermark';
+	const OPT_MAPPING   = 'wmds_mapping_version';
 
 	const LOCK          = 'wmds_import_lock';
 	const LOCK_TTL      = 900;
@@ -58,6 +59,10 @@ class WMDS_Importer {
 
 		self::touch_lock();
 		self::guard_lock();
+
+		if ( self::mapping_changed() ) {
+			$args['force'] = true;
+		}
 
 		if ( ! empty( $args['full'] ) || ! empty( $args['force'] ) ) {
 			delete_option( self::OPT_WATERMARK );
@@ -354,6 +359,23 @@ class WMDS_Importer {
 		if ( '' !== $next ) {
 			update_option( self::OPT_WATERMARK, $next, false );
 		}
+	}
+
+	/** @return bool */
+	private static function mapping_changed() {
+		$stored = (int) get_option( self::OPT_MAPPING, 0 );
+
+		if ( WMDS_Json_Mapper::VERSION === $stored ) {
+			return false;
+		}
+
+		update_option( self::OPT_MAPPING, WMDS_Json_Mapper::VERSION, false );
+
+		if ( $stored > 0 || false !== get_option( self::OPT_WATERMARK, false ) ) {
+			WMDS_Log::write( __( 'The plugin now reads more fields from mobile.de. This run reads every vehicle again.', 'wp-mobile-de-sync' ) );
+		}
+
+		return true;
 	}
 
 	/**

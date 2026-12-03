@@ -42,6 +42,8 @@ $wmds_facts = $vehicle->facts();
 
 unset( $wmds_facts['registration'] );
 
+$wmds_energy = $vehicle->energy()->summary_line();
+
 $wmds_meta = trim( $vehicle->get( 'category' ) . ' · ' . $vehicle->first_registration(), ' ·' );
 ?>
 <li class="wmds-card">
@@ -90,6 +92,10 @@ $wmds_meta = trim( $vehicle->get( 'category' ) . ' · ' . $vehicle->first_regist
 						</li>
 					<?php endforeach; ?>
 				</ul>
+			<?php endif; ?>
+
+			<?php if ( '' !== $wmds_energy ) : ?>
+				<p class="wmds-card__energy"><?php echo esc_html( $wmds_energy ); ?></p>
 			<?php endif; ?>
 
 			<div class="wmds-card__footer">

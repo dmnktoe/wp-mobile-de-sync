@@ -43,9 +43,12 @@ shortcodes — and works with any theme, including block themes.
 
 **A website that is ready**
 - Vehicle overview at `/fahrzeuge/` with search, dropdowns, checkboxes and range sliders — counts per option, filters in the URL, no FacetWP needed.
-- Detail page with gallery, key facts, equipment, emission sticker, manufacturer logo and **similar vehicles**.
+- Detail page with a **full-screen gallery** (thumbnails, keys, swipe), key facts, equipment, emission sticker, manufacturer logo and **similar vehicles**.
+- Consumption, CO₂ class and costs as the **Pkw-EnVKV** asks since 2024 — WLTP phases, electric cars and plug-in hybrids included.
+- **Share buttons** for WhatsApp, Facebook, e-mail and copying the link — plain links, no tracking.
 - The address of a removed vehicle leads to the overview with a note instead of "page not found".
 - `Car` / `Offer` structured data, Open Graph and Twitter cards.
+- A **Google vehicle ads** feed for Merchant Center, with a checklist of what each vehicle is missing.
 - Every template can be overridden in the theme; colours and radii are CSS custom properties.
 
 **Enquiries that do not get lost**

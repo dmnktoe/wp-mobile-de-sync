@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class WMDS_Tab_Embed {
 	/** @return string[] */
 	public static function fields() {
-		return array( 'cf7_store', 'cf7_copy_seller', 'facetwp_reindex' );
+		return array( 'cf7_store', 'cf7_copy_seller', 'facetwp_reindex', 'merchant_enabled', 'merchant_store_code' );
 	}
 
 	public static function render() {
@@ -15,8 +15,13 @@ class WMDS_Tab_Embed {
 		WMDS_Admin_Ui::form_open( 'embed' );
 		self::contact_form_7();
 		self::facetwp();
+		self::merchant();
 		submit_button( __( 'Save', 'wp-mobile-de-sync' ) );
 		echo '</form>';
+
+		if ( WMDS_Merchant::enabled() ) {
+			self::merchant_report();
+		}
 	}
 
 	private static function usage() {
@@ -310,6 +315,126 @@ class WMDS_Tab_Embed {
 					</td>
 				</tr>
 			</table>
+		</div>
+		<?php
+	}
+	private static function merchant() {
+		?>
+		<div class="wmds-card" id="wmds-merchant">
+			<h2><?php esc_html_e( 'Google vehicle ads', 'wp-mobile-de-sync' ); ?></h2>
+			<p class="description">
+				<?php esc_html_e( 'A feed of the inventory for Google Merchant Center, the basis for vehicle ads with picture, price and location in Google Search. The feed lists passenger cars only and refreshes itself whenever the sync changes a vehicle.', 'wp-mobile-de-sync' ); ?>
+			</p>
+			<p class="description">
+				<?php esc_html_e( 'In Germany and the rest of Europe, vehicle ads are in an open beta: Google enables them for a Merchant Center account on request. The dealership needs a Google Business Profile, whose store code goes below.', 'wp-mobile-de-sync' ); ?>
+			</p>
+
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Feed', 'wp-mobile-de-sync' ); ?></th>
+					<td>
+						<label>
+							<input type="checkbox" name="wmds_merchant_enabled" value="yes"
+								<?php checked( WMDS_Merchant::enabled() ); ?>>
+							<?php esc_html_e( 'Provide the vehicle ads feed', 'wp-mobile-de-sync' ); ?>
+						</label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="wmds_merchant_store_code"><?php esc_html_e( 'Store code', 'wp-mobile-de-sync' ); ?></label></th>
+					<td>
+						<input name="wmds_merchant_store_code" id="wmds_merchant_store_code" type="text" class="regular-text code"
+							value="<?php echo esc_attr( WMDS_Merchant::store_code() ); ?>">
+						<p class="description">
+							<?php esc_html_e( 'The store code of the dealership in its Google Business Profile, exactly as written there (letters are case-sensitive).', 'wp-mobile-de-sync' ); ?>
+						</p>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<?php
+	}
+
+	private static function merchant_report() {
+		$report = WMDS_Merchant::report();
+		?>
+		<div class="wmds-card">
+			<h2><?php esc_html_e( 'Vehicle ads feed', 'wp-mobile-de-sync' ); ?></h2>
+
+			<p>
+				<label for="wmds-merchant-url"><strong><?php esc_html_e( 'Feed address for Merchant Center', 'wp-mobile-de-sync' ); ?></strong></label><br>
+				<input id="wmds-merchant-url" type="text" class="large-text code" readonly
+					value="<?php echo esc_attr( WMDS_Merchant::url() ); ?>">
+			</p>
+			<p class="description">
+				<?php esc_html_e( 'Add a primary data source for vehicle ads in Merchant Center and let it fetch this address daily. The address carries a key because the feed lists vehicle identification numbers; keep it to Merchant Center.', 'wp-mobile-de-sync' ); ?>
+			</p>
+
+			<?php if ( '' === WMDS_Merchant::store_code() ) : ?>
+				<div class="notice notice-warning inline">
+					<p><?php esc_html_e( 'No store code yet: Google refuses vehicles that do not name the dealership they stand at.', 'wp-mobile-de-sync' ); ?></p>
+				</div>
+			<?php endif; ?>
+
+			<p>
+				<?php
+				echo esc_html(
+					sprintf(
+						/* translators: 1: vehicles in the feed, 2: vehicles left out. */
+						__( '%1$d vehicles in the feed, %2$d left out.', 'wp-mobile-de-sync' ),
+						$report['listed'],
+						$report['left_out']
+					)
+				);
+				?>
+			</p>
+
+			<?php if ( $report['vehicles'] ) : ?>
+				<h3><?php esc_html_e( 'Checklist', 'wp-mobile-de-sync' ); ?></h3>
+				<table class="widefat striped wmds-table">
+					<thead>
+						<tr>
+							<th scope="col"><?php esc_html_e( 'Vehicle', 'wp-mobile-de-sync' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'In the feed', 'wp-mobile-de-sync' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'What is missing', 'wp-mobile-de-sync' ); ?></th>
+						</tr>
+					</thead>
+					<tbody>
+						<?php foreach ( $report['vehicles'] as $item ) : ?>
+							<tr>
+								<td><a href="<?php echo esc_url( (string) get_edit_post_link( $item['post_id'] ) ); ?>"><?php echo esc_html( $item['title'] ); ?></a></td>
+								<td><?php echo $item['listed'] ? esc_html__( 'Yes', 'wp-mobile-de-sync' ) : esc_html__( 'No', 'wp-mobile-de-sync' ); ?></td>
+								<td>
+									<ul class="wmds-merchant-problems">
+										<?php foreach ( $item['problems'] as $problem ) : ?>
+											<li class="<?php echo $problem['blocking'] ? 'wmds-merchant-problem--blocking' : 'wmds-merchant-problem--hint'; ?>">
+												<?php echo esc_html( $problem['label'] ); ?>
+											</li>
+										<?php endforeach; ?>
+									</ul>
+								</td>
+							</tr>
+						<?php endforeach; ?>
+					</tbody>
+				</table>
+				<p class="description">
+					<?php esc_html_e( 'A vehicle without picture, price, make, model, year, mileage or colour is left out of the feed. The rest is listed and Merchant Center decides; what it rejects it names under Products → Needs attention.', 'wp-mobile-de-sync' ); ?>
+				</p>
+			<?php elseif ( $report['listed'] ) : ?>
+				<p class="wmds-requirement-ok"><?php esc_html_e( 'Every vehicle has what the feed needs.', 'wp-mobile-de-sync' ); ?></p>
+			<?php endif; ?>
+
+			<p>
+				<?php
+				WMDS_Admin_Ui::action_button(
+					'merchant-key',
+					__( 'New feed address', 'wp-mobile-de-sync' ),
+					'secondary',
+					__( 'The current address stops working and Merchant Center needs the new one. Continue?', 'wp-mobile-de-sync' ),
+					'embed'
+				);
+				?>
+			</p>
 		</div>
 		<?php
 	}

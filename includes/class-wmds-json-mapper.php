@@ -4,6 +4,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class WMDS_Json_Mapper {
+	const VERSION = 2;
+
 	/** @var array<string, array> */
 	private static $features = array(
 		'ABS'                       => array(
@@ -129,6 +131,7 @@ class WMDS_Json_Mapper {
 		'accidentDamaged',
 		'commercial',
 		'damageUnrepaired',
+		'envkvCompliant',
 		'metallic',
 		'newHuAu',
 		'roadworthy',
@@ -166,6 +169,7 @@ class WMDS_Json_Mapper {
 			$this->emission_meta( $ad, $class ),
 			$this->equipment_meta( $ad, $class ),
 			$this->consumption_meta( $ad ),
+			$this->cost_meta( $ad ),
 			$this->availability_meta( $ad ),
 			array(
 				'vehicleListingID' => $ad_id,
@@ -220,8 +224,10 @@ class WMDS_Json_Mapper {
 			'class'         => self::vehicle_class_label( $class ),
 			'class_key'     => $class,
 			'category'      => $this->label( 'category', $this->str( $ad, 'category' ), $class ),
+			'category_key'  => $this->str( $ad, 'category' ),
 			'condition'     => $this->label( 'condition', $condition, $class ),
 			'condition_key' => $condition,
+			'vin'           => strtoupper( $this->str( $ad, 'vin' ) ),
 		);
 	}
 
@@ -265,6 +271,7 @@ class WMDS_Json_Mapper {
 			'length'         => $this->str( $ad, 'length' ),
 			'countryVersion' => $this->label( 'countryVersion', $this->str( $ad, 'countryVersion' ), $class ),
 			'fuel'           => $this->label( 'fuel', $this->str( $ad, 'fuel' ), $class ),
+			'fuel_key'       => $this->str( $ad, 'fuel' ),
 			'gearbox'        => $this->label( 'gearbox', $this->str( $ad, 'gearbox' ), $class ),
 			'door_count'     => $this->label( 'doors', $this->str( $ad, 'doors' ), $class ),
 		);
@@ -318,6 +325,7 @@ class WMDS_Json_Mapper {
 
 		return array(
 			'emissionClass'       => $this->label( 'emissionClass', $this->str( $ad, 'emissionClass' ), $class ),
+			'emissionClass_key'   => $this->str( $ad, 'emissionClass' ),
 			'emissionSticker'     => $this->label( 'emissionSticker', $sticker, $class ),
 			'emissionSticker_key' => $sticker,
 		);
@@ -341,15 +349,106 @@ class WMDS_Json_Mapper {
 	 * @return array<string, string>
 	 */
 	private function consumption_meta( array $ad ) {
-		$fuel = self::dig( $ad, array( 'consumptions', 'fuel' ) );
+		$fuel     = self::dig( $ad, array( 'consumptions', 'fuel' ) );
+		$power    = self::dig( $ad, array( 'consumptions', 'power' ) );
+		$weighted = self::dig( $ad, array( 'consumptions' ) );
+		$wltp     = self::dig( $ad, array( 'wltpValues' ) );
+		$combined = self::dig( $ad, array( 'emissions', 'combined' ) );
+		$empty    = self::dig( $ad, array( 'emissions', 'discharged' ) );
+		$electric = 'ELECTRICITY' === $this->str( $ad, 'fuel' );
+		$legacy   = $this->str( $ad, 'consumptionCombined' );
+
+		$fuel_combined  = array( $this->str( $fuel, 'combined' ), $this->str( $wltp, 'consumptionFuelCombined' ), $electric ? '' : $legacy );
+		$power_combined = array( $this->str( $power, 'combined' ), $this->str( $wltp, 'consumptionPowerCombined' ), $this->str( $ad, 'consumptionPowerCombined' ), $electric ? $legacy : '' );
+		$co2            = array( $this->str( $combined, 'co2' ), $this->str( $wltp, 'co2EmissionCombinedWeighted' ), $this->str( $wltp, 'co2EmissionCombined' ), $this->str( $ad, 'co2' ) );
 
 		return array(
-			'emissionFuelConsumption_Combined' => $this->str( $fuel, 'combined' ),
+			'consumption_unit'                 => $this->consumption_unit( $ad ),
+			'emissionFuelConsumption_Combined' => $this->first( $fuel_combined ),
 			'emissionFuelConsumption_Inner'    => $this->str( $fuel, 'city' ),
+			'emissionFuelConsumption_Suburban' => $this->str( $fuel, 'suburban' ),
+			'emissionFuelConsumption_Rural'    => $this->str( $fuel, 'rural' ),
 			'emissionFuelConsumption_Outer'    => $this->str( $fuel, 'highway' ),
-			'combinedPowerConsumption'         => $this->str( self::dig( $ad, array( 'consumptions', 'power' ) ), 'combined' ),
-			'emissionFuelConsumption_CO2'      => $this->str( self::dig( $ad, array( 'emissions', 'combined' ) ), 'co2' ),
+			'combinedPowerConsumption'         => $this->first( $power_combined ),
+			'powerConsumption_City'            => $this->str( $power, 'city' ),
+			'powerConsumption_Suburban'        => $this->str( $power, 'suburban' ),
+			'powerConsumption_Rural'           => $this->str( $power, 'rural' ),
+			'powerConsumption_Highway'         => $this->str( $power, 'highway' ),
+			'weightedFuelConsumption'          => $this->first( array( $this->str( $weighted, 'weightedCombinedFuel' ), $this->str( $wltp, 'consumptionFuelCombinedWeighted' ) ) ),
+			'weightedPowerConsumption'         => $this->first( array( $this->str( $weighted, 'weightedCombinedPower' ), $this->str( $wltp, 'consumptionPowerCombinedWeighted' ) ) ),
+			'emissionFuelConsumption_CO2'      => $this->first( $co2 ),
+			'co2Class'                         => strtoupper( $this->str( $combined, 'co2Class' ) ),
+			'emissionDischarged_CO2'           => $this->str( $empty, 'co2' ),
+			'co2Class_discharged'              => strtoupper( $this->str( $empty, 'co2Class' ) ),
+			'electricRange'                    => $this->first( array( $this->str( $wltp, 'electricRange' ), $this->str( $ad, 'range' ) ) ),
+			'electricRangeEaer'                => $this->str( $ad, 'equivalentAllElectricRange' ),
+			'batteryCapacity'                  => $this->str( $ad, 'batteryCapacity' ),
+			'plugInHybrid'                     => ! empty( $ad['hybridPlugin'] ) ? 'true' : '',
 		);
+	}
+
+	/**
+	 * @param array $ad
+	 * @return string
+	 */
+	private function consumption_unit( array $ad ) {
+		$units = array( 'LITER', 'KILOGRAMM', 'CUBIC_METER', 'KILOWATT_HOUR' );
+		$given = strtoupper( $this->str( $ad, 'consumptionUnit' ) );
+
+		if ( in_array( $given, $units, true ) ) {
+			return $given;
+		}
+
+		switch ( $this->str( $ad, 'fuel' ) ) {
+			case 'CNG':
+			case 'HYDROGENIUM':
+				return 'KILOGRAMM';
+			case 'ELECTRICITY':
+				return 'KILOWATT_HOUR';
+			default:
+				return 'LITER';
+		}
+	}
+
+	/**
+	 * @param array $ad
+	 * @return array<string, string>
+	 */
+	private function cost_meta( array $ad ) {
+		$model = self::dig( $ad, array( 'costModel' ) );
+		$frame = self::dig( $model, array( 'timeFrame' ) );
+		$meta  = array(
+			'energyCosts'     => $this->str( $model, 'consumptionCosts' ),
+			'fuelPrice'       => $this->str( $model, 'fuelPrice' ),
+			'powerPrice'      => $this->str( $model, 'powerPrice' ),
+			'energyPriceYear' => $this->str( $model, 'consumptionPriceYear' ),
+			'vehicleTax'      => $this->str( $model, 'tax' ),
+			'co2Costs_from'   => $this->str( $frame, 'from' ),
+			'co2Costs_till'   => $this->str( $frame, 'till' ),
+		);
+
+		foreach ( array( 'low', 'middle', 'high' ) as $level ) {
+			$cost = self::dig( $model, array( 'co2Costs', $level ) );
+
+			$meta[ 'co2Costs_' . $level ] = $this->str( $cost, 'accumulated' );
+			$meta[ 'co2Price_' . $level ] = $this->str( $cost, 'basePrice' );
+		}
+
+		return $meta;
+	}
+
+	/**
+	 * @param string[] $values
+	 * @return string
+	 */
+	private function first( array $values ) {
+		foreach ( $values as $value ) {
+			if ( '' !== (string) $value ) {
+				return (string) $value;
+			}
+		}
+
+		return '';
 	}
 
 	/**

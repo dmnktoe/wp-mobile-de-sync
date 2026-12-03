@@ -34,6 +34,7 @@ class WMDS_Admin_Actions {
 			'check-update' => array( __CLASS__, 'do_check_update' ),
 			'test-mail'    => array( __CLASS__, 'do_test_mail' ),
 			'clean-images' => array( __CLASS__, 'do_clean_images' ),
+			'merchant-key' => array( __CLASS__, 'do_merchant_key' ),
 		);
 
 		if ( isset( $handlers[ $action ] ) ) {
@@ -74,6 +75,7 @@ class WMDS_Admin_Actions {
 			'unlock'       => 'tools',
 			'clean-images' => 'tools',
 			'test-mail'    => 'enquiries',
+			'merchant-key' => 'embed',
 		);
 
 		$tab = isset( $tabs[ $action ] ) ? $tabs[ $action ] : '';
@@ -322,6 +324,13 @@ class WMDS_Admin_Actions {
 				$deleted
 			)
 		);
+	}
+
+	private static function do_merchant_key() {
+		WMDS_Settings::update( array( 'merchant_key' => '' ) );
+		WMDS_Merchant::key();
+
+		WMDS_Admin_Notices::notice( 'success', __( 'The feed has a new address. Enter it in Merchant Center; the old one no longer works.', 'wp-mobile-de-sync' ) );
 	}
 
 	private static function do_clear_log() {

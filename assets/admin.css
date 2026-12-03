@@ -707,3 +707,19 @@
 	gap: 8px;
 	margin-top: 16px;
 }
+
+.wmds-merchant-problems {
+	margin: 0;
+}
+
+.wmds-merchant-problems li {
+	margin: 0 0 2px;
+}
+
+.wmds-merchant-problem--blocking {
+	color: #b32d2e;
+}
+
+.wmds-merchant-problem--hint {
+	color: #646970;
+}
