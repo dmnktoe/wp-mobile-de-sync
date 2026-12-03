@@ -33,10 +33,11 @@ $wmds_notes   = $wmds_energy->cost_notes();
 						</figcaption>
 						<ol class="wmds-co2__scale">
 							<?php foreach ( WMDS_Energy::scale() as $wmds_step ) : ?>
-								<li class="wmds-co2__step wmds-co2__step--<?php echo esc_attr( strtolower( $wmds_step ) ); ?><?php echo $wmds_step === $wmds_class['class'] ? ' is-current' : ''; ?>"
-									<?php echo $wmds_step === $wmds_class['class'] ? 'aria-current="true"' : ''; ?>>
+								<?php $wmds_current = $wmds_step === $wmds_class['class']; ?>
+								<li class="wmds-co2__step wmds-co2__step--<?php echo esc_attr( strtolower( $wmds_step ) ); ?><?php echo $wmds_current ? ' is-current' : ''; ?>"
+									<?php echo $wmds_current ? 'aria-current="true"' : ''; ?>>
 									<span class="wmds-co2__bar"><?php echo esc_html( $wmds_step ); ?></span>
-									<?php if ( $wmds_step === $wmds_class['class'] ) : ?>
+									<?php if ( $wmds_current ) : ?>
 										<span class="wmds-co2__marker"><?php echo esc_html( $wmds_step ); ?></span>
 									<?php endif; ?>
 								</li>

@@ -180,9 +180,7 @@
 				buttons[ position ].classList.toggle( 'is-current', position === this.current );
 				buttons[ position ].setAttribute( 'aria-current', position === this.current ? 'true' : 'false' );
 			}
-			if ( buttons[ this.current ].scrollIntoView ) {
-				buttons[ this.current ].scrollIntoView( { block: 'nearest', inline: 'nearest' } );
-			}
+			buttons[ this.current ].scrollIntoView( { block: 'nearest', inline: 'nearest' } );
 		}
 
 		if ( count > 1 ) {
@@ -209,10 +207,9 @@
 		document.documentElement.classList.remove( 'wmds-lightbox-open' );
 		document.removeEventListener( 'keydown', this.keydown );
 
-		if ( this.onClose ) {
-			this.onClose( this.current );
-		}
-		if ( this.opener && this.opener.focus ) {
+		this.onClose( this.current );
+
+		if ( this.opener ) {
 			this.opener.focus();
 		}
 	};
@@ -222,7 +219,7 @@
 		var first;
 		var last;
 
-		if ( 'Escape' === event.key || 'Esc' === event.key ) {
+		if ( 'Escape' === event.key ) {
 			event.preventDefault();
 			this.hide();
 		} else if ( 'ArrowLeft' === event.key && this.slides.length > 1 ) {
@@ -400,10 +397,6 @@
 		var timer;
 
 		function say( text ) {
-			if ( ! status ) {
-				return;
-			}
-
 			status.textContent = text;
 			window.clearTimeout( timer );
 			timer = window.setTimeout( function () {
@@ -411,44 +404,14 @@
 			}, 4000 );
 		}
 
-		function fallback() {
-			var field = document.createElement( 'textarea' );
-			var done = false;
-
-			field.value = url;
-			field.setAttribute( 'readonly', '' );
-			field.style.position = 'fixed';
-			field.style.opacity = '0';
-			document.body.appendChild( field );
-			field.select();
-
-			try {
-				done = document.execCommand( 'copy' );
-			} catch ( error ) {
-				done = false;
-			}
-
-			document.body.removeChild( field );
-
-			return done;
-		}
-
-		if ( copy ) {
+		if ( copy && navigator.clipboard && window.isSecureContext ) {
 			copy.parentNode.hidden = false;
 			copy.addEventListener( 'click', function () {
-				var copied = copy.getAttribute( 'data-copied' );
-				var failed = copy.getAttribute( 'data-failed' );
-
-				if ( navigator.clipboard && window.isSecureContext ) {
-					navigator.clipboard.writeText( url ).then( function () {
-						say( copied );
-					}, function () {
-						say( fallback() ? copied : failed );
-					} );
-					return;
-				}
-
-				say( fallback() ? copied : failed );
+				navigator.clipboard.writeText( url ).then( function () {
+					say( copy.getAttribute( 'data-copied' ) );
+				}, function () {
+					say( copy.getAttribute( 'data-failed' ) );
+				} );
 			} );
 		}
 

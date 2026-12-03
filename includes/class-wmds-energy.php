@@ -40,10 +40,6 @@ class WMDS_Energy {
 			return self::PLUG_IN;
 		}
 
-		if ( '' === $fuel && $this->vehicle->has( 'combinedPowerConsumption' ) && ! $this->vehicle->has( 'emissionFuelConsumption_Combined' ) ) {
-			return self::ELECTRIC;
-		}
-
 		return self::FUEL;
 	}
 
@@ -59,8 +55,6 @@ class WMDS_Energy {
 				return __( 'kg/100 km', 'wp-mobile-de-sync' );
 			case 'CUBIC_METER':
 				return __( 'm³/100 km', 'wp-mobile-de-sync' );
-			case 'KILOWATT_HOUR':
-				return __( 'kWh/100 km', 'wp-mobile-de-sync' );
 			default:
 				return __( 'l/100 km', 'wp-mobile-de-sync' );
 		}
@@ -111,11 +105,9 @@ class WMDS_Energy {
 
 	/** @return array<string, array{label:string,value:string}> */
 	public function summary() {
-		$wanted = array( 'consumption', 'weighted', 'power', 'co2', 'class', 'class_discharged' );
-
-		if ( self::PLUG_IN === $this->kind() ) {
-			$wanted = array( 'weighted', 'co2', 'class', 'consumption', 'class_discharged' );
-		}
+		$wanted = self::PLUG_IN === $this->kind()
+			? array( 'weighted', 'co2', 'class', 'consumption', 'class_discharged' )
+			: array( 'consumption', 'power', 'co2', 'class' );
 
 		$values = $this->values();
 		$out    = array();
@@ -331,9 +323,10 @@ class WMDS_Energy {
 		}
 
 		if ( null === $decimals ) {
-			$normal   = str_replace( ',', '.', trim( (string) $raw ) );
-			$dot      = strpos( $normal, '.' );
-			$decimals = ( false === $dot || is_int( $number ) ) ? 0 : min( 2, strlen( rtrim( substr( $normal, $dot + 1 ), '0' ) ) );
+			$decimals = 0;
+			while ( $decimals < 2 && abs( round( $number, $decimals ) - $number ) > 1e-9 ) {
+				++$decimals;
+			}
 		}
 
 		return number_format_i18n( $number, $decimals );

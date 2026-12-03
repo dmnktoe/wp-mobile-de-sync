@@ -364,7 +364,7 @@ class WMDS_Tab_Embed {
 			<p>
 				<label for="wmds-merchant-url"><strong><?php esc_html_e( 'Feed address for Merchant Center', 'wp-mobile-de-sync' ); ?></strong></label><br>
 				<input id="wmds-merchant-url" type="text" class="large-text code" readonly
-					value="<?php echo esc_attr( WMDS_Merchant::url() ); ?>" onfocus="this.select();">
+					value="<?php echo esc_attr( WMDS_Merchant::url() ); ?>">
 			</p>
 			<p class="description">
 				<?php esc_html_e( 'Add a primary data source for vehicle ads in Merchant Center and let it fetch this address daily. The address carries a key because the feed lists vehicle identification numbers; keep it to Merchant Center.', 'wp-mobile-de-sync' ); ?>

@@ -137,9 +137,6 @@ wmds_assert(
 );
 wmds_assert( 'no fuel consumption is invented', false, isset( $electric->values()['consumption'] ) );
 
-$legacy = wmds_energy_with( array( 'combinedPowerConsumption' => '15' ) );
-wmds_assert( 'a vehicle stored before the fuel key was kept is still recognised', WMDS_Energy::ELECTRIC, $legacy->kind() );
-
 wmds_section( 'A plug-in hybrid: weighted values and the discharged battery' );
 
 $hybrid = wmds_energy_with(
