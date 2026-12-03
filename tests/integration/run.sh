@@ -208,6 +208,10 @@ fetch "a filter that matches nothing" "/?post_type=fahrzeuge&wmds_q=zzzzzz" 'wmd
 fetch "the filter form keeps the query string of its action" "/?post_type=fahrzeuge" 'name="post_type" value="fahrzeuge"'
 fetch "a vehicle" "/?fahrzeuge=$vehicle" 'wmds-single'
 fetch "a vehicle carries its enquiry form" "/?fahrzeuge=$vehicle" 'wmds-enquiry__form'
+fetch "a vehicle offers sharing" "/?fahrzeuge=$vehicle" 'data-wmds-share'
+bare=$(wpcli post create --post_type=fahrzeuge --post_status=publish --post_title="Without pictures" --porcelain)
+fetch "a vehicle without pictures keeps the place of the gallery" "/?post_type=fahrzeuge&p=$bare" 'wmds-gallery__main--empty'
+wpcli post delete "$bare" --force > /dev/null
 fetch "the shortcodes and blocks on a page" "/?page_id=$page_id" 'wmds-facets'
 fetch "the list on that page" "/?page_id=$page_id" 'wmds-grid--shortcode'
 fetch "its second page" "/?page_id=$page_id&paged=2" 'class="wmds-card"'

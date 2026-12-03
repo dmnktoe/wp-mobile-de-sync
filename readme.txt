@@ -4,7 +4,7 @@ Tags: mobile.de, vehicles, dealership, facetwp, contact form 7
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.0
-Stable tag: 2.7.0
+Stable tag: 2.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,11 @@ Pkw-EnVKV, so the bundled German catalogue carries the statutory wording rather
 than a translation of the English source.
 
 == Changelog ==
+
+= 2.7.1 =
+* Fixed: without pictures, a placeholder keeps the price box on the right.
+* Fixed: share buttons have the same corners as the other buttons.
+* Fixed: similar vehicles are no longer a card around cards.
 
 = 2.7.0 =
 * Added: consumption, emissions, CO2 class and costs on the vehicle page as the

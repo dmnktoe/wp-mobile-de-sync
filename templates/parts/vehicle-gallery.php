@@ -33,6 +33,12 @@ if ( ! $wmds_images ) :
 				<?php the_post_thumbnail( 'large' ); ?>
 			</div>
 		</div>
+	<?php else : ?>
+		<div class="wmds-gallery">
+			<div class="wmds-gallery__main wmds-gallery__main--empty">
+				<span class="wmds-card__placeholder" aria-hidden="true"><?php WMDS_Templates::the_icon( 'images' ); ?></span>
+			</div>
+		</div>
 		<?php
 	endif;
 

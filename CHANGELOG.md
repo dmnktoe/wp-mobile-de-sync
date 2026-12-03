@@ -3,6 +3,17 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versioning follows [Semantic Versioning](https://semver.org/).
 
+## [2.7.1] – 2026-12-03
+
+### Fixed
+- **A vehicle without pictures keeps the layout of the vehicle page.** A
+  placeholder takes the place of the gallery, so the price box stays on the
+  right instead of moving to the left.
+- **Share buttons have the same corners as the other buttons in the price
+  box**, and *Copy link* and *More* no longer take their shape from the theme.
+- **Similar vehicles are no longer a card around cards.** The section sits on
+  the page like the vehicle overview.
+
 ## [2.7.0] – 2026-12-03
 
 ### Added
