@@ -2608,3 +2608,276 @@ msgstr[1] "%d Anfragen liegen im Spam."
 
 msgid "The form needs JavaScript to be sent. Alternatively, please call us."
 msgstr "Zum Absenden des Formulars wird JavaScript benötigt. Alternativ rufen Sie uns bitte an."
+
+msgid "The feed has a new address. Enter it in Merchant Center; the old one no longer works."
+msgstr "Der Feed hat eine neue Adresse. Tragen Sie sie im Merchant Center ein; die alte funktioniert nicht mehr."
+
+msgid "kg/100 km"
+msgstr "kg/100 km"
+
+msgid "m³/100 km"
+msgstr "m³/100 km"
+
+msgid "€/kg"
+msgstr "€/kg"
+
+msgid "€/l"
+msgstr "€/l"
+
+msgid "weighted combined"
+msgstr "gewichtet, kombiniert"
+
+msgid "with discharged battery"
+msgstr "bei entladener Batterie"
+
+msgid "Energy costs at 15,000 km a year"
+msgstr "Energiekosten bei 15.000 km Jahresfahrleistung"
+
+msgid "CO₂ costs at a low average CO₂ price of %s"
+msgstr "CO₂-Kosten bei einem niedrigen durchschnittlichen CO₂-Preis von %s"
+
+msgid "CO₂ costs at a low CO₂ price"
+msgstr "CO₂-Kosten bei einem niedrigen CO₂-Preis"
+
+msgid "CO₂ costs at a medium average CO₂ price of %s"
+msgstr "CO₂-Kosten bei einem mittleren durchschnittlichen CO₂-Preis von %s"
+
+msgid "CO₂ costs at a medium CO₂ price"
+msgstr "CO₂-Kosten bei einem mittleren CO₂-Preis"
+
+msgid "CO₂ costs at a high average CO₂ price of %s"
+msgstr "CO₂-Kosten bei einem hohen durchschnittlichen CO₂-Preis von %s"
+
+msgid "CO₂ costs at a high CO₂ price"
+msgstr "CO₂-Kosten bei einem hohen CO₂-Preis"
+
+msgid "Vehicle tax a year"
+msgstr "Kraftfahrzeugsteuer für ein Jahr"
+
+msgid "CO₂ costs over the ten years from %1$s to %2$s at 15,000 km a year."
+msgstr "Mögliche CO₂-Kosten über die nächsten zehn Jahre von %1$s bis %2$s bei 15.000 km Jahresfahrleistung."
+
+msgid "fuel %1$s %2$s"
+msgstr "Kraftstoffpreis %1$s %2$s"
+
+msgid "electricity %s €/kWh"
+msgstr "Strompreis %s €/kWh"
+
+msgid "Energy costs assume %1$s, the average prices of %2$s."
+msgstr "Den Energiekosten liegen %1$s zugrunde, die durchschnittlichen Preise des Jahres %2$s."
+
+msgid "Energy costs assume %s."
+msgstr "Den Energiekosten liegen %s zugrunde."
+
+msgid "Consumption, city centre"
+msgstr "Verbrauch, Innenstadt"
+
+msgid "Consumption, suburban"
+msgstr "Verbrauch, Stadtrand"
+
+msgid "Consumption, country road"
+msgstr "Verbrauch, Landstraße"
+
+msgid "Consumption, motorway"
+msgstr "Verbrauch, Autobahn"
+
+msgid "CO₂ class"
+msgstr "CO₂-Klasse"
+
+msgid "Power consumption, city centre"
+msgstr "Stromverbrauch, Innenstadt"
+
+msgid "Power consumption, suburban"
+msgstr "Stromverbrauch, Stadtrand"
+
+msgid "Power consumption, country road"
+msgstr "Stromverbrauch, Landstraße"
+
+msgid "Power consumption, motorway"
+msgstr "Stromverbrauch, Autobahn"
+
+msgid "Electric range"
+msgstr "Elektrische Reichweite"
+
+msgid "Energy consumption, weighted combined"
+msgstr "Energieverbrauch, gewichtet kombiniert"
+
+msgid "CO₂ emissions, weighted combined"
+msgstr "CO₂-Emissionen, gewichtet kombiniert"
+
+msgid "CO₂ class, weighted combined"
+msgstr "CO₂-Klasse, gewichtet kombiniert"
+
+msgid "Consumption with discharged battery, combined"
+msgstr "Verbrauch bei entladener Batterie, kombiniert"
+
+msgid "Consumption with discharged battery, city centre"
+msgstr "Verbrauch bei entladener Batterie, Innenstadt"
+
+msgid "Consumption with discharged battery, suburban"
+msgstr "Verbrauch bei entladener Batterie, Stadtrand"
+
+msgid "Consumption with discharged battery, country road"
+msgstr "Verbrauch bei entladener Batterie, Landstraße"
+
+msgid "Consumption with discharged battery, motorway"
+msgstr "Verbrauch bei entladener Batterie, Autobahn"
+
+msgid "CO₂ emissions with discharged battery"
+msgstr "CO₂-Emissionen bei entladener Batterie"
+
+msgid "CO₂ class with discharged battery"
+msgstr "CO₂-Klasse bei entladener Batterie"
+
+msgid "Power consumption in electric mode, combined"
+msgstr "Stromverbrauch im rein elektrischen Betrieb, kombiniert"
+
+msgid "Electric range (EAER)"
+msgstr "Elektrische Reichweite (EAER)"
+
+msgid "The plugin now reads more fields from mobile.de. This run reads every vehicle again."
+msgstr "Das Plugin liest jetzt mehr Felder von mobile.de. Dieser Lauf liest jedes Fahrzeug erneut ein."
+
+msgid "Not a passenger car: Google only takes cars in vehicle ads."
+msgstr "Kein Pkw: Google nimmt in Fahrzeuganzeigen nur Pkw auf."
+
+msgid "No mobile.de ad number"
+msgstr "Keine mobile.de-Anzeigennummer"
+
+msgid "No address on the site"
+msgstr "Keine Adresse auf der Website"
+
+msgid "No picture"
+msgstr "Kein Bild"
+
+msgid "No price"
+msgstr "Kein Preis"
+
+msgid "No make"
+msgstr "Keine Marke"
+
+msgid "No model"
+msgstr "Kein Modell"
+
+msgid "No year: neither first registration nor year of manufacture"
+msgstr "Kein Jahr: weder Erstzulassung noch Baujahr"
+
+msgid "No mileage"
+msgstr "Kein Kilometerstand"
+
+msgid "No colour"
+msgstr "Keine Farbe"
+
+msgid "No VIN: Google asks for it in most countries."
+msgstr "Keine FIN: Google verlangt sie in den meisten Ländern."
+
+msgid "No CO₂ class: required in Germany for new and nearly new cars."
+msgstr "Keine CO₂-Klasse: in Deutschland für Neu- und neuwertige Fahrzeuge vorgeschrieben."
+
+msgid "Battery capacity"
+msgstr "Batteriekapazität"
+
+msgid "kWh"
+msgstr "kWh"
+
+msgid "Google vehicle ads"
+msgstr "Google-Fahrzeuganzeigen"
+
+msgid "A feed of the inventory for Google Merchant Center, the basis for vehicle ads with picture, price and location in Google Search. The feed lists passenger cars only and refreshes itself whenever the sync changes a vehicle."
+msgstr "Ein Feed des Bestands für das Google Merchant Center, die Grundlage für Fahrzeuganzeigen mit Bild, Preis und Standort in der Google-Suche. Der Feed enthält nur Pkw und aktualisiert sich, sobald die Synchronisierung ein Fahrzeug ändert."
+
+msgid "In Germany and the rest of Europe, vehicle ads are in an open beta: Google enables them for a Merchant Center account on request. The dealership needs a Google Business Profile, whose store code goes below."
+msgstr "In Deutschland und dem übrigen Europa sind Fahrzeuganzeigen in einer offenen Beta: Google schaltet sie für ein Merchant-Center-Konto auf Anfrage frei. Das Autohaus braucht ein Google-Unternehmensprofil, dessen Geschäftscode unten eingetragen wird."
+
+msgid "Feed"
+msgstr "Feed"
+
+msgid "Provide the vehicle ads feed"
+msgstr "Feed für Fahrzeuganzeigen bereitstellen"
+
+msgid "Store code"
+msgstr "Geschäftscode"
+
+msgid "The store code of the dealership in its Google Business Profile, exactly as written there (letters are case-sensitive)."
+msgstr "Der Geschäftscode des Autohauses in seinem Google-Unternehmensprofil, genau wie dort geschrieben (Groß- und Kleinschreibung zählt)."
+
+msgid "Vehicle ads feed"
+msgstr "Feed für Fahrzeuganzeigen"
+
+msgid "Feed address for Merchant Center"
+msgstr "Feed-Adresse für das Merchant Center"
+
+msgid "Add a primary data source for vehicle ads in Merchant Center and let it fetch this address daily. The address carries a key because the feed lists vehicle identification numbers; keep it to Merchant Center."
+msgstr "Legen Sie im Merchant Center eine primäre Datenquelle für Fahrzeuganzeigen an und lassen Sie sie diese Adresse täglich abrufen. Die Adresse enthält einen Schlüssel, weil der Feed Fahrzeug-Identifizierungsnummern enthält; geben Sie sie nur im Merchant Center an."
+
+msgid "No store code yet: Google refuses vehicles that do not name the dealership they stand at."
+msgstr "Noch kein Geschäftscode: Google lehnt Fahrzeuge ab, die nicht das Autohaus nennen, in dem sie stehen."
+
+msgid "%1$d vehicles in the feed, %2$d left out."
+msgstr "%1$d Fahrzeuge im Feed, %2$d ausgelassen."
+
+msgid "Checklist"
+msgstr "Checkliste"
+
+msgid "In the feed"
+msgstr "Im Feed"
+
+msgid "What is missing"
+msgstr "Was fehlt"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "No"
+msgstr "Nein"
+
+msgid "A vehicle without picture, price, make, model, year, mileage or colour is left out of the feed. The rest is listed and Merchant Center decides; what it rejects it names under Products → Needs attention."
+msgstr "Ein Fahrzeug ohne Bild, Preis, Marke, Modell, Jahr, Kilometerstand oder Farbe wird im Feed ausgelassen. Der Rest wird aufgeführt und das Merchant Center entscheidet; was es ablehnt, nennt es unter Produkte → Handlungsbedarf."
+
+msgid "Every vehicle has what the feed needs."
+msgstr "Jedes Fahrzeug hat, was der Feed braucht."
+
+msgid "New feed address"
+msgstr "Neue Feed-Adresse"
+
+msgid "The current address stops working and Merchant Center needs the new one. Continue?"
+msgstr "Die bisherige Adresse funktioniert dann nicht mehr und das Merchant Center braucht die neue. Fortfahren?"
+
+msgid "Sharing"
+msgstr "Teilen"
+
+msgid "Offer sharing by WhatsApp, Facebook and e-mail on a vehicle page"
+msgstr "Auf der Fahrzeugseite Teilen per WhatsApp, Facebook und E-Mail anbieten"
+
+msgid "Plain links: nothing is loaded from those services and nothing is sent to them until a visitor clicks. Copying the link is offered as well, and on phones the system's own share menu."
+msgstr "Einfache Links: Von diesen Diensten wird nichts geladen und an sie nichts gesendet, bis ein Besucher klickt. Außerdem wird das Kopieren des Links angeboten, auf Smartphones auch das Teilen-Menü des Systems."
+
+msgid "Share this vehicle"
+msgstr "Fahrzeug teilen"
+
+msgid "Link copied."
+msgstr "Link kopiert."
+
+msgid "The link could not be copied."
+msgstr "Der Link konnte nicht kopiert werden."
+
+msgid "Copy link"
+msgstr "Link kopieren"
+
+msgid "More"
+msgstr "Mehr"
+
+msgid "Consumption and emissions"
+msgstr "Verbrauch und Emissionen"
+
+msgid "Costs"
+msgstr "Kosten"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Pictures of the vehicle"
+msgstr "Bilder des Fahrzeugs"
+
+msgid "Show the picture in full size"
+msgstr "Bild in voller Größe anzeigen"

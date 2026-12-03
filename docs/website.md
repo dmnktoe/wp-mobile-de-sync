@@ -3,6 +3,8 @@
 [← README](../README.md)
 
 - [Pages that work out of the box](#pages-that-work-out-of-the-box)
+- [Consumption and emissions](#consumption-and-emissions)
+- [Gallery and sharing](#gallery-and-sharing)
 - [Filtering](#filtering)
 - [Shortcodes](#shortcodes)
 - [Blocks](#blocks)
@@ -10,6 +12,7 @@
 - [Styling](#styling)
 - [Logos and emission stickers](#logos-and-emission-stickers)
 - [Structured data and social previews](#structured-data-and-social-previews)
+- [Google vehicle ads](#google-vehicle-ads)
 - [FacetWP](#facetwp)
 
 ## Pages that work out of the box
@@ -26,6 +29,43 @@ The address is set under *Settings → Website → Address*, or in code with the
 **Similar vehicles** at the end of a vehicle page are the same make first,
 then the closest in price within 30 percent. They can be switched off under
 *Settings → Website*.
+
+## Consumption and emissions
+
+A vehicle page states consumption and emissions the way the Pkw-EnVKV asks
+for them since 2024, from the WLTP values the dealer enters at mobile.de:
+
+- **combustion engines**: combined consumption and the four WLTP phases (city
+  centre, suburban, country road, motorway), CO₂ emissions and the CO₂ class
+  A–G on its colour scale; in kg/100 km for natural gas and hydrogen
+- **electric cars**: combined power consumption and its phases, the electric
+  range, CO₂ class A
+- **plug-in hybrids**: the weighted combined values, the values with a
+  discharged battery, the electric range (EAER) and both CO₂ classes, each on
+  its own scale
+
+Below them sit the costs the dealer entered: energy costs at 15,000 km a year
+with the fuel and power prices behind them, the CO₂ costs over the next ten
+years at a low, middle and high CO₂ price, and the vehicle tax. Then the
+statutory note on the DAT guide. The key values also appear in the price box
+and on every card in the overview, so they are visible wherever a price is.
+
+What the dealer did not enter is left out rather than shown as zero. A
+vehicle without any of these values shows no section at all.
+
+## Gallery and sharing
+
+A click on the photo opens it **full screen**: arrows, a strip of thumbnails,
+the arrow keys and Esc, swiping on a phone. Focus stays inside while it is
+open and returns to the photo when it closes. Without JavaScript the photo is
+a plain link to the full-size image.
+
+Below the price box sits a row of **share buttons** — WhatsApp, Facebook,
+e-mail, and *Copy link*. They are plain links: nothing is loaded from those
+services until a visitor clicks, so they need no consent banner. On a phone a
+*More* button opens the system's own share sheet. They can be switched off
+under *Settings → Website*, and `wmds_share_links` adds, removes or reorders
+them.
 
 ## Filtering
 
@@ -123,6 +163,8 @@ Every template is resolved through the same hierarchy, first match wins:
 | `vehicle-list.php` | `[vehicles]` |
 | `parts/vehicle-card.php` | one card, used by the last two |
 | `parts/vehicle-gallery.php` | the photos on the detail page |
+| `parts/vehicle-energy.php` | consumption, emissions, CO₂ class and costs on the detail page |
+| `parts/share-buttons.php` | the share buttons on the detail page |
 | `parts/filter-bar.php` | the filter components |
 | `parts/enquiry-form.php` | the enquiry form |
 | `parts/similar-vehicles.php` | similar vehicles at the end of the detail page |
@@ -207,6 +249,40 @@ the photo, the title and the price. They are **suppressed automatically** when
 Yoast, Rank Math, SEOPress, AIOSEO or The SEO Framework is active: two sets of
 `og:` tags on one page are worse than none. The JSON-LD stays either way,
 since those plugins do not describe a vehicle.
+
+## Google vehicle ads
+
+The plugin provides a feed of the inventory for **Google Merchant Center**,
+the source of vehicle ads: picture, price, mileage and the dealership's
+location right in Google Search, linked to the vehicle page. It is switched on
+under *Settings → Embedding → Google vehicle ads*, together with the store
+code of the dealership's Google Business Profile.
+
+The tab then shows the feed's address. In Merchant Center it is added as a
+primary data source for vehicle ads, fetched daily. The address carries a key,
+because the feed lists vehicle identification numbers; *New feed address*
+replaces the key, and the old address stops working.
+
+The feed lists passenger cars with title, description, all pictures, price,
+condition, make, model, year, mileage, VIN, colour, body style, engine, first
+registration, fuel or power consumption, CO₂, electric range, emission
+standard, the CO₂ class as WLTP certification, and the equipment. It follows
+every change the sync makes.
+
+Below the address a **checklist** names every vehicle that lacks something:
+
+- without a picture, price, make, model, year, mileage or colour, a vehicle is
+  **left out** — Google would reject it anyway
+- without a VIN, or a new or nearly new car without a CO₂ class, it is listed,
+  with a hint
+
+What Merchant Center rejects beyond that it names under *Products → Needs
+attention*. `wmds_merchant_row` changes a vehicle's line before it goes out,
+for example to give each branch its own store code.
+
+Vehicle ads in Germany and the rest of Europe are an **open beta**: Google
+enables them for a Merchant Center account on request. The feed is ready for
+it; the request is the dealer's.
 
 ## FacetWP
 

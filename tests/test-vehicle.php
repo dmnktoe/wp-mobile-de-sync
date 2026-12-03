@@ -20,6 +20,7 @@ require_once dirname( __DIR__ ) . '/includes/class-wmds-images.php';
 require_once dirname( __DIR__ ) . '/includes/class-wmds-importer.php';
 require_once dirname( __DIR__ ) . '/includes/class-wmds-logos.php';
 require_once dirname( __DIR__ ) . '/includes/class-wmds-vehicle.php';
+require_once dirname( __DIR__ ) . '/includes/class-wmds-energy.php';
 require_once __DIR__ . '/wp-fake.php';
 
 /**

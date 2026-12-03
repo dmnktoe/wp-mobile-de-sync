@@ -98,6 +98,10 @@ class WMDS_Settings {
 				'type'    => 'bool',
 				'default' => 'yes',
 			),
+			'share_enabled'       => array(
+				'type'    => 'bool',
+				'default' => 'yes',
+			),
 			'cf7_store'           => array(
 				'type'    => 'bool',
 				'default' => 'yes',
@@ -109,6 +113,18 @@ class WMDS_Settings {
 			'facetwp_reindex'     => array(
 				'type'    => 'bool',
 				'default' => 'yes',
+			),
+			'merchant_enabled'    => array(
+				'type'    => 'bool',
+				'default' => 'no',
+			),
+			'merchant_store_code' => array(
+				'type'    => 'text',
+				'default' => '',
+			),
+			'merchant_key'        => array(
+				'type'    => 'text',
+				'default' => '',
 			),
 		);
 	}

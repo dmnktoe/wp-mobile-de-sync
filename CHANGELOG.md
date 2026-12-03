@@ -3,6 +3,33 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versioning follows [Semantic Versioning](https://semver.org/).
 
+## [2.7.0] – 2026-12-03
+
+### Added
+- **Consumption and emissions as the Pkw-EnVKV asks for them.** The vehicle
+  page has a section of its own: combined consumption and the four WLTP
+  phases, CO₂ emissions and the CO₂ class on its A–G colour scale. Electric
+  cars show power consumption and range; plug-in hybrids the weighted values,
+  the values with a discharged battery, the electric range and both CO₂
+  classes. Below them the energy costs at 15,000 km a year, the CO₂ costs over
+  ten years at a low, middle and high CO₂ price, and the vehicle tax, as the
+  dealer entered them at mobile.de. The key values also appear in the price
+  box and on every card in the overview.
+- **Full-screen gallery.** A click on a photo opens it full screen, with
+  arrows, thumbnails, the arrow keys, Esc and swiping on a phone.
+- **Share buttons** on the vehicle page: WhatsApp, Facebook, e-mail and *Copy
+  link*, plus the phone's own share sheet. Plain links, nothing is loaded from
+  those services. Can be switched off under *Settings → Website*.
+- **Google vehicle ads feed** for Merchant Center, switched on under
+  *Settings → Embedding*: the passenger cars with pictures, price, mileage,
+  VIN, consumption, CO₂ class and equipment, kept up to date by the sync. A
+  checklist names every vehicle that lacks something Google needs.
+- Filters `wmds_share_links` and `wmds_merchant_row`.
+
+### Changed
+- The first sync after the update reads every vehicle once more, to pick up
+  the WLTP values, VIN and costs. The log says so.
+
 ## [2.6.0] – 2026-11-24
 
 ### Added

@@ -138,11 +138,25 @@ within a major version:
 - one meta key per vehicle property — `make`, `model`, `price_raw`, `mileage`,
   `firstRegistration` … — plus every equipment feature the feed sets
 - `mobileAdId` links a post to its ad
+- consumption and emissions under their WLTP names: `emissionFuelConsumption_Combined`
+  and its phases `_Inner`, `_Suburban`, `_Rural`, `_Outer`;
+  `combinedPowerConsumption` and `powerConsumption_City` … `_Highway`;
+  `weightedFuelConsumption`, `weightedPowerConsumption`,
+  `emissionFuelConsumption_CO2`, `co2Class`, `emissionDischarged_CO2`,
+  `co2Class_discharged`, `electricRange`, `electricRangeEaer`,
+  `consumption_unit`; the costs as `energyCosts`, `fuelPrice`, `powerPrice`,
+  `vehicleTax`, `co2Costs_low` / `_middle` / `_high` with their `co2Price_*`
+- the raw mobile.de keys next to the labels where code needs them:
+  `fuel_key`, `category_key`, `emissionClass_key`, and `vin`
 - the same keys are FacetWP sources (`cf/make`, `cf/price_raw`, …) for a site
   that already uses it
 
 Labels are resolved **at import time** and stored in post meta. Changing the
 label language therefore takes effect after the next full sync.
+
+When an update teaches the plugin to read more fields, the first run after it
+reads every vehicle once more, so existing vehicles get the new keys too. The
+log says so.
 
 ## Known limits
 

@@ -4,7 +4,7 @@ Tags: mobile.de, vehicles, dealership, facetwp, contact form 7
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.0
-Stable tag: 2.6.0
+Stable tag: 2.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,15 @@ Pkw-EnVKV, so the bundled German catalogue carries the statutory wording rather
 than a translation of the English source.
 
 == Changelog ==
+
+= 2.7.0 =
+* Added: consumption, emissions, CO2 class and costs on the vehicle page as the
+  Pkw-EnVKV asks for them, including electric cars and plug-in hybrids.
+* Added: a full-screen gallery with thumbnails, keyboard and swipe.
+* Added: share buttons for WhatsApp, Facebook, e-mail and copying the link.
+* Added: a Google vehicle ads feed for Merchant Center, with a checklist.
+* Added: filters `wmds_share_links` and `wmds_merchant_row`.
+* Changed: the first sync after the update reads every vehicle once more.
 
 = 2.6.0 =
 * Added: proof of work on the enquiry form, in the format of ALTCHA - no

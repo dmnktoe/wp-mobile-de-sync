@@ -205,6 +205,10 @@ class WMDS_Templates {
 			'sliders'       => '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
 			'search'        => '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.25-4.25"/>',
 			'images'        => '<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.75"/><path d="M21 16l-5-5-9 8"/>',
+			'share'         => '<circle cx="17.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="M8.7 10.8l6.6-4M8.7 13.2l6.6 4"/>',
+			'link'          => '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
+			'whatsapp'      => '<path d="M4 20l1.2-3.6A8.3 8.3 0 1 1 8.1 19z"/><path d="M9.2 8.6c-.3 2.9 3.3 6.5 6.2 6.2l.8-1.6-1.9-.9-.9.8a4 4 0 0 1-2-2l.8-.9-.9-1.9z"/>',
+			'facebook'      => '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M15.5 7.5h-1.6a2.4 2.4 0 0 0-2.4 2.4v10.6M9.5 12.5h5.5"/>',
 		);
 
 		if ( ! isset( $paths[ $name ] ) ) {

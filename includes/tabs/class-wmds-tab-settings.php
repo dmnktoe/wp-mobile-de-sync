@@ -15,6 +15,7 @@ class WMDS_Tab_Settings {
 			'language',
 			'slug',
 			'similar_enabled',
+			'share_enabled',
 			'alerts_enabled',
 			'alerts_recipient',
 			'alerts_cooldown',
@@ -270,6 +271,19 @@ class WMDS_Tab_Settings {
 						</label>
 						<p class="description">
 							<?php esc_html_e( 'Vehicles of the same make first, then those closest in price.', 'wp-mobile-de-sync' ); ?>
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Sharing', 'wp-mobile-de-sync' ); ?></th>
+					<td>
+						<label>
+							<input type="checkbox" name="wmds_share_enabled" value="yes"
+								<?php checked( WMDS_Settings::flag( 'share_enabled' ) ); ?>>
+							<?php esc_html_e( 'Offer sharing by WhatsApp, Facebook and e-mail on a vehicle page', 'wp-mobile-de-sync' ); ?>
+						</label>
+						<p class="description">
+							<?php esc_html_e( 'Plain links: nothing is loaded from those services and nothing is sent to them until a visitor clicks. Copying the link is offered as well, and on phones the system\'s own share menu.', 'wp-mobile-de-sync' ); ?>
 						</p>
 					</td>
 				</tr>

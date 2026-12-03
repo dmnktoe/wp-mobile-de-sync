@@ -8,7 +8,9 @@ function wmds_fake_reset() {
 	$GLOBALS['wp_fake']              = array(
 		'posts'       => array(),
 		'meta'        => array(),
-		'options'     => array(),
+		'options'     => array(
+			'wmds_mapping_version' => class_exists( 'WMDS_Json_Mapper', false ) ? WMDS_Json_Mapper::VERSION : 0,
+		),
 		'attachments' => array(),
 		'thumbs'      => array(),
 		'trashed'     => array(),

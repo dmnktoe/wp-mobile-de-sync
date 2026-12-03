@@ -163,7 +163,10 @@ if ( ! function_exists( 'wp_verify_nonce' ) ) {
 
 if ( ! function_exists( 'wp_generate_password' ) ) {
 	function wp_generate_password( $length = 12, $special = true, $extra = false ) {
-		return str_repeat( 'a', (int) $length );
+		static $calls = 0;
+		++$calls;
+
+		return substr( str_repeat( 'a' . $calls, (int) $length ), 0, (int) $length );
 	}
 }
 

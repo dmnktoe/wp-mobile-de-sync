@@ -938,6 +938,26 @@ $importer->run( array( 'full' => true ) );
 
 wmds_assert( 'and gone once the dealer removed it', '', (string) get_post_meta( $post_id, 'NAVIGATION_SYSTEM', true ) );
 
+wmds_section( 'When the plugin reads more fields, every vehicle is read once more' );
+
+wmds_fake_reset();
+$kept = wmds_fake_seed_vehicle( '1' );
+update_option( WMDS_Importer::OPT_WATERMARK, '2026-07-28T18:00:00+02:00' );
+update_option( WMDS_Importer::OPT_MAPPING, WMDS_Json_Mapper::VERSION - 1 );
+
+list( $importer, $client ) = wmds_setup( array( wmds_ad( '1' ) ), array( 'total' => 1 ) );
+$stats                     = $importer->run();
+
+wmds_assert( 'the pass reads the full listing', true, $stats['full'] );
+wmds_assert( 'and writes the vehicle again', 1, $stats['updated'] );
+wmds_assert( 'the new mapping is remembered', WMDS_Json_Mapper::VERSION, (int) get_option( WMDS_Importer::OPT_MAPPING ) );
+wmds_assert_contains( 'the log says why', 'reads every vehicle again', implode( "\n", array_map( array( 'WMDS_Log', 'line' ), WMDS_Log::entries() ) ) );
+
+list( $importer, $client ) = wmds_setup( array(), array( 'total' => 1 ) );
+$stats                     = $importer->run();
+
+wmds_assert( 'the next run is a changes-only one again', false, $stats['full'] );
+
 wmds_section( 'An aborted run is on record' );
 
 wmds_fake_reset();

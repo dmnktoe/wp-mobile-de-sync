@@ -226,4 +226,123 @@ wmds_assert( 'climatisation', 'Manual Climatisation', $merged['meta']['climatisa
 wmds_assert( 'parking assistants read as prose', 'Rear view cam', $merged['meta']['parking-assistants'] );
 wmds_assert( 'a field the feed omits stays empty', '', $merged['meta']['axles'] );
 
+
+wmds_section( 'WLTP values, as the Search API states them' );
+
+$plain = new WMDS_Json_Mapper();
+
+$hybrid = $plain->map(
+	array(
+		'mobileAdId'                 => '7',
+		'fuel'                       => 'HYBRID',
+		'hybridPlugin'               => true,
+		'envkvCompliant'             => true,
+		'emissionClass'              => 'EURO6E',
+		'category'                   => 'EstateCar',
+		'vin'                        => 'wba31ay06nfp54321',
+		'equivalentAllElectricRange' => 84,
+		'batteryCapacity'            => 25,
+		'consumptions'               => array(
+			'weightedCombinedFuel'  => '1.1',
+			'weightedCombinedPower' => '17.8',
+			'fuel'                  => array(
+				'combined' => '6.2',
+				'city'     => '7.0',
+				'suburban' => '6.1',
+				'rural'    => '5.5',
+				'highway'  => '6.6',
+			),
+			'power'                 => array(
+				'combined' => '19.5',
+				'city'     => '15.0',
+			),
+		),
+		'emissions'                  => array(
+			'combined'   => array(
+				'co2'      => '25',
+				'co2Class' => 'b',
+			),
+			'discharged' => array(
+				'co2'      => '141',
+				'co2Class' => 'E',
+			),
+		),
+		'costModel'                  => array(
+			'fuelPrice'            => '1.78',
+			'powerPrice'           => '0.38',
+			'consumptionCosts'     => '1843',
+			'consumptionPriceYear' => 2024,
+			'tax'                  => '28',
+			'timeFrame'            => array(
+				'from' => 2027,
+				'till' => 2036,
+			),
+			'co2Costs'             => array(
+				'low'  => array(
+					'basePrice'   => '100',
+					'accumulated' => '312',
+				),
+				'high' => array(
+					'basePrice'   => '275',
+					'accumulated' => '858',
+				),
+			),
+		),
+	)
+);
+$meta   = $hybrid['meta'];
+
+wmds_assert( 'the fuel key is kept beside its label', 'HYBRID', $meta['fuel_key'] );
+wmds_assert( 'and so are body type and emission class', array( 'EstateCar', 'EURO6E' ), array( $meta['category_key'], $meta['emissionClass_key'] ) );
+wmds_assert( 'the VIN in capitals', 'WBA31AY06NFP54321', $meta['vin'] );
+wmds_assert( 'the plug-in flag', 'true', $meta['plugInHybrid'] );
+wmds_assert( 'litres for a hybrid', 'LITER', $meta['consumption_unit'] );
+wmds_assert(
+	'the four phases with a discharged battery',
+	array( '7.0', '6.1', '5.5', '6.6' ),
+	array( $meta['emissionFuelConsumption_Inner'], $meta['emissionFuelConsumption_Suburban'], $meta['emissionFuelConsumption_Rural'], $meta['emissionFuelConsumption_Outer'] )
+);
+wmds_assert( 'weighted fuel and power', array( '1.1', '17.8' ), array( $meta['weightedFuelConsumption'], $meta['weightedPowerConsumption'] ) );
+wmds_assert( 'power in electric mode, by phase', array( '19.5', '15.0' ), array( $meta['combinedPowerConsumption'], $meta['powerConsumption_City'] ) );
+wmds_assert( 'both CO₂ figures and classes', array( '25', 'B', '141', 'E' ), array( $meta['emissionFuelConsumption_CO2'], $meta['co2Class'], $meta['emissionDischarged_CO2'], $meta['co2Class_discharged'] ) );
+wmds_assert( 'the EAER and the battery', array( '84', '25' ), array( $meta['electricRangeEaer'], $meta['batteryCapacity'] ) );
+wmds_assert( 'energy costs and their basis', array( '1843', '1.78', '0.38', '2024', '28' ), array( $meta['energyCosts'], $meta['fuelPrice'], $meta['powerPrice'], $meta['energyPriceYear'], $meta['vehicleTax'] ) );
+wmds_assert( 'CO₂ costs per price level', array( '312', '100', '', '858' ), array( $meta['co2Costs_low'], $meta['co2Price_low'], $meta['co2Costs_middle'], $meta['co2Costs_high'] ) );
+wmds_assert( 'over which years', array( '2027', '2036' ), array( $meta['co2Costs_from'], $meta['co2Costs_till'] ) );
+wmds_assert( 'a legal flag is no equipment', false, isset( $meta['ENVKV_COMPLIANT'] ) );
+
+$wltp_only = $plain->map(
+	array(
+		'fuel'       => 'PETROL',
+		'wltpValues' => array(
+			'consumptionFuelCombined' => 5.9,
+			'co2EmissionCombined'     => 134,
+		),
+	)
+);
+wmds_assert( 'the wltpValues block fills combined consumption', '5.9', $wltp_only['meta']['emissionFuelConsumption_Combined'] );
+wmds_assert( 'and CO₂', '134', $wltp_only['meta']['emissionFuelConsumption_CO2'] );
+
+$electric = $plain->map(
+	array(
+		'fuel'                => 'ELECTRICITY',
+		'consumptionCombined' => 16.9,
+		'range'               => 512,
+	)
+);
+wmds_assert( 'an electric car counts in kWh', 'KILOWATT_HOUR', $electric['meta']['consumption_unit'] );
+wmds_assert( 'its combined figure is power, not fuel', array( '16.9', '' ), array( $electric['meta']['combinedPowerConsumption'], $electric['meta']['emissionFuelConsumption_Combined'] ) );
+wmds_assert( 'the range', '512', $electric['meta']['electricRange'] );
+
+$gas = $plain->map( array( 'fuel' => 'HYDROGENIUM' ) );
+wmds_assert( 'hydrogen counts in kilograms', 'KILOGRAMM', $gas['meta']['consumption_unit'] );
+
+$stated = $plain->map(
+	array(
+		'fuel'            => 'CNG',
+		'consumptionUnit' => 'CUBIC_METER',
+	)
+);
+wmds_assert( 'a unit the feed states wins', 'CUBIC_METER', $stated['meta']['consumption_unit'] );
+
 wmds_result();

@@ -189,8 +189,16 @@ class WMDS_Vehicle {
 		return $out;
 	}
 
-	/** @return array<string, array<string, string>> */
-	public function specifications() {
+	/** @return WMDS_Energy */
+	public function energy() {
+		return new WMDS_Energy( $this );
+	}
+
+	/**
+	 * @param bool $with_energy
+	 * @return array<string, array<string, string>>
+	 */
+	public function specifications( $with_energy = true ) {
 		$groups = array(
 			__( 'Vehicle', 'wp-mobile-de-sync' ) => array(
 				__( 'Body type', 'wp-mobile-de-sync' )  => $this->get( 'category' ),
@@ -214,14 +222,13 @@ class WMDS_Vehicle {
 				__( 'Doors', 'wp-mobile-de-sync' )      => $this->get( 'door_count' ),
 				__( 'Seats', 'wp-mobile-de-sync' )      => $this->get( 'num_seats' ),
 			),
-			__( 'Energy & environment', 'wp-mobile-de-sync' ) => array(
-				__( 'Emission class', 'wp-mobile-de-sync' )        => $this->get( 'emissionClass' ),
-				__( 'Emissions sticker', 'wp-mobile-de-sync' )     => $this->get( 'emissionSticker' ),
-				__( 'Consumption, combined', 'wp-mobile-de-sync' ) => $this->unit( 'emissionFuelConsumption_Combined', __( 'l/100 km', 'wp-mobile-de-sync' ) ),
-				__( 'Consumption, urban', 'wp-mobile-de-sync' )    => $this->unit( 'emissionFuelConsumption_Inner', __( 'l/100 km', 'wp-mobile-de-sync' ) ),
-				__( 'Consumption, extra-urban', 'wp-mobile-de-sync' ) => $this->unit( 'emissionFuelConsumption_Outer', __( 'l/100 km', 'wp-mobile-de-sync' ) ),
-				__( 'CO₂ emissions, combined', 'wp-mobile-de-sync' ) => $this->unit( 'emissionFuelConsumption_CO2', __( 'g/km', 'wp-mobile-de-sync' ) ),
-				__( 'Power consumption, combined', 'wp-mobile-de-sync' ) => $this->unit( 'combinedPowerConsumption', __( 'kWh/100 km', 'wp-mobile-de-sync' ) ),
+			__( 'Energy & environment', 'wp-mobile-de-sync' ) => array_merge(
+				$with_energy ? $this->energy()->rows() : array(),
+				array(
+					__( 'Emission class', 'wp-mobile-de-sync' )    => $this->get( 'emissionClass' ),
+					__( 'Emissions sticker', 'wp-mobile-de-sync' ) => $this->get( 'emissionSticker' ),
+					__( 'Battery capacity', 'wp-mobile-de-sync' )  => $this->unit( 'batteryCapacity', __( 'kWh', 'wp-mobile-de-sync' ) ),
+				)
 			),
 			__( 'Other', 'wp-mobile-de-sync' )   => array(
 				__( 'Listing number', 'wp-mobile-de-sync' ) => $this->get( 'vehicleListingID' ),
@@ -314,7 +321,7 @@ class WMDS_Vehicle {
 
 	/**
 	 * @param string $size
-	 * @return array<int, array{url:string,thumb:string,alt:string}>
+	 * @return array<int, array{url:string,thumb:string,full:string,alt:string}>
 	 */
 	public function images( $size = 'large' ) {
 		if ( ! $this->post_id ) {
@@ -339,11 +346,13 @@ class WMDS_Vehicle {
 			if ( ! $full ) {
 				continue;
 			}
-			$thumb = wp_get_attachment_image_url( $id, 'medium' );
+			$thumb    = wp_get_attachment_image_url( $id, 'medium' );
+			$original = wp_get_attachment_image_url( $id, 'full' );
 
 			$out[] = array(
 				'url'   => $full,
 				'thumb' => $thumb ? $thumb : $full,
+				'full'  => $original ? $original : $full,
 				'alt'   => get_the_title( $this->post_id ),
 			);
 		}

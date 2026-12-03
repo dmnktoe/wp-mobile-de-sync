@@ -25,6 +25,8 @@ Every filter and action the plugin offers. All names start with `wmds_`.
 | `wmds_client_ip` | `string $ip` | read the visitor's address from a proxy header, for the enquiry rate limit |
 | `wmds_spam_words` | `string[] $words` | the words that mark an enquiry as spam |
 | `wmds_enquiry_spam` | `string $reason, array $data` | decide whether an enquiry is spam: a reason for yes, `''` for no |
+| `wmds_share_links` | `array $links, int $post_id, string $url, string $title` | add, remove or reorder the share buttons; each link is `array( 'label', 'url', 'icon' )` |
+| `wmds_merchant_row` | `array $row, int $post_id` | change a vehicle's line in the Google vehicle ads feed (column => value) |
 | `wmds_force_update_check` | `bool $forced` | make the next update check skip its cache |
 
 ## Actions

@@ -29,6 +29,9 @@ foreach ( array(
 	'logos',
 	'stickers',
 	'vehicle',
+	'energy',
+	'share',
+	'merchant',
 	'requirements',
 	'status',
 	'alerts',
@@ -329,6 +332,47 @@ wmds_run_action( 'save', array( 'wmds_tab' => 'settings' ) );
 wmds_assert( 'unticking the alert switch switches it off', false, WMDS_Alerts::enabled() );
 wmds_assert( 'and the similar vehicles', false, WMDS_Settings::flag( 'similar_enabled' ) );
 
+wmds_section( 'The vehicle ads feed: address, checklist, new key' );
+
+wmds_admin_fake_reset();
+wmds_assert( 'no feed address while the feed is off', false, strpos( wmds_render_tab( 'embed' ), 'wmds_feed=' ) );
+
+wmds_admin_fake_reset();
+WMDS_Settings::update( array( 'merchant_enabled' => 'yes' ) );
+$GLOBALS['wmds_test_transients'][ WMDS_Merchant::CACHE ] = array(
+	'rows'     => array(),
+	'vehicles' => array(
+		array(
+			'post_id'  => 7,
+			'title'    => 'BMW 320d Touring',
+			'listed'   => false,
+			'problems' => array(
+				'price' => array(
+					'label'    => 'No price',
+					'blocking' => true,
+				),
+			),
+		),
+	),
+	'listed'   => 4,
+	'left_out' => 1,
+);
+$_GET['tab'] = 'embed';
+ob_start();
+WMDS_Admin::render();
+$merchant = (string) ob_get_clean();
+$old_key  = WMDS_Merchant::key();
+
+wmds_assert_contains( 'the feed address carries its key', 'wmds_feed=google-vehicle-ads&amp;key=' . $old_key, $merchant );
+wmds_assert( 'the key is long enough to guess at nothing', 32, strlen( $old_key ) );
+wmds_assert_contains( 'a missing store code is pointed out', 'No store code yet', $merchant );
+wmds_assert_contains( 'the counts', '4 vehicles in the feed, 1 left out.', $merchant );
+wmds_assert_contains( 'the vehicle and what it lacks', 'No price', $merchant );
+wmds_assert_contains( 'a new address is offered', 'value="merchant-key"', $merchant );
+
+wmds_run_action( 'merchant-key' );
+wmds_assert( 'a new address has a new key', true, WMDS_Merchant::key() !== $old_key );
+
 wmds_section( 'Every action lands where it says it does' );
 
 $targets = array(
@@ -342,6 +386,7 @@ $targets = array(
 	'unlock'       => 'tab=tools',
 	'clean-images' => 'tab=tools',
 	'test-mail'    => 'tab=enquiries',
+	'merchant-key' => 'tab=embed',
 );
 
 foreach ( $targets as $action => $expected ) {

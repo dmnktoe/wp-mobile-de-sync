@@ -8,6 +8,7 @@ delete_option( 'wmds_settings' );
 delete_option( 'wmds_last_run' );
 delete_option( 'wmds_last_test' );
 delete_option( 'wmds_watermark' );
+delete_option( 'wmds_mapping_version' );
 delete_option( 'wmds_log' );
 delete_option( 'wmds_dashboard' );
 delete_option( 'wmds_last_alert' );
@@ -23,6 +24,7 @@ wp_clear_scheduled_hook( 'wmds_alert_weekly_event' );
 
 delete_transient( 'wmds_import_lock' );
 delete_transient( 'wmds_makes' );
+delete_transient( 'wmds_merchant' );
 delete_site_transient( 'wmds_release' );
 
 delete_metadata( 'user', 0, 'wmds_dismissed', '', true );
