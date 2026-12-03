@@ -3,6 +3,14 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versioning follows [Semantic Versioning](https://semver.org/).
 
+## [2.7.2] – 2026-12-03
+
+### Fixed
+- **All share buttons have the same corners in themes that force a radius on
+  buttons.** Salient, for example, sets the corners of every button with
+  `!important`, so *Copy link* and *More* stayed square while the links next
+  to them were rounded.
+
 ## [2.7.1] – 2026-12-03
 
 ### Fixed
