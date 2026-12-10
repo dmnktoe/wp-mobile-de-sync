@@ -198,6 +198,7 @@ class WMDS_Templates {
 			'chevron-left'  => '<path d="M15 5l-7 7 7 7"/>',
 			'chevron-right' => '<path d="M9 5l7 7-7 7"/>',
 			'chevron-down'  => '<path d="M6 9l6 6 6-6"/>',
+			'close'         => '<path d="M6 6l12 12M18 6L6 18"/>',
 			'phone'         => '<path d="M5.5 3.5h3.5l2 5-2.5 1.75a11.5 11.5 0 0 0 5.25 5.25L15.5 13l5 2v3.5a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3.5 5.5a2 2 0 0 1 2-2z"/>',
 			'mail'          => '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>',
 			'message'       => '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h-1A.5.5 0 0 1 4 16.5z"/>',
@@ -221,6 +222,52 @@ class WMDS_Templates {
 	/** @param string $name */
 	public static function the_icon( $name ) {
 		echo self::icon( $name ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from a fixed table above, nothing in it comes from outside.
+	}
+
+	/**
+	 * @param string $class
+	 * @return string
+	 */
+	public static function vehicle_icon( $class ) {
+		$paths = array(
+			'Car'                 => '<path d="M6 17.5h-1a2 2 0 0 1-2-2v-2.3a2 2 0 0 1 1.6-1.96L9 10.5l3.6-3.3a2.5 2.5 0 0 1 1.7-.7h7.2a2.5 2.5 0 0 1 1.9.87l3.1 3.63 3.9.62a2 2 0 0 1 1.7 1.98v1.9a2 2 0 0 1-2 2H30"/><path d="M13 17.5h10M9 10.5h17.5M18.5 6.5v4"/><circle cx="9.5" cy="17.5" r="2.5"/><circle cx="26.5" cy="17.5" r="2.5"/>',
+			'Motorbike'           => '<circle cx="7.5" cy="15.5" r="4"/><circle cx="28.5" cy="15.5" r="4"/><path d="M28.5 15.5L24.5 6H22M7.5 15.5l5-5.5h9l3 3.5M12.5 10l-3-2.5H6.5M15 15.5h5.5l3-3.5"/>',
+			'Motorhome'           => '<path d="M6 17.5h-1a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h19a2 2 0 0 1 2 2v3.5l4.4 1.1a2 2 0 0 1 1.6 1.95v2.95a2 2 0 0 1-2 2H30"/><path d="M13 17.5h10M26 9.5v2h5.5"/><rect x="7" y="7.5" width="6" height="4" rx="1"/><path d="M17 7.5h5"/><circle cx="9.5" cy="17.5" r="2.5"/><circle cx="26.5" cy="17.5" r="2.5"/>',
+			'VanUpTo7500'         => '<path d="M6 17.5h-1a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h17.6a2 2 0 0 1 1.5.68l4.6 5.32 2.06.52a2 2 0 0 1 1.54 1.94v2.04a2 2 0 0 1-2 2H30"/><path d="M13 17.5h10M23 5.5V11h5.5"/><circle cx="9.5" cy="17.5" r="2.5"/><circle cx="26.5" cy="17.5" r="2.5"/>',
+			'TruckOver7500'       => '<rect x="3" y="4" width="18" height="10.5" rx="1.5"/><path d="M21 8h4.8a1.5 1.5 0 0 1 1.2.6l3.2 4.25a1.5 1.5 0 0 1 .3.9v3.75M21 14.5v3h3M10.5 17.5H14"/><path d="M23.5 10.5h2.25l1.5 2H23.5z"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17" cy="17.5" r="2.5"/><circle cx="27" cy="17.5" r="2.5"/>',
+			'SemiTrailerTruck'    => '<path d="M19.5 14.5v-8A1.5 1.5 0 0 1 21 5h4.25a1.5 1.5 0 0 1 1.2.6l3.75 5a1.5 1.5 0 0 1 .3.9v6M3.5 14.5h16v3h4.5M5 12h9"/><path d="M22 7.5h3l2 3h-5z"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="13.5" cy="17.5" r="2.5"/><circle cx="27" cy="17.5" r="2.5"/>',
+			'SemiTrailer'         => '<rect x="2.5" y="4" width="31" height="10.5" rx="1.5"/><path d="M8 14.5v4M6.5 18.5h3"/><circle cx="22" cy="17.5" r="2.5"/><circle cx="28" cy="17.5" r="2.5"/>',
+			'Trailer'             => '<rect x="11" y="5" width="21.5" height="9.5" rx="1.5"/><path d="M11 12.5l-7.5 3M6.5 14.5v3.5"/><circle cx="22" cy="17" r="2.5"/>',
+			'Bus'                 => '<path d="M6 17.5h-1a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h24.3a2 2 0 0 1 1.95 1.56L33 13.4v2.1a2 2 0 0 1-2 2H30"/><path d="M13 17.5h10M3 11h29.4M10 4v7M17 4v7M24 4v7"/><circle cx="9.5" cy="17.5" r="2.5"/><circle cx="26.5" cy="17.5" r="2.5"/>',
+			'AgriculturalVehicle' => '<circle cx="10" cy="14.5" r="5.5"/><circle cx="10" cy="14.5" r="1.5"/><circle cx="27.5" cy="17" r="3"/><path d="M5.5 10V4.5a1 1 0 0 1 1-1h7.2a1 1 0 0 1 1 .8l1.05 5.2H27a1 1 0 0 1 .9.55L30 14.3M15.5 17h9M23 9.5V6"/>',
+			'ConstructionMachine' => '<rect x="3" y="16" width="17" height="4.5" rx="2.25"/><path d="M4.5 16v-4.5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1V16M7 10.5v-4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1v4M16.5 12.5L23 5l7 4.5 1.5 6"/><path d="M29 15.5h4.5l-1 3h-2z"/>',
+			'ForkLiftTruck'       => '<path d="M3.5 16.5V12a1.5 1.5 0 0 1 1.5-1.5h3.5L11 5h6.5v11.5M11 5v5.5H8.5M17.5 10.5H21"/><path d="M22.5 3v15.5h10M22.5 12h3"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17" cy="17.5" r="2.5"/>',
+			'EstateCar'           => '<path d="M6 17.5h-1a2 2 0 0 1-2-2v-2.3a2 2 0 0 1 1.6-1.96L9 10.5l3.6-3.3a2.5 2.5 0 0 1 1.7-.7H29.4a1.5 1.5 0 0 1 1.44 1.08l2.08 7.17a2 2 0 0 1 .08.56v.69a2 2 0 0 1-2 2H30"/><path d="M13 17.5h10M9 10.5h22.7M18.5 6.5v4M25.5 6.5v4"/><circle cx="9.5" cy="17.5" r="2.5"/><circle cx="26.5" cy="17.5" r="2.5"/>',
+			'Cabrio'              => '<path d="M6 17.5h-1a2 2 0 0 1-2-2v-2.3a2 2 0 0 1 1.6-1.96L9.5 10.5H31a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1"/><path d="M13 17.5h10M12.5 10.5l2.5-3.5M20.5 10.5V8"/><circle cx="9.5" cy="17.5" r="2.5"/><circle cx="26.5" cy="17.5" r="2.5"/>',
+			'OffRoad'             => '<path d="M6 17.5h-1a2 2 0 0 1-2-2v-3.1a2 2 0 0 1 1.6-1.96l3.4-.69 3.4-4.03A2 2 0 0 1 12.93 5H29a2 2 0 0 1 1.94 1.5l1.94 7.6a2 2 0 0 1 .12.7v.7a2 2 0 0 1-2 2H30"/><path d="M13 17.5h10M8 10h23.8M19.5 5v5"/><circle cx="9.5" cy="17.5" r="2.5"/><circle cx="26.5" cy="17.5" r="2.5"/>',
+			'SmallCar'            => '<path d="M8.5 17.5H8a2 2 0 0 1-2-2v-2.4a2 2 0 0 1 1.5-1.94l3.2-.8 3.1-3.5A2.5 2.5 0 0 1 15.67 6h7.08a2 2 0 0 1 1.84 1.21l2.6 6.09a2 2 0 0 1 .16.79V17.5"/><path d="M16 17.5h4.5M10.7 10.4h16M19.5 6v4.4"/><circle cx="12" cy="17.5" r="2.5"/><circle cx="23.5" cy="17.5" r="2.5"/>',
+			'SportsCar'           => '<path d="M6 17.5h-1a2 2 0 0 1-2-2v-1.6a2 2 0 0 1 1.5-1.94L10 10.5l4.4-2.7a3 3 0 0 1 1.57-.45h4.3a3 3 0 0 1 1.93.7L26.5 11l4.85.7a2 2 0 0 1 1.65 1.98v1.82a2 2 0 0 1-2 2H30"/><path d="M13 17.5h10M10 10.5h16.5"/><circle cx="9.5" cy="17.5" r="2.5"/><circle cx="26.5" cy="17.5" r="2.5"/>',
+			'Van'                 => '<path d="M6 17.5h-1a2 2 0 0 1-2-2v-2.7a2 2 0 0 1 1.3-1.87L7.5 9.7l3.7-4.04A2 2 0 0 1 12.68 5H30a2 2 0 0 1 2 1.86l.6 8.5a2 2 0 0 1-2 2.14H30"/><path d="M13 17.5h10M7.5 9.7h24.3M17 5v4.7M24.5 5v4.7"/><circle cx="9.5" cy="17.5" r="2.5"/><circle cx="26.5" cy="17.5" r="2.5"/>',
+		);
+
+		$aliases = array(
+			'Limousine' => 'Car',
+			'OtherCar'  => 'Car',
+		);
+
+		$class = (string) $class;
+		$class = isset( $aliases[ $class ] ) ? $aliases[ $class ] : $class;
+
+		if ( ! isset( $paths[ $class ] ) ) {
+			return '';
+		}
+
+		return '<svg class="wmds-icon wmds-icon--vehicle" viewBox="0 0 36 24" width="36" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $paths[ $class ] . '</svg>';
+	}
+
+	/** @param string $class */
+	public static function the_vehicle_icon( $class ) {
+		echo self::vehicle_icon( $class ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from a fixed table above, nothing in it comes from outside.
 	}
 
 	/** @return string */

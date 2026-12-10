@@ -195,6 +195,19 @@ wmds_assert_contains( 'a known icon is an svg', '<svg class="wmds-icon wmds-icon
 wmds_assert_contains( 'hidden from screen readers', 'aria-hidden="true"', WMDS_Templates::icon( 'fuel' ) );
 wmds_assert( 'an unknown one is nothing', '', WMDS_Templates::icon( 'does-not-exist' ) );
 
+foreach ( array( 'Car', 'Motorbike', 'Motorhome', 'VanUpTo7500', 'TruckOver7500', 'Trailer', 'SemiTrailer', 'SemiTrailerTruck', 'Bus', 'AgriculturalVehicle', 'ConstructionMachine', 'ForkLiftTruck' ) as $wmds_class ) {
+	wmds_assert_contains( 'vehicle class ' . $wmds_class . ' has an icon', '<svg class="wmds-icon wmds-icon--vehicle"', WMDS_Templates::vehicle_icon( $wmds_class ) );
+}
+wmds_assert_contains( 'a vehicle icon is hidden from screen readers', 'aria-hidden="true"', WMDS_Templates::vehicle_icon( 'Car' ) );
+wmds_assert( 'an unknown vehicle class has none', '', WMDS_Templates::vehicle_icon( 'Spaceship' ) );
+foreach ( array( 'Limousine', 'EstateCar', 'Cabrio', 'OffRoad', 'SmallCar', 'SportsCar', 'Van', 'OtherCar' ) as $wmds_body ) {
+	wmds_assert_contains( 'car body type ' . $wmds_body . ' has an icon', '<svg class="wmds-icon wmds-icon--vehicle"', WMDS_Templates::vehicle_icon( $wmds_body ) );
+}
+wmds_assert( 'a saloon looks like a car', WMDS_Templates::vehicle_icon( 'Car' ), WMDS_Templates::vehicle_icon( 'Limousine' ) );
+wmds_assert( 'a body type mobile.de lists by the dozen has none', '', WMDS_Templates::vehicle_icon( 'CaterpillarDigger' ) );
+wmds_assert( 'and neither has an empty one', '', WMDS_Templates::vehicle_icon( '' ) );
+wmds_assert_contains( 'the filter sheet closes with an icon', '<svg class="wmds-icon wmds-icon--close"', WMDS_Templates::icon( 'close' ) );
+
 add_filter(
 	'wmds_template',
 	function ( $found, $file ) {

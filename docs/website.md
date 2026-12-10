@@ -74,8 +74,9 @@ field the feed fills:
 
 | Component | Fields |
 |---|---|
+| Tiles with icons | vehicle category (car, van, truck, construction machine …), body type |
 | Search box | title and description |
-| Dropdown | make, model, body type |
+| Dropdown | make, model |
 | Radio buttons | condition |
 | Checkboxes | fuel, transmission, exterior colour |
 | Range slider | price, mileage, power, first registration |
@@ -89,6 +90,19 @@ field the feed fills:
 
 The bundled archive template already carries the bar, so `/fahrzeuge/` filters
 without a shortcode anywhere.
+
+The vehicle category and the body type come first, as tiles with an icon, the
+name and the count. A component only appears when it offers a choice, so a
+dealer who sells only cars sees no vehicle category. The body type shows as
+tiles when every type on offer has an icon — the body types of a car do; the
+dozens of types mobile.de lists for trucks or construction machines do not, and
+then it is a dropdown. Several tiles can be chosen at once.
+
+On a phone the filters sit behind one *Filters* button that counts the active
+filters. It opens them full screen: every filter in one column, the active
+ones as chips under the button, *Reset* and *Show vehicles* fixed at the
+bottom. Escape or the close button returns to the list. Without JavaScript the
+form stays where it is, as on a large screen.
 
 Every option states how many vehicles are behind it, counted against the rest
 of the selection rather than against the whole inventory — an option that

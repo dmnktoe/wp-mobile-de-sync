@@ -4,7 +4,7 @@ Tags: mobile.de, vehicles, dealership, facetwp, contact form 7
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.0
-Stable tag: 2.7.2
+Stable tag: 2.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,12 @@ Pkw-EnVKV, so the bundled German catalogue carries the statutory wording rather
 than a translation of the English source.
 
 == Changelog ==
+
+= 2.8.0 =
+* Added: filter by vehicle category (car, van, truck, construction machine,
+  forklift …) as tiles with icons and counts.
+* Added: body types of cars as tiles with icons; several can be chosen.
+* Added: full-screen filters on phones behind one Filters button.
 
 = 2.7.2 =
 * Fixed: all share buttons have the same corners, also in themes such as

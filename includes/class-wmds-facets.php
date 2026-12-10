@@ -35,6 +35,12 @@ class WMDS_Facets {
 				'type'  => 'search',
 				'label' => __( 'Search', 'wp-mobile-de-sync' ),
 			),
+			'class'     => array(
+				'type'  => 'checkbox',
+				'label' => __( 'Vehicle category', 'wp-mobile-de-sync' ),
+				'meta'  => 'class',
+				'icons' => 'class_key',
+			),
 			'make'      => array(
 				'type'  => 'select',
 				'label' => __( 'Make', 'wp-mobile-de-sync' ),
@@ -46,9 +52,10 @@ class WMDS_Facets {
 				'meta'  => 'model',
 			),
 			'category'  => array(
-				'type'  => 'select',
+				'type'  => 'checkbox',
 				'label' => __( 'Body type', 'wp-mobile-de-sync' ),
 				'meta'  => 'category',
+				'icons' => 'category_key',
 			),
 			'condition' => array(
 				'type'  => 'radio',
@@ -353,6 +360,36 @@ class WMDS_Facets {
 	 */
 	public static function choices( $key, array $selection = array() ) {
 		return WMDS_Facet_Store::choices( $key, $selection );
+	}
+
+	/**
+	 * @param string $key
+	 * @return array<string, string>
+	 */
+	public static function icon_keys( $key ) {
+		return WMDS_Facet_Store::icon_keys( $key );
+	}
+
+	/**
+	 * @param string $key
+	 * @param array  $selection
+	 * @return bool
+	 */
+	public static function tiles( $key, array $selection = array() ) {
+		$choices = self::choices( $key, $selection );
+		$icons   = self::icon_keys( $key );
+
+		if ( count( $choices ) < 2 && empty( $selection[ $key ] ) ) {
+			return false;
+		}
+
+		foreach ( array_keys( $choices ) as $choice ) {
+			if ( ! isset( $icons[ (string) $choice ] ) || '' === WMDS_Templates::vehicle_icon( $icons[ (string) $choice ] ) ) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	/**

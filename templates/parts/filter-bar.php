@@ -17,10 +17,22 @@ if ( $wmds_only ) {
 	$wmds_facets = array_intersect_key( $wmds_facets, array_flip( $wmds_only ) );
 }
 
+$wmds_lead      = array();
 $wmds_primary   = array();
 $wmds_secondary = array();
 foreach ( $wmds_facets as $wmds_key => $wmds_facet ) {
 	$wmds_type = isset( $wmds_facet['type'] ) ? $wmds_facet['type'] : 'select';
+	if ( ! empty( $wmds_facet['icons'] ) ) {
+		if ( WMDS_Facets::tiles( $wmds_key, $wmds_selection ) ) {
+			$wmds_lead[ $wmds_key ] = $wmds_facet;
+			continue;
+		}
+		unset( $wmds_facet['icons'] );
+		if ( count( isset( $wmds_selection[ $wmds_key ] ) ? (array) $wmds_selection[ $wmds_key ] : array() ) < 2 ) {
+			$wmds_type          = 'select';
+			$wmds_facet['type'] = 'select';
+		}
+	}
 	if ( in_array( $wmds_type, array( 'search', 'select' ), true ) ) {
 		$wmds_primary[ $wmds_key ] = $wmds_facet;
 	} else {
@@ -36,6 +48,9 @@ foreach ( array_keys( $wmds_secondary ) as $wmds_key ) {
 }
 
 $wmds_chips = WMDS_Facets::chips( $wmds_selection );
+
+$wmds_panel = wp_unique_id( 'wmds-facets-' );
+$wmds_title = ( '' !== $wmds_heading ) ? $wmds_heading : __( 'Filters', 'wp-mobile-de-sync' );
 
 /**
  * @param string $key
@@ -169,10 +184,11 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 	endif;
 
 	$radio = ( 'radio' === $type );
+	$icons = empty( $facet['icons'] ) ? array() : WMDS_Facets::icon_keys( $key );
 	?>
-	<fieldset class="wmds-facet wmds-facet--<?php echo esc_attr( $type ); ?>">
+	<fieldset class="wmds-facet wmds-facet--<?php echo esc_attr( $type ); ?><?php echo $icons ? ' wmds-facet--icons' : ''; ?>">
 		<legend class="wmds-facet__label"><?php echo esc_html( $label ); ?></legend>
-		<div class="wmds-pills">
+		<div class="wmds-pills<?php echo $icons ? ' wmds-pills--icons' : ''; ?>">
 			<?php if ( $radio ) : ?>
 				<label class="wmds-pill">
 					<input type="radio" name="<?php echo esc_attr( $name ); ?>" value="" <?php checked( null === $value ); ?>>
@@ -181,15 +197,23 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 			<?php endif; ?>
 
 			<?php foreach ( $choices as $choice => $total ) : ?>
-				<label class="wmds-pill">
+				<label class="wmds-pill<?php echo $icons ? ' wmds-tile' : ''; ?>">
 					<input type="<?php echo $radio ? 'radio' : 'checkbox'; ?>"
 						name="<?php echo esc_attr( $radio ? $name : $name . '[]' ); ?>"
 						value="<?php echo esc_attr( $choice ); ?>"
 						<?php checked( in_array( (string) $choice, $chosen, true ) ); ?>>
 					<span class="wmds-pill__text">
-						<?php echo esc_html( $choice ); ?>
+						<?php if ( $icons ) : ?>
+							<?php WMDS_Templates::the_vehicle_icon( isset( $icons[ (string) $choice ] ) ? $icons[ (string) $choice ] : '' ); ?>
+							<span class="wmds-pill__label"><?php echo esc_html( $choice ); ?></span>
+						<?php else : ?>
+							<?php echo esc_html( $choice ); ?>
+						<?php endif; ?>
 						<?php if ( $counts ) : ?>
 							<span class="wmds-pill__count"><?php echo esc_html( number_format_i18n( $total ) ); ?></span>
+						<?php endif; ?>
+						<?php if ( $icons ) : ?>
+							<span class="wmds-pill__check"><?php WMDS_Templates::the_icon( 'check' ); ?></span>
 						<?php endif; ?>
 					</span>
 				</label>
@@ -213,66 +237,98 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 		<input type="hidden" name="<?php echo esc_attr( $wmds_arg ); ?>" value="<?php echo esc_attr( $wmds_arg_value ); ?>">
 	<?php endforeach; ?>
 
-	<?php if ( '' !== $wmds_heading ) : ?>
-		<h2 class="wmds-facets__heading"><?php echo esc_html( $wmds_heading ); ?></h2>
-	<?php endif; ?>
+	<button type="button" class="wmds-button wmds-facets__open" data-wmds-facets-open
+		aria-expanded="false" aria-controls="<?php echo esc_attr( $wmds_panel ); ?>">
+		<?php WMDS_Templates::the_icon( 'sliders' ); ?>
+		<span><?php echo esc_html( $wmds_title ); ?></span>
+		<?php if ( $wmds_chips ) : ?>
+			<span class="wmds-facets__badge"><?php echo esc_html( number_format_i18n( count( $wmds_chips ) ) ); ?></span>
+		<?php endif; ?>
+	</button>
 
-	<?php if ( $wmds_primary ) : ?>
-		<div class="wmds-facets__fields wmds-facets__primary">
-			<?php
-			foreach ( $wmds_primary as $wmds_key => $wmds_facet ) {
-				$wmds_render_facet( $wmds_key, $wmds_facet, $wmds_selection, $wmds_counts );
-			}
-			?>
+	<div class="wmds-facets__panel" id="<?php echo esc_attr( $wmds_panel ); ?>" data-wmds-facets-panel tabindex="-1"
+		aria-labelledby="<?php echo esc_attr( $wmds_panel . '-title' ); ?>">
+
+		<div class="wmds-facets__sheet-head">
+			<h2 class="wmds-facets__sheet-title" id="<?php echo esc_attr( $wmds_panel . '-title' ); ?>"><?php echo esc_html( $wmds_title ); ?></h2>
+			<button type="button" class="wmds-facets__close" data-wmds-facets-close>
+				<?php WMDS_Templates::the_icon( 'close' ); ?>
+				<span class="screen-reader-text"><?php esc_html_e( 'Close filters', 'wp-mobile-de-sync' ); ?></span>
+			</button>
 		</div>
-	<?php endif; ?>
 
-	<?php if ( $wmds_secondary ) : ?>
-		<details class="wmds-facets__more" <?php echo ( $wmds_open || 'sidebar' === $wmds_layout || ! $wmds_primary ) ? 'open' : ''; ?>>
-			<summary class="wmds-facets__toggle">
-				<?php WMDS_Templates::the_icon( 'sliders' ); ?>
-				<span><?php esc_html_e( 'More filters', 'wp-mobile-de-sync' ); ?></span>
-				<?php if ( $wmds_open ) : ?>
-					<span class="wmds-facets__badge"><?php echo esc_html( number_format_i18n( $wmds_open ) ); ?></span>
-				<?php endif; ?>
-				<?php WMDS_Templates::the_icon( 'chevron-down' ); ?>
-			</summary>
-			<div class="wmds-facets__fields wmds-facets__secondary">
+		<?php if ( '' !== $wmds_heading ) : ?>
+			<h2 class="wmds-facets__heading"><?php echo esc_html( $wmds_heading ); ?></h2>
+		<?php endif; ?>
+
+		<?php if ( $wmds_lead ) : ?>
+			<div class="wmds-facets__lead">
 				<?php
-				foreach ( $wmds_secondary as $wmds_key => $wmds_facet ) {
+				foreach ( $wmds_lead as $wmds_key => $wmds_facet ) {
 					$wmds_render_facet( $wmds_key, $wmds_facet, $wmds_selection, $wmds_counts );
 				}
 				?>
 			</div>
-		</details>
-	<?php endif; ?>
+		<?php endif; ?>
 
-	<div class="wmds-facets__actions">
-		<label class="wmds-facet wmds-facet--sort">
-			<span class="wmds-facet__label"><?php esc_html_e( 'Sort by', 'wp-mobile-de-sync' ); ?></span>
-			<span class="wmds-select">
-				<select name="<?php echo esc_attr( WMDS_Facets::PREFIX . 'sort' ); ?>">
-					<?php foreach ( WMDS_Facets::sorts() as $wmds_sort_key => $wmds_sort ) : ?>
-						<option value="<?php echo esc_attr( $wmds_sort_key ); ?>"
-							<?php selected( isset( $wmds_selection['sort'] ) ? $wmds_selection['sort'] : 'newest', $wmds_sort_key ); ?>>
-							<?php echo esc_html( $wmds_sort['label'] ); ?>
-						</option>
-					<?php endforeach; ?>
-				</select>
-			</span>
-		</label>
+		<?php if ( $wmds_primary ) : ?>
+			<div class="wmds-facets__fields wmds-facets__primary">
+				<?php
+				foreach ( $wmds_primary as $wmds_key => $wmds_facet ) {
+					$wmds_render_facet( $wmds_key, $wmds_facet, $wmds_selection, $wmds_counts );
+				}
+				?>
+			</div>
+		<?php endif; ?>
 
-		<div class="wmds-facets__buttons">
-			<?php if ( $wmds_chips ) : ?>
-				<a class="wmds-button wmds-button--quiet" href="<?php echo esc_url( WMDS_Facets::base_url() ); ?>">
-					<?php esc_html_e( 'Reset', 'wp-mobile-de-sync' ); ?>
-				</a>
-			<?php endif; ?>
+		<?php if ( $wmds_secondary ) : ?>
+			<details class="wmds-facets__more" data-wmds-facets-more <?php echo ( $wmds_open || 'sidebar' === $wmds_layout || ! $wmds_primary ) ? 'open' : ''; ?>>
+				<summary class="wmds-facets__toggle">
+					<?php WMDS_Templates::the_icon( 'sliders' ); ?>
+					<span><?php esc_html_e( 'More filters', 'wp-mobile-de-sync' ); ?></span>
+					<?php if ( $wmds_open ) : ?>
+						<span class="wmds-facets__badge"><?php echo esc_html( number_format_i18n( $wmds_open ) ); ?></span>
+					<?php endif; ?>
+					<?php WMDS_Templates::the_icon( 'chevron-down' ); ?>
+				</summary>
+				<div class="wmds-facets__fields wmds-facets__secondary">
+					<?php
+					foreach ( $wmds_secondary as $wmds_key => $wmds_facet ) {
+						$wmds_render_facet( $wmds_key, $wmds_facet, $wmds_selection, $wmds_counts );
+					}
+					?>
+				</div>
+			</details>
+		<?php endif; ?>
 
-			<button type="submit" class="wmds-button wmds-button--primary">
-				<?php esc_html_e( 'Show vehicles', 'wp-mobile-de-sync' ); ?>
-			</button>
+		<div class="wmds-facets__actions">
+			<label class="wmds-facet wmds-facet--sort">
+				<span class="wmds-facet__label"><?php esc_html_e( 'Sort by', 'wp-mobile-de-sync' ); ?></span>
+				<span class="wmds-select">
+					<select name="<?php echo esc_attr( WMDS_Facets::PREFIX . 'sort' ); ?>">
+						<?php foreach ( WMDS_Facets::sorts() as $wmds_sort_key => $wmds_sort ) : ?>
+							<option value="<?php echo esc_attr( $wmds_sort_key ); ?>"
+								<?php selected( isset( $wmds_selection['sort'] ) ? $wmds_selection['sort'] : 'newest', $wmds_sort_key ); ?>>
+								<?php echo esc_html( $wmds_sort['label'] ); ?>
+							</option>
+						<?php endforeach; ?>
+					</select>
+				</span>
+			</label>
+
+			<div class="wmds-facets__buttons">
+				<?php if ( $wmds_chips ) : ?>
+					<a class="wmds-button wmds-button--quiet" href="<?php echo esc_url( WMDS_Facets::base_url() ); ?>">
+						<?php esc_html_e( 'Reset', 'wp-mobile-de-sync' ); ?>
+					</a>
+				<?php endif; ?>
+
+				<button type="submit" class="wmds-button wmds-button--primary">
+					<?php esc_html_e( 'Show vehicles', 'wp-mobile-de-sync' ); ?>
+				</button>
+			</div>
 		</div>
+
 	</div>
 
 	<?php if ( $wmds_chips ) : ?>
