@@ -3,6 +3,16 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versioning follows [Semantic Versioning](https://semver.org/).
 
+## [2.8.1] – 2026-12-10
+
+### Fixed
+- **Vehicles start much higher on the vehicle overview.** On a large screen
+  the vehicle category and body types are single-line pills instead of tall
+  tiles, the vehicle count sits beside the title, the extra *Find your
+  vehicle* heading is gone, and *More filters*, the sort order and the
+  buttons share one row. Long names such as *SUV/Geländewagen/Pickup* are no
+  longer broken mid-word.
+
 ## [2.8.0] – 2026-12-10
 
 ### Added

@@ -4,7 +4,7 @@ Tags: mobile.de, vehicles, dealership, facetwp, contact form 7
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.0
-Stable tag: 2.8.0
+Stable tag: 2.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,11 @@ Pkw-EnVKV, so the bundled German catalogue carries the statutory wording rather
 than a translation of the English source.
 
 == Changelog ==
+
+= 2.8.1 =
+* Fixed: vehicles start much higher on the overview; body types are
+  single-line pills, the count sits beside the title, and More filters,
+  sorting and the buttons share one row.
 
 = 2.8.0 =
 * Added: filter by vehicle category (car, van, truck, construction machine,
