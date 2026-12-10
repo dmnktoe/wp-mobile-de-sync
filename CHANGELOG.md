@@ -3,6 +3,25 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versioning follows [Semantic Versioning](https://semver.org/).
 
+## [2.8.0] – 2026-12-10
+
+### Added
+- **Filter by vehicle category, with icons.** Car, van, truck, semi-trailer
+  truck, construction machine, forklift, tractor, bus, motorhome, motorbike,
+  trailer and semi-trailer each have an icon of their own, shown as a tile
+  with the name and the count. A dealer with only construction machines or
+  only cars sees no category, because there is nothing to choose.
+- **Body types as tiles.** Saloon, estate, convertible, SUV, small car, sports
+  car and van have icons too. For trucks and machines, whose body types
+  mobile.de lists by the dozen, the body type stays a dropdown.
+- **Full-screen filters on phones.** One *Filters* button with the number of
+  active filters opens every filter on a page of its own, with *Show vehicles*
+  always in reach at the bottom.
+
+### Changed
+- Several body types can be chosen at once. Links to a filtered list keep
+  working.
+
 ## [2.7.2] – 2026-12-03
 
 ### Fixed

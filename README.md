@@ -42,7 +42,7 @@ shortcodes — and works with any theme, including block themes.
 <p align="center"><img src="docs/screenshots/vehicle.jpg" alt="A vehicle page with gallery, key facts and enquiry button" width="860"></p>
 
 **A website that is ready**
-- Vehicle overview at `/fahrzeuge/` with search, dropdowns, checkboxes and range sliders — counts per option, filters in the URL, no FacetWP needed.
+- Vehicle overview at `/fahrzeuge/` with vehicle category and body type as icon tiles, search, dropdowns, checkboxes and range sliders — counts per option, filters in the URL, full screen on phones, no FacetWP needed.
 - Detail page with a **full-screen gallery** (thumbnails, keys, swipe), key facts, equipment, emission sticker, manufacturer logo and **similar vehicles**.
 - Consumption, CO₂ class and costs as the **Pkw-EnVKV** asks since 2024 — WLTP phases, electric cars and plug-in hybrids included.
 - **Share buttons** for WhatsApp, Facebook, e-mail and copying the link — plain links, no tracking.

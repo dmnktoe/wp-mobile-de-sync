@@ -2275,6 +2275,15 @@ msgstr "Fahrzeugsuche"
 msgid "More filters"
 msgstr "Weitere Filter"
 
+msgid "Filters"
+msgstr "Filter"
+
+msgid "Close filters"
+msgstr "Filter schließen"
+
+msgid "Vehicle category"
+msgstr "Fahrzeugkategorie"
+
 msgid "Previous"
 msgstr "Zurück"
 

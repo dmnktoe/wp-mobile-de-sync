@@ -64,6 +64,53 @@ class WMDS_Facet_Store {
 
 	/**
 	 * @param string $key
+	 * @return array<string, string>
+	 */
+	public static function icon_keys( $key ) {
+		$facets = WMDS_Facets::definitions();
+		if ( empty( $facets[ $key ]['meta'] ) || empty( $facets[ $key ]['icons'] ) ) {
+			return array();
+		}
+
+		$meta_key = (string) $facets[ $key ]['meta'];
+		$icon_key = (string) $facets[ $key ]['icons'];
+
+		$cache  = WMDS_Facets::CACHE . 'icons_' . md5( self::version() . '|' . $meta_key . '|' . $icon_key );
+		$cached = get_transient( $cache );
+		if ( is_array( $cached ) ) {
+			return $cached;
+		}
+
+		global $wpdb;
+
+		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- cached in the transient below.
+			$wpdb->prepare(
+				"SELECT DISTINCT m.meta_value AS value, k.meta_value AS icon
+				FROM {$wpdb->postmeta} m
+				INNER JOIN {$wpdb->postmeta} k ON k.post_id = m.post_id AND k.meta_key = %s
+				INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id
+				WHERE m.meta_key = %s AND m.meta_value != '' AND k.meta_value != ''
+				  AND p.post_type = %s AND p.post_status = 'publish'",
+				$icon_key,
+				$meta_key,
+				WMDS_CPT
+			)
+		);
+
+		$out = array();
+		foreach ( (array) $rows as $row ) {
+			if ( isset( $row->value, $row->icon ) && ! isset( $out[ (string) $row->value ] ) ) {
+				$out[ (string) $row->value ] = (string) $row->icon;
+			}
+		}
+
+		set_transient( $cache, $out, WMDS_Facets::CACHE_TTL );
+
+		return $out;
+	}
+
+	/**
+	 * @param string $key
 	 * @param array  $selection
 	 * @return array{min:float,max:float}|array
 	 */

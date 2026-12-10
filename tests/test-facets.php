@@ -301,4 +301,35 @@ $wmds_year_chips = WMDS_Facets::chips(
 );
 wmds_assert( 'and its chip reads that way too', '2015 to 2025', $wmds_year_chips[0]['value'] );
 
+wmds_section( 'Vehicle category' );
+
+wmds_assert( 'the vehicle category comes first after the search', array( 'q', 'class' ), array_slice( array_keys( $wmds_definitions ), 0, 2 ) );
+wmds_assert( 'it filters on the class label', 'class', $wmds_definitions['class']['meta'] );
+wmds_assert( 'and draws its icons from the class key', 'class_key', $wmds_definitions['class']['icons'] );
+wmds_assert(
+	'several categories can be chosen at once',
+	array( 'Car', 'Construction machine' ),
+	WMDS_Facets::parse( array( 'wmds_class' => array( 'Car', 'Construction machine' ) ) )['class']
+);
+wmds_assert(
+	'a single value in the URL works too',
+	array( 'Car' ),
+	WMDS_Facets::parse( array( 'wmds_class' => 'Car' ) )['class']
+);
+$wmds_class_chips = WMDS_Facets::chips( array( 'class' => array( 'Car' ) ) );
+wmds_assert( 'its chip names the facet', 'Vehicle category', $wmds_class_chips[0]['label'] );
+wmds_assert( 'the body type draws its icons from the category key', 'category_key', $wmds_definitions['category']['icons'] );
+wmds_assert(
+	'several body types can be chosen at once',
+	array( 'Estate car', 'Saloon' ),
+	WMDS_Facets::parse( array( 'wmds_category' => array( 'Estate car', 'Saloon' ) ) )['category']
+);
+wmds_assert(
+	'and an old link with one body type still works',
+	array( 'Saloon' ),
+	WMDS_Facets::parse( array( 'wmds_category' => 'Saloon' ) )['category']
+);
+wmds_assert( 'a facet without icons asks for none', array(), WMDS_Facets::icon_keys( 'make' ) );
+wmds_assert( 'nor does an unknown one', array(), WMDS_Facets::icon_keys( 'nope' ) );
+
 wmds_result();
