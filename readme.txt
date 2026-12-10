@@ -119,6 +119,8 @@ than a translation of the English source.
 * Fixed: vehicles start much higher on the overview; body types are
   single-line pills, the count sits beside the title, and More filters,
   sorting and the buttons share one row.
+* Fixed: the full-screen filters on phones cover the header of themes such
+  as Salient instead of sliding under it.
 
 = 2.8.0 =
 * Added: filter by vehicle category (car, van, truck, construction machine,

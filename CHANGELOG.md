@@ -12,6 +12,9 @@ versioning follows [Semantic Versioning](https://semver.org/).
   vehicle* heading is gone, and *More filters*, the sort order and the
   buttons share one row. Long names such as *SUV/Geländewagen/Pickup* are no
   longer broken mid-word.
+- **The full-screen filters on phones cover the theme's header.** Themes
+  such as Salient keep their header above the page content, so it covered
+  the top of the filters and their close button.
 
 ## [2.8.0] – 2026-12-10
 
