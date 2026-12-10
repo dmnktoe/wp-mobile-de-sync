@@ -90,7 +90,8 @@ class WMDS_Facet_Store {
 				INNER JOIN {$wpdb->postmeta} k ON k.post_id = m.post_id AND k.meta_key = %s
 				INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id
 				WHERE m.meta_key = %s AND m.meta_value != '' AND k.meta_value != ''
-				  AND p.post_type = %s AND p.post_status = 'publish'",
+				  AND p.post_type = %s AND p.post_status = 'publish'
+				ORDER BY m.meta_value ASC, k.meta_value ASC",
 				$icon_key,
 				$meta_key,
 				WMDS_CPT
@@ -99,8 +100,13 @@ class WMDS_Facet_Store {
 
 		$out = array();
 		foreach ( (array) $rows as $row ) {
-			if ( isset( $row->value, $row->icon ) && ! isset( $out[ (string) $row->value ] ) ) {
-				$out[ (string) $row->value ] = (string) $row->icon;
+			if ( ! isset( $row->value, $row->icon ) ) {
+				continue;
+			}
+
+			$value = (string) $row->value;
+			if ( ! isset( $out[ $value ] ) || ( '' === WMDS_Templates::vehicle_icon( $out[ $value ] ) && '' !== WMDS_Templates::vehicle_icon( (string) $row->icon ) ) ) {
+				$out[ $value ] = (string) $row->icon;
 			}
 		}
 

@@ -379,7 +379,7 @@ class WMDS_Facets {
 		$choices = self::choices( $key, $selection );
 		$icons   = self::icon_keys( $key );
 
-		if ( ! $choices ) {
+		if ( count( $choices ) < 2 && empty( $selection[ $key ] ) ) {
 			return false;
 		}
 

@@ -543,11 +543,11 @@
 	position: relative;
 	flex: 1 1 auto;
 	flex-direction: column;
-	justify-content: center;
+	justify-content: flex-start;
 	gap: 6px;
 	min-width: 0;
 	min-height: 104px;
-	padding: 16px 10px 14px;
+	padding: 18px 10px 14px;
 	border-radius: var(--wmds-radius-md);
 	background: var(--wmds-surface);
 	text-align: center;
@@ -558,8 +558,8 @@
 	width: 48px;
 	height: 32px;
 	margin-bottom: 2px;
-	color: var(--wmds-muted);
-	transition: color .15s ease;
+	opacity: .55;
+	transition: opacity .15s ease;
 }
 
 .wmds-scope .wmds-tile .wmds-pill__label {
@@ -607,7 +607,7 @@
 }
 
 .wmds-scope .wmds-tile:hover svg.wmds-icon--vehicle {
-	color: inherit;
+	opacity: 1;
 }
 
 .wmds-scope .wmds-tile input:checked + .wmds-pill__text,
@@ -622,7 +622,7 @@
 }
 
 .wmds-scope .wmds-tile input:checked + .wmds-pill__text svg.wmds-icon--vehicle {
-	color: inherit;
+	opacity: 1;
 }
 
 .wmds-scope .wmds-tile input:checked + .wmds-pill__text .wmds-pill__count {
@@ -875,6 +875,10 @@
 .wmds-scope .wmds-facets__open,
 .wmds-scope .wmds-facets__sheet-head {
 	display: none;
+}
+
+.wmds-scope .wmds-facets__panel:focus {
+	outline: none;
 }
 
 @keyframes wmds-sheet-in {

@@ -27,8 +27,11 @@ foreach ( $wmds_facets as $wmds_key => $wmds_facet ) {
 			$wmds_lead[ $wmds_key ] = $wmds_facet;
 			continue;
 		}
-		$wmds_type          = 'select';
-		$wmds_facet['type'] = 'select';
+		unset( $wmds_facet['icons'] );
+		if ( count( isset( $wmds_selection[ $wmds_key ] ) ? (array) $wmds_selection[ $wmds_key ] : array() ) < 2 ) {
+			$wmds_type          = 'select';
+			$wmds_facet['type'] = 'select';
+		}
 	}
 	if ( in_array( $wmds_type, array( 'search', 'select' ), true ) ) {
 		$wmds_primary[ $wmds_key ] = $wmds_facet;
@@ -243,7 +246,7 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 		<?php endif; ?>
 	</button>
 
-	<div class="wmds-facets__panel" id="<?php echo esc_attr( $wmds_panel ); ?>" data-wmds-facets-panel
+	<div class="wmds-facets__panel" id="<?php echo esc_attr( $wmds_panel ); ?>" data-wmds-facets-panel tabindex="-1"
 		aria-labelledby="<?php echo esc_attr( $wmds_panel . '-title' ); ?>">
 
 		<div class="wmds-facets__sheet-head">

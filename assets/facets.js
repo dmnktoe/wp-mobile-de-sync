@@ -193,12 +193,18 @@
 			}
 		}
 
+		var closed = [];
+
 		function show() {
 			var more = form.querySelectorAll( '[data-wmds-facets-more]' );
 			var index;
 
+			closed = [];
 			for ( index = 0; index < more.length; index++ ) {
-				more[ index ].open = true;
+				if ( ! more[ index ].open ) {
+					closed.push( more[ index ] );
+					more[ index ].open = true;
+				}
 			}
 
 			form.classList.add( 'wmds-facets--open' );
@@ -212,9 +218,16 @@
 		}
 
 		function hide( restore ) {
+			var index;
+
 			if ( ! form.classList.contains( 'wmds-facets--open' ) ) {
 				return;
 			}
+
+			for ( index = 0; index < closed.length; index++ ) {
+				closed[ index ].open = false;
+			}
+			closed = [];
 
 			form.classList.remove( 'wmds-facets--open' );
 			document.documentElement.classList.remove( 'wmds-locked' );
