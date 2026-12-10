@@ -13,7 +13,7 @@ Every filter and action the plugin offers. All names start with `wmds_`.
 | `wmds_theme_wrapper` | `array( $open, $close )` | wrap a page in the content container a classic theme expects |
 | `wmds_enqueue_styles` | `bool $enqueue` | switch off the bundled stylesheet |
 | `wmds_archive_per_page` | `int $per_page` | vehicles per archive page (default 12) |
-| `wmds_facets` | `array $facets` | add, remove or reorder the filter components; `icons` names the meta key whose value picks a facet's icon (`class_key`, `category_key`) |
+| `wmds_facets` | `array $facets` | add, remove or reorder the filter components; `icons` names the meta key whose value picks a facet's icon (`class_key`, `category_key`); `logos` shows the manufacturer logo of the chosen value in a dropdown (`make`) |
 | `wmds_facet_sorts` | `array $sorts` | change the sort orders on offer |
 | `wmds_logo_url` | `string $url, string $make` | point a make at a different logo |
 | `wmds_emission_sticker_url` | `string $url, string $sticker` | point a sticker at a different file |

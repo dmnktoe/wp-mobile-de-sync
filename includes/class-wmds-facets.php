@@ -45,6 +45,7 @@ class WMDS_Facets {
 				'type'  => 'select',
 				'label' => __( 'Make', 'wp-mobile-de-sync' ),
 				'meta'  => 'make',
+				'logos' => true,
 			),
 			'model'     => array(
 				'type'  => 'select',

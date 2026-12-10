@@ -313,6 +313,27 @@
 	padding-left: 42px;
 }
 
+.wmds-scope .wmds-select__logo {
+	position: absolute;
+	z-index: 2;
+	top: 50%;
+	left: 12px;
+	width: 24px;
+	height: 24px;
+	margin: -12px 0 0;
+	object-fit: contain;
+	pointer-events: none;
+}
+
+.wmds-scope .wmds-select__logo[hidden] {
+	display: none;
+}
+
+.wmds-facets.wmds-scope .wmds-select--has-logo select,
+.wmds-scope .wmds-select.wmds-select--has-logo .select2-container .select2-selection--single {
+	padding-left: 46px;
+}
+
 .wmds-scope .wmds-select .fancy-select-wrap {
 	margin: 0;
 	padding: 0;

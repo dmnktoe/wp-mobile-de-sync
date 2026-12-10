@@ -165,14 +165,27 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 	$chosen = array_map( 'strval', (array) $value );
 
 	if ( 'select' === $type ) :
+		$logos = array();
+		if ( ! empty( $facet['logos'] ) && class_exists( 'WMDS_Logos' ) ) {
+			foreach ( array_keys( $choices ) as $choice ) {
+				$logo = WMDS_Logos::url( (string) $choice );
+				if ( '' !== $logo ) {
+					$logos[ (string) $choice ] = $logo;
+				}
+			}
+		}
+		$current = ( $chosen && isset( $logos[ $chosen[0] ] ) ) ? $logos[ $chosen[0] ] : '';
 		?>
 		<div class="wmds-facet wmds-facet--select">
 			<label class="wmds-facet__label" for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $label ); ?></label>
-			<span class="wmds-select">
+			<span class="wmds-select<?php echo $logos ? ' wmds-select--logo' : ''; ?><?php echo $current ? ' wmds-select--has-logo' : ''; ?>">
+				<?php if ( $logos ) : ?>
+					<img class="wmds-select__logo" src="<?php echo esc_url( $current ); ?>" alt="" width="24" height="24" decoding="async"<?php echo $current ? '' : ' hidden'; ?>>
+				<?php endif; ?>
 				<select id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>">
 					<option value=""><?php esc_html_e( 'Any', 'wp-mobile-de-sync' ); ?></option>
 					<?php foreach ( $choices as $choice => $total ) : ?>
-						<option value="<?php echo esc_attr( $choice ); ?>" <?php selected( in_array( (string) $choice, $chosen, true ) ); ?>>
+						<option value="<?php echo esc_attr( $choice ); ?>"<?php echo isset( $logos[ (string) $choice ] ) ? ' data-logo="' . esc_url( $logos[ (string) $choice ] ) . '"' : ''; ?> <?php selected( in_array( (string) $choice, $chosen, true ) ); ?>>
 							<?php echo esc_html( $counts ? sprintf( '%s (%s)', $choice, number_format_i18n( $total ) ) : $choice ); ?>
 						</option>
 					<?php endforeach; ?>
@@ -303,10 +316,10 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 			<?php endif; ?>
 
 			<div class="wmds-facets__actions">
-				<label class="wmds-facet wmds-facet--sort">
-					<span class="wmds-facet__label"><?php esc_html_e( 'Sort by', 'wp-mobile-de-sync' ); ?></span>
+				<div class="wmds-facet wmds-facet--sort">
+					<label class="wmds-facet__label" for="<?php echo esc_attr( $wmds_panel . '-sort' ); ?>"><?php esc_html_e( 'Sort by', 'wp-mobile-de-sync' ); ?></label>
 					<span class="wmds-select">
-						<select name="<?php echo esc_attr( WMDS_Facets::PREFIX . 'sort' ); ?>">
+						<select id="<?php echo esc_attr( $wmds_panel . '-sort' ); ?>" name="<?php echo esc_attr( WMDS_Facets::PREFIX . 'sort' ); ?>">
 							<?php foreach ( WMDS_Facets::sorts() as $wmds_sort_key => $wmds_sort ) : ?>
 								<option value="<?php echo esc_attr( $wmds_sort_key ); ?>"
 									<?php selected( isset( $wmds_selection['sort'] ) ? $wmds_selection['sort'] : 'newest', $wmds_sort_key ); ?>>
@@ -315,7 +328,7 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 							<?php endforeach; ?>
 						</select>
 					</span>
-				</label>
+				</div>
 
 				<div class="wmds-facets__buttons">
 					<?php if ( $wmds_chips ) : ?>

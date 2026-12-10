@@ -249,6 +249,13 @@ wmds_assert( 'and enqueues', true, wp_style_is( 'wmds', 'enqueued' ) );
 wmds_assert_contains( 'points at the bundled file', 'assets/wmds.css', $GLOBALS['wmds_test_styles']['wmds']['src'] );
 wmds_assert( 'carries the plugin version', WMDS_VERSION, $GLOBALS['wmds_test_styles']['wmds']['version'] );
 
+$wmds_filter_bar = file_get_contents( dirname( __DIR__ ) . '/templates/parts/filter-bar.php' );
+wmds_assert(
+	'no select sits inside a label, or a theme\'s select2 opens twice',
+	0,
+	preg_match( '/<label\b(?:(?!<\/label>).)*<select/s', $wmds_filter_bar )
+);
+
 wmds_test_reset();
 WMDS_Templates::maybe_enqueue( false );
 wmds_assert( 'not wanted, not enqueued', false, wp_style_is( 'wmds', 'enqueued' ) );

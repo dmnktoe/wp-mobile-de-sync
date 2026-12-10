@@ -136,9 +136,48 @@
 			}
 		}
 
+		setUpLogos( form );
 		setUpSheet( form );
 
 		form.classList.add( 'wmds-facets--enhanced' );
+	}
+
+	function setUpLogos( form ) {
+		var wraps = form.querySelectorAll( '.wmds-select--logo' );
+		var index;
+
+		function watch( wrap ) {
+			var select = wrap.querySelector( 'select' );
+			var logo = wrap.querySelector( '.wmds-select__logo' );
+
+			if ( ! select || ! logo ) {
+				return;
+			}
+
+			function update() {
+				var option = select.options[ select.selectedIndex ];
+				var url = option ? option.getAttribute( 'data-logo' ) : '';
+
+				if ( url ) {
+					logo.src = url;
+					logo.hidden = false;
+					wrap.classList.add( 'wmds-select--has-logo' );
+				} else {
+					logo.hidden = true;
+					wrap.classList.remove( 'wmds-select--has-logo' );
+				}
+			}
+
+			if ( window.jQuery ) {
+				window.jQuery( select ).on( 'change', update );
+			} else {
+				select.addEventListener( 'change', update );
+			}
+		}
+
+		for ( index = 0; index < wraps.length; index++ ) {
+			watch( wraps[ index ] );
+		}
 	}
 
 	function setUpSheet( form ) {
