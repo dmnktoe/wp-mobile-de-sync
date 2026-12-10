@@ -2269,9 +2269,6 @@ msgid_plural "%d vehicles in stock"
 msgstr[0] "%d Fahrzeug im Bestand"
 msgstr[1] "%d Fahrzeuge im Bestand"
 
-msgid "Find your vehicle"
-msgstr "Fahrzeugsuche"
-
 msgid "More filters"
 msgstr "Weitere Filter"
 

@@ -194,6 +194,44 @@
 		}
 
 		var closed = [];
+		var spot = null;
+		var inline = null;
+		var tokens = [ 'accent', 'canvas', 'control', 'danger', 'gap', 'line', 'line-strong', 'muted', 'on-accent', 'positive', 'radius', 'radius-md', 'radius-sm', 'ring', 'shadow', 'shadow-lg', 'surface' ];
+
+		function lift() {
+			var style = window.getComputedStyle( form );
+			var index;
+
+			if ( spot || form.parentNode === document.body ) {
+				return;
+			}
+
+			inline = form.getAttribute( 'style' );
+			for ( index = 0; index < tokens.length; index++ ) {
+				form.style.setProperty( '--wmds-' + tokens[ index ], style.getPropertyValue( '--wmds-' + tokens[ index ] ) );
+			}
+
+			spot = document.createElement( 'div' );
+			spot.style.height = form.offsetHeight + 'px';
+			form.parentNode.insertBefore( spot, form );
+			document.body.appendChild( form );
+		}
+
+		function drop() {
+			if ( ! spot ) {
+				return;
+			}
+
+			spot.parentNode.insertBefore( form, spot );
+			spot.parentNode.removeChild( spot );
+			spot = null;
+
+			if ( null === inline ) {
+				form.removeAttribute( 'style' );
+			} else {
+				form.setAttribute( 'style', inline );
+			}
+		}
 
 		function show() {
 			var more = form.querySelectorAll( '[data-wmds-facets-more]' );
@@ -207,6 +245,7 @@
 				}
 			}
 
+			lift();
 			form.classList.add( 'wmds-facets--open' );
 			document.documentElement.classList.add( 'wmds-locked' );
 			opener.setAttribute( 'aria-expanded', 'true' );
@@ -230,6 +269,7 @@
 			closed = [];
 
 			form.classList.remove( 'wmds-facets--open' );
+			drop();
 			document.documentElement.classList.remove( 'wmds-locked' );
 			opener.setAttribute( 'aria-expanded', 'false' );
 			panel.removeAttribute( 'role' );

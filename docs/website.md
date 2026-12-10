@@ -96,7 +96,9 @@ name and the count. A component only appears when it offers a choice, so a
 dealer who sells only cars sees no vehicle category. The body type shows as
 tiles when every type on offer has an icon — the body types of a car do; the
 dozens of types mobile.de lists for trucks or construction machines do not, and
-then it is a dropdown. Several tiles can be chosen at once.
+then it is a dropdown. Several tiles can be chosen at once. On a large screen
+the tiles are single-line pills, and *More filters*, the sort order and the
+buttons share one row, so the first vehicles stay in view.
 
 On a phone the filters sit behind one *Filters* button that counts the active
 filters. It opens them full screen: every filter in one column, the active
