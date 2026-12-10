@@ -306,6 +306,11 @@ $wmds_year_chips = WMDS_Facets::chips(
 );
 wmds_assert( 'and its chip reads that way too', '2015 to 2025', $wmds_year_chips[0]['value'] );
 
+wmds_section( 'Make' );
+
+wmds_assert( 'the make shows the logo of the chosen make', true, $wmds_definitions['make']['logos'] );
+wmds_assert( 'the model shows none', false, isset( $wmds_definitions['model']['logos'] ) );
+
 wmds_section( 'Vehicle category' );
 
 wmds_assert( 'the vehicle category comes first after the search', array( 'q', 'class' ), array_slice( array_keys( $wmds_definitions ), 0, 2 ) );

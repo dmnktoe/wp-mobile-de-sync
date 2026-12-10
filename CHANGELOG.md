@@ -3,6 +3,17 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versioning follows [Semantic Versioning](https://semver.org/).
 
+## [2.8.2] – 2026-12-10
+
+### Added
+- **The logo of the chosen make in the filter.** The make dropdown shows the
+  manufacturer logo beside the make you picked.
+
+### Fixed
+- **The sort order opens only one list.** In themes that replace dropdowns
+  with their own (Salient, for example), choosing a sort order opened the
+  theme's list and the browser's menu on top of each other.
+
 ## [2.8.1] – 2026-12-10
 
 ### Fixed

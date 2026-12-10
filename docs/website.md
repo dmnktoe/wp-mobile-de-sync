@@ -230,7 +230,8 @@ A dark set of values ships with it and is opt-in: put the class `wmds-dark` on
 ## Logos and emission stickers
 
 32 manufacturer logos ship with the plugin, from Abarth to Volvo, output via
-`[vehicle-logo]` and on every card and detail page. For a missing make, drop a
+`[vehicle-logo]`, on every card and detail page and beside the chosen make in
+the filter bar. For a missing make, drop a
 file into `wp-content/uploads/wmds-logos/` named after the make (`Tesla.png`).
 Case, spaces and special characters do not matter — the lookup normalises both
 sides, and `VW` finds `Volkswagen`.
