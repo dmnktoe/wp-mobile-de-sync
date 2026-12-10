@@ -41,7 +41,6 @@ $wmds_found     = (int) $GLOBALS['wp_query']->found_posts;
 			'selection' => $wmds_selection,
 			'layout'    => 'bar',
 			'counts'    => true,
-			'heading'   => __( 'Find your vehicle', 'wp-mobile-de-sync' ),
 		)
 	);
 	?>
