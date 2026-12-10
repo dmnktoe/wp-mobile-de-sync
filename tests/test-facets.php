@@ -20,6 +20,10 @@ function home_url( $path = '/' ) {
 	return 'https://example.invalid' . $path;
 }
 
+function get_option( $key, $default = false ) {
+	return $default;
+}
+
 require_once __DIR__ . '/../includes/class-wmds-str.php';
 require_once __DIR__ . '/../includes/class-wmds-num.php';
 require_once __DIR__ . '/../includes/class-wmds-date.php';
@@ -29,6 +33,7 @@ require_once __DIR__ . '/../includes/class-wmds-facet-request.php';
 require_once __DIR__ . '/../includes/class-wmds-facet-query.php';
 require_once __DIR__ . '/../includes/class-wmds-facet-store.php';
 require_once __DIR__ . '/../includes/class-wmds-facets.php';
+require_once __DIR__ . '/../includes/class-wmds-templates.php';
 
 wmds_section( 'Reading a request' );
 
@@ -329,6 +334,61 @@ wmds_assert(
 	array( 'Saloon' ),
 	WMDS_Facets::parse( array( 'wmds_category' => 'Saloon' ) )['category']
 );
+
+$wmds_seed = static function ( $meta, $choices, $icon_meta, $icons ) {
+	$version = (string) get_option( WMDS_Facet_Store::OPT_VERSION, '0' );
+
+	$GLOBALS['wmds_test_transients'][ WMDS_Facets::CACHE . 'choices_' . md5( $version . '|' . $meta . '|' . wp_json_encode( null ) ) ] = $choices;
+	$GLOBALS['wmds_test_transients'][ WMDS_Facets::CACHE . 'icons_' . md5( $version . '|' . $meta . '|' . $icon_meta ) ]               = $icons;
+};
+
+$wmds_seed( 'class', array( 'Car' => 12 ), 'class_key', array( 'Car' => 'Car' ) );
+wmds_assert( 'a dealer with only cars gets no vehicle category tiles', false, WMDS_Facets::tiles( 'class' ) );
+wmds_assert( 'there is only the one choice, which the bar leaves out', array( 'Car' => 12 ), WMDS_Facets::choices( 'class' ) );
+wmds_assert( 'unless the category is already chosen, so it can be taken back', true, WMDS_Facets::tiles( 'class', array( 'class' => array( 'Car' ) ) ) );
+
+$wmds_seed(
+	'class',
+	array(
+		'Car'                  => 4,
+		'Construction machine' => 6,
+	),
+	'class_key',
+	array(
+		'Car'                  => 'Car',
+		'Construction machine' => 'ConstructionMachine',
+	)
+);
+wmds_assert( 'two categories are tiles', true, WMDS_Facets::tiles( 'class' ) );
+
+$wmds_seed(
+	'category',
+	array(
+		'Estate car' => 3,
+		'Saloon'     => 2,
+	),
+	'category_key',
+	array(
+		'Estate car' => 'EstateCar',
+		'Saloon'     => 'Limousine',
+	)
+);
+wmds_assert( 'the body types of cars are tiles, also when only cars are in stock', true, WMDS_Facets::tiles( 'category' ) );
+
+$wmds_seed(
+	'category',
+	array(
+		'Caterpillar digger' => 4,
+		'Wheel loader'       => 2,
+	),
+	'category_key',
+	array(
+		'Caterpillar digger' => 'CaterpillarDigger',
+		'Wheel loader'       => 'WheelLoader',
+	)
+);
+wmds_assert( 'body types without icons are a dropdown', false, WMDS_Facets::tiles( 'category' ) );
+
 wmds_assert( 'a facet without icons asks for none', array(), WMDS_Facets::icon_keys( 'make' ) );
 wmds_assert( 'nor does an unknown one', array(), WMDS_Facets::icon_keys( 'nope' ) );
 
