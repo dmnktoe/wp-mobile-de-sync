@@ -4,7 +4,7 @@ Tags: mobile.de, vehicles, dealership, facetwp, contact form 7
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.0
-Stable tag: 2.8.2
+Stable tag: 2.8.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,11 @@ Pkw-EnVKV, so the bundled German catalogue carries the statutory wording rather
 than a translation of the English source.
 
 == Changelog ==
+
+= 2.8.3 =
+* Fixed: a price, mileage or power limit typed with a decimal (12500,50) was
+  read ten times too high.
+* Changed: a new plugin icon on the update screen.
 
 = 2.8.2 =
 * Added: the logo of the chosen make in the make filter.

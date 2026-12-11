@@ -137,7 +137,7 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 						name="<?php echo esc_attr( $name . '_min' ); ?>"
 						step="any"
 						placeholder="<?php echo esc_attr( WMDS_Facets::number( $bounds['min'], $grouping ) ); ?>"
-						value="<?php echo esc_attr( isset( $value['min'] ) ? $value['min'] : '' ); ?>">
+						value="<?php echo esc_attr( isset( $value['min'] ) ? round( (float) $value['min'], 2 ) : '' ); ?>">
 				</label>
 				<span class="wmds-range__dash" aria-hidden="true">–</span>
 				<label>
@@ -146,7 +146,7 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 						name="<?php echo esc_attr( $name . '_max' ); ?>"
 						step="any"
 						placeholder="<?php echo esc_attr( WMDS_Facets::number( $bounds['max'], $grouping ) ); ?>"
-						value="<?php echo esc_attr( isset( $value['max'] ) ? $value['max'] : '' ); ?>">
+						value="<?php echo esc_attr( isset( $value['max'] ) ? round( (float) $value['max'], 2 ) : '' ); ?>">
 				</label>
 				<?php if ( '' !== $unit ) : ?>
 					<span class="wmds-range__unit"><?php echo esc_html( $unit ); ?></span>

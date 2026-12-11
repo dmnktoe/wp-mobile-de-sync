@@ -3,6 +3,17 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versioning follows [Semantic Versioning](https://semver.org/).
 
+## [2.8.3] – 2026-12-11
+
+### Fixed
+- **A price, mileage or power limit with a decimal is no longer read ten
+  times too high.** A limit typed as *12500,50* reaches the site as *12500.5*,
+  and the filter read that as 125,005. Limits without a decimal were never
+  affected.
+
+### Changed
+- A new icon for the plugin on the update screen.
+
 ## [2.8.2] – 2026-12-10
 
 ### Added

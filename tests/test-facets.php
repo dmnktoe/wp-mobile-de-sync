@@ -59,6 +59,19 @@ wmds_assert(
 	$selection['price']
 );
 wmds_assert( 'a known sort survives', 'price-asc', $selection['sort'] );
+
+$decimal = WMDS_Facets::parse( array( 'wmds_price_min' => '12500.5' ) );
+wmds_assert( 'a decimal bound from the number field is read as typed', 12500.5, $decimal['price']['min'] );
+wmds_assert(
+	'and comes back the same from its own link',
+	$decimal,
+	WMDS_Facets::parse( WMDS_Facets::to_query( $decimal ) )
+);
+wmds_assert(
+	'a bound is written with two decimals at most',
+	array( 'wmds_price_min' => 0.13 ),
+	WMDS_Facets::to_query( array( 'price' => array( 'min' => 0.1251 ) ) )
+);
 wmds_assert( 'anything else is dropped', false, isset( $selection['unrelated'] ) );
 
 wmds_assert(

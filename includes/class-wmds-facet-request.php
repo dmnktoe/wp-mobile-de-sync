@@ -240,7 +240,7 @@ class WMDS_Facet_Request {
 			if ( 'range' === $type ) {
 				foreach ( array( 'min', 'max' ) as $bound ) {
 					if ( isset( $value[ $bound ] ) ) {
-						$out[ WMDS_Facets::PREFIX . $key . '_' . $bound ] = $value[ $bound ];
+						$out[ WMDS_Facets::PREFIX . $key . '_' . $bound ] = round( (float) $value[ $bound ], 2 );
 					}
 				}
 				continue;
