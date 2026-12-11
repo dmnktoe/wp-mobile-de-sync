@@ -2,6 +2,8 @@
 
 [← README](../README.md)
 
+<img src="screenshots/enquiries.jpg" alt="The enquiry form with its unnoticed spam check, and the stored enquiries (illustration)" width="860">
+
 - [The form](#the-form)
 - [Status and replies](#status-and-replies)
 - [Spam](#spam)

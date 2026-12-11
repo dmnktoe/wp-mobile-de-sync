@@ -2,6 +2,8 @@
 
 [← README](../README.md)
 
+<img src="screenshots/overview.jpg" alt="The vehicle overview: categories with icons, filters and vehicle cards (illustration)" width="860">
+
 - [Pages that work out of the box](#pages-that-work-out-of-the-box)
 - [Consumption and emissions](#consumption-and-emissions)
 - [Gallery and sharing](#gallery-and-sharing)
