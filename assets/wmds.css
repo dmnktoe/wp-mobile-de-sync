@@ -1257,6 +1257,20 @@ html.wmds-locked body {
 	font-size: 15px;
 }
 
+.wmds-scope .wmds-results {
+	scroll-margin-top: var(--wmds-sticky-top);
+	transition: opacity .2s ease;
+}
+
+.wmds-scope .wmds-results:focus {
+	outline: none;
+}
+
+.wmds-scope .wmds-results[aria-busy="true"] {
+	opacity: .45;
+	pointer-events: none;
+}
+
 .wmds-scope .wmds-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
@@ -2777,6 +2791,7 @@ html.wmds-lightbox-open {
 		transition: none;
 	}
 
+	.wmds-scope .wmds-results,
 	.wmds-scope .wmds-card,
 	.wmds-scope .wmds-card__image img,
 	.wmds-scope .wmds-gallery__nav,

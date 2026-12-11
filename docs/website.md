@@ -160,10 +160,21 @@ matching vehicles*) before the form is sent, through
 `admin-ajax.php?action=wmds_facet_counts`. Counts and slider bounds are cached for ten minutes and dropped whenever a
 vehicle changes.
 
+Filters and pages change without reloading the page. On a large screen a
+ticked tile, a chosen make, a moved slider or a new sort order shows its
+vehicles at once; the search applies with Enter or *Show vehicles*, and on a
+phone the full-screen filters apply with *Show vehicles*. Page numbers, the
+chips and *Reset* work the same way, and a new page scrolls back to the top of
+the list. The address follows along, so the back button, a bookmark or a
+shared link lead to the same list. The page asks the server for the very
+address a reload would, so page caches serve it as usual. A list that cannot
+be loaded this way — an error, or a filter bar on another page that points to
+the overview — is opened as an ordinary page.
+
 The bar is a plain GET form. Without JavaScript the sliders fall back to the
-number fields they mirror and the counts change when the form is sent; nothing
-else changes — the filters live in the
-URL, so a filtered list can be linked, bookmarked, paginated and cached.
+number fields they mirror, the counts change when the form is sent and every
+filter and page loads a new page; nothing else changes — the filters live in
+the URL, so a filtered list can be linked, bookmarked, paginated and cached.
 
 `[vehicle-count]` prints how many vehicles the current filters leave;
 `[vehicle-count filtered="no"]` prints the size of the whole inventory.

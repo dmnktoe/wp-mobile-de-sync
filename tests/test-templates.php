@@ -266,6 +266,19 @@ wmds_assert(
 	preg_match( '/<label\b(?:(?!<\/label>).)*<select/s', $wmds_filter_bar )
 );
 
+foreach ( array( 'archive-fahrzeuge.php', 'vehicle-list.php' ) as $wmds_list_template ) {
+	wmds_assert(
+		$wmds_list_template . ' marks its results once, so filters and pages swap them without a reload',
+		1,
+		substr_count( file_get_contents( dirname( __DIR__ ) . '/templates/' . $wmds_list_template ), 'data-wmds-swap="results"' )
+	);
+}
+wmds_assert_contains(
+	'the vehicle count of the overview is swapped and announced along with them',
+	'data-wmds-swap="lead" aria-live="polite"',
+	file_get_contents( dirname( __DIR__ ) . '/templates/archive-fahrzeuge.php' )
+);
+
 wmds_assert( 'nothing set on the design tab: the stylesheet goes out as it is', false, isset( $GLOBALS['wmds_test_styles']['wmds']['inline'] ) );
 
 wmds_test_reset();
