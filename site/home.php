@@ -78,7 +78,7 @@ $wmds_arrow  = '<svg class="arrow" viewBox="0 0 16 16" width="16" height="16" ar
 		<?php endif; ?>
 
 		<?php foreach ( $highlights as $wmds_index => $wmds_group ) : ?>
-			<div class="chapter<?php echo 1 === $wmds_index % 2 ? ' chapter--flip' : ''; ?>" id="<?php echo $site->e( 'highlight-' . ( $wmds_index + 1 ) ); ?>">
+			<div class="chapter<?php echo count( $wmds_group['items'] ) >= 6 ? ' chapter--grid' : ( 1 === $wmds_index % 2 ? ' chapter--flip' : '' ); ?>" id="<?php echo $site->e( 'highlight-' . ( $wmds_index + 1 ) ); ?>">
 				<div class="chapter__text">
 					<span class="chapter__num" aria-hidden="true"><?php echo $site->e( sprintf( '%02d', $wmds_index + 1 ) ); ?></span>
 					<h3><?php echo $site->md( $wmds_group['title'] ); ?></h3>

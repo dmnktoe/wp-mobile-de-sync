@@ -3,6 +3,24 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versioning follows [Semantic Versioning](https://semver.org/).
 
+## [2.10.1] – 2026-12-11
+
+### Fixed
+- **Prices line up across a row of vehicle cards.** A card with a consumption
+  line or a price rating used to set its price lower than its neighbours, and
+  lost the divider above it. Now price and divider sit at the same height in
+  every card; the price rating moves above the divider, a former price beside
+  the price.
+- **A theme's heading style no longer enlarges the card titles.** Some themes
+  turned them into large, thin headings that crowded the card.
+- **The consumption line keeps its distance** from the facts above it.
+
+### Changed
+- **Specifications read like a data sheet.** Each group (vehicle, engine,
+  exterior and interior, …) is a row of its own, with every value under its
+  label, so long values wrap instead of running past their column. Phones show
+  two values side by side.
+
 ## [2.10.0] – 2026-12-11
 
 ### Added

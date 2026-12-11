@@ -8,6 +8,7 @@ return array(
 	'vehicle-overview-with-filters'        => '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
 	'a-vehicle-page-with-everything-on-it' => '<rect x="3" y="4" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9" r="1.5"/><path d="m20.5 15.5-4.5-4.5-9 7.5"/>',
 	'pkw-envkv-included'                   => '<path d="M4 5.5h7M4 10h10M4 14.5h13M4 19h16"/>',
+	'price-signals'                        => '<path d="M3 6.5 9 12.5l4-4 8 8"/><path d="M15.5 16.5H21v-5.5"/>',
 	'share-buttons'                        => '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/>',
 	'no-dead-ends'                         => '<path d="M12 3v18"/><path d="M5 5.5h11l2.5 2.5-2.5 2.5H5z"/><path d="M19 13H8l-2.5 2.5L8 18h11z"/>',
 	'structured-data'                      => '<path d="M8 4c-2 0-3 1-3 3v2c0 1.5-.7 2.5-2 3 1.3.5 2 1.5 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5.7 2.5 2 3-1.3.5-2 1.5-2 3v2c0 2-1 3-3 3"/>',
@@ -18,6 +19,6 @@ return array(
 	'spam-protection-without-captcha'      => '<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>',
 	'contact-form-7-and-mail-checks'       => '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>',
 	'one-health-verdict-everywhere'        => '<path d="M3 12h4l2.5-6 5 12 2.5-6h4"/>',
-	'five-tabs'                            => '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 4v5"/>',
+	'six-tabs'                             => '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 4v5"/>',
 	'wp-cli'                               => '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 10 3 2.5L7 15M12.5 15H17"/>',
 );
