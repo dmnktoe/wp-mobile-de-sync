@@ -713,9 +713,11 @@ class WMDS_Site_Builder {
 		$this->mkdir( $this->out . '/screenshots' );
 
 		$copies = array(
-			'site/style.css' => 'assets/style.css',
-			'site/site.js'   => 'assets/site.js',
-			'docs/icon.svg'  => 'icon.svg',
+			'site/style.css'       => 'assets/style.css',
+			'site/site.js'         => 'assets/site.js',
+			'site/dm-sans.woff2'   => 'assets/dm-sans.woff2',
+			'site/dm-sans-OFL.txt' => 'assets/dm-sans-OFL.txt',
+			'docs/icon.svg'        => 'icon.svg',
 		);
 
 		foreach ( glob( $this->root . '/docs/screenshots/*' ) as $image ) {
