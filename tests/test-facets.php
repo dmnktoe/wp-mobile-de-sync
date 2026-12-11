@@ -408,6 +408,105 @@ $wmds_seed(
 );
 wmds_assert( 'body types without icons are a dropdown', false, WMDS_Facets::tiles( 'category' ) );
 
+wmds_section( 'Choices stay in place while the selection narrows' );
+
+class WP_Query {
+	/** @var int[] */
+	public $posts = array();
+
+	/** @var int */
+	public $found_posts = 0;
+
+	/** @param array $args */
+	public function __construct( $args = array() ) {
+		$this->posts       = isset( $GLOBALS['wmds_test_query_ids'] ) ? $GLOBALS['wmds_test_query_ids'] : array();
+		$this->found_posts = count( $this->posts );
+	}
+}
+
+$wmds_seed_for = static function ( $meta, $ids, $choices ) {
+	$version = (string) get_option( WMDS_Facet_Store::OPT_VERSION, '0' );
+
+	$GLOBALS['wmds_test_transients'][ WMDS_Facets::CACHE . 'choices_' . md5( $version . '|' . $meta . '|' . wp_json_encode( $ids ) ) ] = $choices;
+};
+
+$GLOBALS['wmds_test_query_ids'] = array( 10, 11, 12 );
+$wmds_seed(
+	'make',
+	array(
+		'ALPINA' => 1,
+		'Audi'   => 3,
+		'BMW'    => 5,
+	),
+	'',
+	array()
+);
+$wmds_seed_for( 'make', array( 10, 11, 12 ), array( 'BMW' => 3 ) );
+$wmds_cabrio = array( 'category' => array( 'Cabrio' ) );
+
+wmds_assert( 'a dropdown lists the makes the rest of the selection has', array( 'BMW' => 3 ), WMDS_Facets::options( 'make', $wmds_cabrio ) );
+wmds_assert(
+	'a chosen make stays in it with nothing found, so the dropdown never claims "Any"',
+	array(
+		'ALPINA' => 0,
+		'BMW'    => 3,
+	),
+	WMDS_Facets::options( 'make', $wmds_cabrio + array( 'make' => array( 'ALPINA' ) ) )
+);
+wmds_assert(
+	'pills get every make of the stock, the empty ones at nought',
+	array(
+		'ALPINA' => 0,
+		'Audi'   => 0,
+		'BMW'    => 3,
+	),
+	WMDS_Facets::options( 'make', $wmds_cabrio, true )
+);
+wmds_assert( 'a facet with two values in stock is offered, whatever is chosen', true, WMDS_Facets::offered( 'make', $wmds_cabrio ) );
+
+$wmds_seed(
+	'category',
+	array(
+		'Cabrio' => 3,
+		'SUV'    => 86,
+	),
+	'category_key',
+	array(
+		'Cabrio' => 'Cabrio',
+		'SUV'    => 'OffRoad',
+	)
+);
+$wmds_seed_for( 'category', array( 10, 11, 12 ), array( 'SUV' => 1 ) );
+wmds_assert( 'the body type tiles stay when one make leaves one body type', true, WMDS_Facets::tiles( 'category', array( 'make' => array( 'ALPINA' ) ) ) );
+
+$wmds_seed( 'class', array( 'Car' => 12 ), 'class_key', array( 'Car' => 'Car' ) );
+wmds_assert( 'a facet with one value in stock is left out', false, WMDS_Facets::offered( 'class' ) );
+wmds_assert( 'unless it is chosen', true, WMDS_Facets::offered( 'class', array( 'class' => array( 'Car' ) ) ) );
+
+foreach ( array( 'model', 'condition', 'fuel', 'gearbox', 'exteriorColor', 'priceRating_badge' ) as $wmds_meta ) {
+	$wmds_seed( $wmds_meta, array(), '', array() );
+	$wmds_seed_for( $wmds_meta, array( 10, 11, 12 ), array() );
+}
+$wmds_seed_for( 'class', array( 10, 11, 12 ), array( 'Car' => 3 ) );
+
+$wmds_counts = WMDS_Facets::counts( $wmds_cabrio + array( 'make' => array( 'ALPINA' ) ) );
+wmds_assert( 'the live counts carry the number of vehicles', 3, $wmds_counts['total'] );
+wmds_assert( 'and the label of the button', 'Show 3 vehicles', $wmds_counts['button'] );
+wmds_assert(
+	'a make with nothing found is sent as nought',
+	array(
+		'value' => 'ALPINA',
+		'count' => 0,
+		'text'  => '0',
+	),
+	$wmds_counts['facets']['make'][0]
+);
+wmds_assert( 'search and ranges have no counts', false, isset( $wmds_counts['facets']['q'] ) || isset( $wmds_counts['facets']['price'] ) );
+wmds_assert( 'no vehicle found says so on the button', 'No matching vehicles', WMDS_Facets::button_label( 0 ) );
+wmds_assert( 'one vehicle in the singular', 'Show 1 vehicle', WMDS_Facets::button_label( 1 ) );
+
+unset( $GLOBALS['wmds_test_query_ids'] );
+
 wmds_assert( 'a facet without icons asks for none', array(), WMDS_Facets::icon_keys( 'make' ) );
 wmds_assert( 'nor does an unknown one', array(), WMDS_Facets::icon_keys( 'nope' ) );
 

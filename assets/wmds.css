@@ -664,6 +664,21 @@
 	transform: none;
 }
 
+.wmds-scope .wmds-pill--empty {
+	cursor: default;
+}
+
+.wmds-scope .wmds-pill--empty .wmds-pill__text,
+.wmds-scope .wmds-pill--empty:hover .wmds-pill__text {
+	border-color: var(--wmds-line);
+	box-shadow: none;
+	opacity: .45;
+}
+
+.wmds-scope .wmds-facets[aria-busy="true"] .wmds-pill__count {
+	opacity: .3;
+}
+
 .wmds-scope .wmds-tile:active .wmds-pill__text {
 	transform: scale(.98);
 }

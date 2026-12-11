@@ -157,10 +157,11 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 		return;
 	endif;
 
-	$choices = WMDS_Facets::choices( $key, $selection );
-	if ( count( $choices ) < 2 && ! $value ) {
+	if ( ! WMDS_Facets::offered( $key, $selection ) ) {
 		return;
 	}
+
+	$choices = WMDS_Facets::options( $key, $selection, 'select' !== $type );
 
 	$chosen = array_map( 'strval', (array) $value );
 
@@ -210,11 +211,13 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 			<?php endif; ?>
 
 			<?php foreach ( $choices as $choice => $total ) : ?>
-				<label class="wmds-pill<?php echo $icons ? ' wmds-tile' : ''; ?>">
+				<?php $empty = ( 0 === $total && ! in_array( (string) $choice, $chosen, true ) ); ?>
+				<label class="wmds-pill<?php echo $icons ? ' wmds-tile' : ''; ?><?php echo $empty ? ' wmds-pill--empty' : ''; ?>">
 					<input type="<?php echo $radio ? 'radio' : 'checkbox'; ?>"
 						name="<?php echo esc_attr( $radio ? $name : $name . '[]' ); ?>"
 						value="<?php echo esc_attr( $choice ); ?>"
-						<?php checked( in_array( (string) $choice, $chosen, true ) ); ?>>
+						<?php checked( in_array( (string) $choice, $chosen, true ) ); ?>
+						<?php disabled( $empty ); ?>>
 					<span class="wmds-pill__text">
 						<?php if ( $icons ) : ?>
 							<?php WMDS_Templates::the_vehicle_icon( isset( $icons[ (string) $choice ] ) ? $icons[ (string) $choice ] : '' ); ?>
@@ -237,7 +240,8 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 };
 ?>
 <form class="wmds-scope wmds-facets wmds-facets--<?php echo esc_attr( $wmds_layout ); ?>" method="get"
-	action="<?php echo esc_url( WMDS_Facets::base_url() ); ?>" data-wmds-facets>
+	action="<?php echo esc_url( WMDS_Facets::base_url() ); ?>" data-wmds-facets
+	data-wmds-facets-counts="<?php echo esc_url( WMDS_Facets::counts_url() ); ?>"<?php echo $wmds_counts ? ' data-wmds-counts' : ''; ?>>
 
 	<?php
 	$wmds_base_args = array();
@@ -337,7 +341,7 @@ $wmds_render_facet = static function ( $key, array $facet, array $selection, $co
 						</a>
 					<?php endif; ?>
 
-					<button type="submit" class="wmds-button wmds-button--primary">
+					<button type="submit" class="wmds-button wmds-button--primary" data-wmds-facets-submit>
 						<?php esc_html_e( 'Show vehicles', 'wp-mobile-de-sync' ); ?>
 					</button>
 				</div>
