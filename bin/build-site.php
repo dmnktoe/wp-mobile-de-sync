@@ -62,6 +62,12 @@ class WMDS_Site_Builder {
 	/** @var array{src:string,alt:string,width:int,height:int}|null */
 	private $image;
 
+	/** @var array{assets:array<string,string>,tiles:array<int,array<string,mixed>>} */
+	private $bento = array(
+		'assets' => array(),
+		'tiles'  => array(),
+	);
+
 	/**
 	 * @param string $root
 	 * @param string $out
@@ -107,6 +113,14 @@ class WMDS_Site_Builder {
 		$intro       = substr( $readme, 0, (int) strpos( $readme, "\n## " ) );
 		$images      = $this->images( $intro, 'README.md' );
 		$this->image = $images ? $images[0] : null;
+
+		$this->bento = include $this->root . '/site/bento.php';
+
+		foreach ( array_keys( $this->bento['assets'] ) as $asset ) {
+			if ( ! is_file( $this->root . '/' . $asset ) ) {
+				$this->errors[] = "site/bento.php: {$asset} does not exist.";
+			}
+		}
 
 		$this->build_home( $readme );
 
@@ -229,11 +243,10 @@ class WMDS_Site_Builder {
 
 	/** @param string $readme */
 	private function build_home( $readme ) {
-		$parts       = preg_split( '/^## (.+)$/m', $readme, -1, PREG_SPLIT_DELIM_CAPTURE );
-		$intro       = array_shift( $parts );
-		$sections    = array();
-		$highlights  = array();
-		$screenshots = array();
+		$parts      = preg_split( '/^## (.+)$/m', $readme, -1, PREG_SPLIT_DELIM_CAPTURE );
+		$intro      = array_shift( $parts );
+		$sections   = array();
+		$highlights = array();
 
 		$tagline = preg_match( '/^\*\*(.+)\*\*\s*$/m', $intro, $match ) ? $match[1] : $this->meta['description'];
 
@@ -252,8 +265,7 @@ class WMDS_Site_Builder {
 			}
 
 			if ( 'Highlights' === $title ) {
-				$screenshots = $this->images( $body, 'README.md' );
-				$highlights  = $this->split_highlights( $body );
+				$highlights = $this->split_highlights( $body );
 				continue;
 			}
 
@@ -268,13 +280,13 @@ class WMDS_Site_Builder {
 		$body = $this->template(
 			'home',
 			array(
-				'tagline'     => $tagline,
-				'lead'        => $this->markdown( $lead, 'README.md', 'index.html' ),
-				'hero_image'  => $this->image,
-				'highlights'  => $highlights,
-				'screenshots' => $screenshots,
-				'releases'    => $this->recent_releases( 3 ),
-				'sections'    => $sections,
+				'tagline'    => $tagline,
+				'lead'       => $this->markdown( $lead, 'README.md', 'index.html' ),
+				'hero_image' => $this->image,
+				'highlights' => $highlights,
+				'bento'      => $this->bento['tiles'],
+				'releases'   => $this->recent_releases( 3 ),
+				'sections'   => $sections,
 			)
 		);
 
@@ -292,21 +304,62 @@ class WMDS_Site_Builder {
 
 	/**
 	 * @param string $markdown
-	 * @return array<int,array{title:string,html:string}>
+	 * @return array<int,array{title:string,href:string,items:array<int,array{title:string,html:string,icon:string}>,images:array<int,array{src:string,alt:string,width:int,height:int}>}>
 	 */
 	private function split_highlights( $markdown ) {
-		$markdown = preg_replace( '/^<p[^>]*>.*<\/p>\s*$/m', '', $markdown );
-		$parts    = preg_split( '/^\*\*(.+)\*\*\s*$/m', $markdown, -1, PREG_SPLIT_DELIM_CAPTURE );
-		$groups   = array();
+		$icons  = include $this->root . '/site/icons.php';
+		$parts  = preg_split( '/^\*\*(.+)\*\*\s*$/m', $markdown, -1, PREG_SPLIT_DELIM_CAPTURE );
+		$groups = array();
 
 		array_shift( $parts );
 		$total = count( $parts );
 
 		for ( $i = 0; $i < $total; $i += 2 ) {
+			$title = trim( $parts[ $i ] );
+			$body  = $parts[ $i + 1 ];
+			$href  = '';
+
+			if ( preg_match( '/^\[(.+)\]\(([^)\s]+)\)$/', $title, $match ) ) {
+				$title = $match[1];
+				$href  = $this->link( $match[2], 'README.md', 'index.html' );
+			}
+
+			$images = $this->images( $body, 'README.md' );
+			$html   = $this->markdown( trim( preg_replace( '/^<p[^>]*>.*<\/p>\s*$/m', '', $body ) ), 'README.md', 'index.html' );
+			$items  = array();
+
+			preg_match_all( '/<li>(.*?)<\/li>/s', $html, $entries );
+
+			foreach ( $entries[1] as $entry ) {
+				$entry = trim( $entry );
+				$head  = '';
+
+				if ( preg_match( '/^<strong>(.+?)<\/strong>\s*(.*)$/s', $entry, $match ) ) {
+					$head  = $match[1];
+					$entry = $match[2];
+				}
+
+				$key = $this->slug( html_entity_decode( strip_tags( $head ), ENT_QUOTES, 'UTF-8' ) );
+
+				$items[] = array(
+					'title' => $head,
+					'html'  => $entry,
+					'icon'  => isset( $icons[ $key ] ) ? $icons[ $key ] : '',
+				);
+
+				unset( $icons[ $key ] );
+			}
+
 			$groups[] = array(
-				'title' => trim( $parts[ $i ] ),
-				'html'  => $this->markdown( trim( $parts[ $i + 1 ] ), 'README.md', 'index.html' ),
+				'title'  => $title,
+				'href'   => $href,
+				'items'  => $items,
+				'images' => $images,
 			);
+		}
+
+		foreach ( array_keys( $icons ) as $key ) {
+			$this->errors[] = "site/icons.php: no highlight in README.md is titled {$key}.";
 		}
 
 		return $groups;
@@ -711,6 +764,7 @@ class WMDS_Site_Builder {
 	private function write_files() {
 		$this->mkdir( $this->out . '/assets' );
 		$this->mkdir( $this->out . '/screenshots' );
+		$this->mkdir( $this->out . '/media' );
 
 		$copies = array(
 			'site/style.css'       => 'assets/style.css',
@@ -719,6 +773,8 @@ class WMDS_Site_Builder {
 			'site/dm-sans-OFL.txt' => 'assets/dm-sans-OFL.txt',
 			'docs/icon.svg'        => 'icon.svg',
 		);
+
+		$copies = array_merge( $copies, $this->bento['assets'] );
 
 		foreach ( glob( $this->root . '/docs/screenshots/*' ) as $image ) {
 			$copies[ 'docs/screenshots/' . basename( $image ) ] = 'screenshots/' . basename( $image );
