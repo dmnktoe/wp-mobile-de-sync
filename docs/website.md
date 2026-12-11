@@ -98,8 +98,11 @@ history, because a price nobody could buy at is no reference.
 carries a *Just arrived* badge (`wmds_new_vehicle_days`).
 
 *Price reduced* and *Just arrived* are decided when a page is built, from
-today's date. A page cache that keeps vehicle pages or the overview longer
-than a day shows them past their end; set its lifetime to a day or less.
+today's date. So that a page cache does not show them past their end, the
+daily full sync saves a vehicle again once one of its badges has run out,
+which is what cache plugins listen for. A cache that does not react to a
+saved post, a CDN with a fixed lifetime for example, needs a lifetime of a
+day or less.
 
 The badges come from `WMDS_Vehicle::signals()`, which `wmds_vehicle_signals`
 can extend; the rating from `price_rating()`, the struck-through price from

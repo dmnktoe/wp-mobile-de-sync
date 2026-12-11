@@ -16,6 +16,9 @@ require_once dirname( __DIR__ ) . '/includes/class-wmds-sync-plan.php';
 require_once dirname( __DIR__ ) . '/includes/class-wmds-log.php';
 require_once dirname( __DIR__ ) . '/includes/class-wmds-images.php';
 require_once dirname( __DIR__ ) . '/includes/class-wmds-price-history.php';
+require_once dirname( __DIR__ ) . '/includes/class-wmds-settings.php';
+require_once dirname( __DIR__ ) . '/includes/class-wmds-vehicle.php';
+require_once dirname( __DIR__ ) . '/includes/class-wmds-signals.php';
 require_once dirname( __DIR__ ) . '/includes/class-wmds-importer.php';
 require_once __DIR__ . '/wp-fake.php';
 
@@ -507,6 +510,29 @@ $stats                     = $importer->run( array( 'full' => true ) );
 wmds_assert( 'no second post', 1, count( wmds_fake( 'posts' ) ) );
 wmds_assert( 'the existing one was updated', 1, $stats['updated'] );
 wmds_assert( 'published again', 'publish', wmds_fake( 'posts' )[ $post_id ]['post_status'] );
+
+wmds_section( 'A badge that has run its time' );
+
+wmds_fake_reset();
+list( $importer, $client ) = wmds_setup( array( wmds_ad( '111', '2026-07-28T18:29:13+02:00', array( 'creationDate' => '2026-07-28T09:00:00+02:00' ) ), wmds_ad( '222' ) ) );
+$importer->run();
+$arrived = wmds_post_for( '111' );
+
+wmds_assert( 'a vehicle that has just arrived is remembered as showing it', 'new', get_post_meta( $arrived, WMDS_Signals::META, true ) );
+wmds_assert( 'one without a badge is not', '', get_post_meta( wmds_post_for( '222' ), WMDS_Signals::META, true ) );
+wmds_assert( 'while the badge still shows, nothing is saved again', 0, WMDS_Signals::refresh() );
+
+update_post_meta( $arrived, 'creationDate', '2026-07-01' );
+$GLOBALS['wp_fake']['updated'] = array();
+update_option( WMDS_Importer::OPT_WATERMARK, '' );
+
+list( $importer, $client ) = wmds_setup( array( wmds_ad( '111', '2026-07-28T18:29:13+02:00', array( 'creationDate' => '2026-07-28T09:00:00+02:00' ) ), wmds_ad( '222' ) ) );
+$stats                     = $importer->run( array( 'full' => true ) );
+
+wmds_assert( 'the vehicle itself did not change', 2, $stats['skipped'] );
+wmds_assert( 'but the full sync noticed the badge has ended', '', get_post_meta( $arrived, WMDS_Signals::META, true ) );
+wmds_assert( 'and saved that post again, for the page caches', array( $arrived ), wmds_fake( 'updated' ) );
+wmds_assert( 'once: the next look finds nothing to do', 0, WMDS_Signals::refresh() );
 
 wmds_section( 'force: re-read unchanged vehicles anyway' );
 

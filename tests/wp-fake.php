@@ -14,6 +14,7 @@ function wmds_fake_reset() {
 		'attachments' => array(),
 		'thumbs'      => array(),
 		'trashed'     => array(),
+		'updated'     => array(),
 		'scheduled'   => array(),
 		'downloaded'  => array(),
 		'unloadable'  => array(),
@@ -78,6 +79,7 @@ if ( ! function_exists( 'wp_update_post' ) ) {
 			$GLOBALS['wp_fake']['posts'][ $id ],
 			$postarr
 		);
+		$GLOBALS['wp_fake']['updated'][]    = $id;
 
 		return $id;
 	}
@@ -243,6 +245,18 @@ if ( ! function_exists( 'wp_get_attachment_image_url' ) ) {
 
 if ( ! function_exists( 'get_posts' ) ) {
 	function get_posts( $args = array() ) {
+		if ( isset( $args['meta_key'] ) ) {
+			$ids = array();
+			foreach ( $GLOBALS['wp_fake']['posts'] as $id => $post ) {
+				$status = isset( $post['post_status'] ) ? $post['post_status'] : 'publish';
+				if ( 'publish' === $status && isset( $GLOBALS['wp_fake']['meta'][ $id ][ $args['meta_key'] ] ) ) {
+					$ids[] = $id;
+				}
+			}
+
+			return $ids;
+		}
+
 		$parent = isset( $args['post_parent'] ) ? (int) $args['post_parent'] : 0;
 
 		return isset( $GLOBALS['wp_fake']['attachments'][ $parent ] )

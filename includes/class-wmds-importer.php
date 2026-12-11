@@ -195,6 +195,10 @@ class WMDS_Importer {
 		$reconcile = $inventory['full'] && ! $inventory['truncated'] && ! $inventory['capped'];
 		$removed   = self::remove_gone( $plan['seen'], $known, $reconcile );
 
+		if ( $reconcile ) {
+			WMDS_Signals::refresh();
+		}
+
 		if ( $complete && ! $counts['failed'] ) {
 			self::advance_watermark( $inventory['ads'] );
 		} elseif ( ! $complete && $reschedule ) {
@@ -580,6 +584,8 @@ class WMDS_Importer {
 		$complete = self::store_images( $post_id, $mapped, $images );
 
 		self::settle( $post_id, $complete, '' !== $listed ? $listed : $mapped['modified'] );
+
+		WMDS_Signals::remember( $post_id );
 
 		do_action( 'wmds_vehicle_stored', $post_id, $ad_id, $mode );
 

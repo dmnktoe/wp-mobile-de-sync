@@ -15,6 +15,8 @@ versioning follows [Semantic Versioning](https://semver.org/).
     struck through, for 30 days. The struck-through price is the lowest price
     of the 30 days before the reduction, as § 11 PAngV requires, so the
     first reductions appear once the site has watched a vehicle for 30 days.
+    When the 30 days are over, the daily full sync saves the vehicle again,
+    so a page cache drops the badge too.
   - **Just arrived** on vehicles that went online in the last seven days.
 
 ### Changed
