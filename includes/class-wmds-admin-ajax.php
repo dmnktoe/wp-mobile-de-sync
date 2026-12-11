@@ -47,6 +47,12 @@ class WMDS_Admin_Ajax {
 		);
 	}
 
+	public static function ajax_style_preview() {
+		self::verify_ajax();
+
+		wp_send_json_success( WMDS_Style::preview( wp_unslash( $_POST ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verify_ajax() checks the nonce before this runs.
+	}
+
 	public static function ajax_dismiss() {
 		self::verify_ajax();
 

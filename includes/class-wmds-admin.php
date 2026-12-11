@@ -16,6 +16,7 @@ class WMDS_Admin {
 		add_action( 'wp_ajax_wmds_test', array( 'WMDS_Admin_Ajax', 'ajax_test' ) );
 		add_action( 'wp_ajax_wmds_sync', array( 'WMDS_Admin_Ajax', 'ajax_sync' ) );
 		add_action( 'wp_ajax_wmds_dismiss', array( 'WMDS_Admin_Ajax', 'ajax_dismiss' ) );
+		add_action( 'wp_ajax_wmds_style_preview', array( 'WMDS_Admin_Ajax', 'ajax_style_preview' ) );
 
 		add_filter( 'plugin_action_links_' . plugin_basename( WMDS_FILE ), array( __CLASS__, 'action_links' ) );
 	}
@@ -86,6 +87,31 @@ class WMDS_Admin {
 				),
 			)
 		);
+
+		if ( current_user_can( 'manage_options' ) ) {
+			self::design_assets();
+		}
+	}
+
+	private static function design_assets() {
+		if ( ! self::on_page() || 'design' !== self::current_tab() ) {
+			return;
+		}
+
+		$palette = WMDS_Style::theme_palette();
+
+		wp_enqueue_style( 'wp-color-picker' );
+		wp_enqueue_style( 'wmds-preview', WMDS_URL . 'assets/wmds.css', array(), WMDS_VERSION );
+		wp_enqueue_script( 'wmds-design', WMDS_URL . 'assets/admin-design.js', array( 'wp-color-picker' ), WMDS_VERSION, true );
+		wp_localize_script(
+			'wmds-design',
+			'wmdsDesign',
+			array(
+				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+				'nonce'   => wp_create_nonce( self::NONCE ),
+				'palette' => $palette ? $palette : true,
+			)
+		);
 	}
 
 	/** @return array<string,string> */
@@ -93,6 +119,7 @@ class WMDS_Admin {
 		return array(
 			'overview'  => __( 'Overview', 'wp-mobile-de-sync' ),
 			'settings'  => __( 'Settings', 'wp-mobile-de-sync' ),
+			'design'    => __( 'Design', 'wp-mobile-de-sync' ),
 			'enquiries' => __( 'Enquiries', 'wp-mobile-de-sync' ),
 			'embed'     => __( 'Embedding', 'wp-mobile-de-sync' ),
 			'tools'     => __( 'Tools & system', 'wp-mobile-de-sync' ),
@@ -103,6 +130,7 @@ class WMDS_Admin {
 	public static function forms() {
 		return array(
 			'settings'  => WMDS_Tab_Settings::fields(),
+			'design'    => WMDS_Tab_Design::fields(),
 			'enquiries' => WMDS_Tab_Enquiries::fields(),
 			'embed'     => WMDS_Tab_Embed::fields(),
 		);
@@ -141,6 +169,8 @@ class WMDS_Admin {
 				<?php
 				if ( 'settings' === $tab ) {
 					WMDS_Tab_Settings::render( $status );
+				} elseif ( 'design' === $tab ) {
+					WMDS_Tab_Design::render();
 				} elseif ( 'enquiries' === $tab ) {
 					WMDS_Tab_Enquiries::render();
 				} elseif ( 'embed' === $tab ) {

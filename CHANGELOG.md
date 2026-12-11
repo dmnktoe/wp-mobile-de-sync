@@ -3,6 +3,17 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versioning follows [Semantic Versioning](https://semver.org/).
 
+## [2.10.0] – 2026-12-11
+
+### Added
+- **A Design tab for the look of the vehicle pages.** Under *Vehicles → Sync
+  Settings → Design* you choose a light or dark colour scheme, the primary
+  colour for buttons and chosen filters, its text colour, the colour of cards
+  and fields, borders, and how round the corners are — no CSS needed. A
+  preview beside the form shows every change as you make it, and the colours
+  of your theme are offered in the colour picker. Nothing changes on your site
+  until you save; fields left empty keep the plugin's own colours.
+
 ## [2.9.0] – 2026-12-11
 
 ### Added

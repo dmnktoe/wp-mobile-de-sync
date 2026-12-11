@@ -251,8 +251,33 @@ when it runs, which covers widgets and page builders.
 The templates take the font and the text colour from the theme and bring
 everything else: sizes, spacing, cards, controls. They undo what themes do to
 content inside them — bullets on lists, oversized headings, restyled selects
-(select2 included) — so they look the same in any theme. Colours and radii are
-custom properties, and a handful of them restyle the lot:
+(select2 included) — so they look the same in any theme.
+
+### The Design tab
+
+*Vehicles → Sync Settings → Design* sets the look without CSS, with a preview
+beside the form that changes as you pick:
+
+| Setting | Changes |
+|---|---|
+| **Colour scheme** | light or dark; dark suits a theme with a dark background and light text, and puts `wmds-dark` on `<body>` |
+| **Primary colour** | buttons, chosen filters, the price slider and the focus outline |
+| **Text on the primary colour** | left empty, white or black, whichever is easier to read on the primary colour |
+| **Cards and fields** | background of the vehicle cards, the filter bar, the price box and the form fields; filter chips sit a shade off it |
+| **Borders** | outlines of cards and fields; field borders are drawn a little stronger |
+| **Corners** | square, slightly rounded, rounded (the default) or strongly rounded — cards, buttons, fields and pictures; filter chips stay round |
+
+An empty colour keeps the plugin's own. In a theme with a colour palette
+(`theme.json` or `editor-color-palette`), its colours are offered below each
+colour picker. The preview points out a card colour the scheme's text would be
+hard to read on. Only what you changed is printed, as custom properties right
+after the stylesheet; with a page cache, clear it after saving.
+
+### In CSS
+
+Colours and radii are custom properties, and a handful of them restyle the
+lot. Your own CSS for them wins over the Design tab when its selector is more
+specific than `.wmds-scope` or it loads later:
 
 ```css
 .wmds-scope {
@@ -265,8 +290,10 @@ custom properties, and a handful of them restyle the lot:
 }
 ```
 
-A dark set of values ships with it and is opt-in: put the class `wmds-dark` on
-`<body>` or on any wrapper. It deliberately does not follow
+A dark set of values ships with it and is opt-in: choose the dark scheme on
+the Design tab, or put the class `wmds-dark` on any wrapper for a dark section
+of an otherwise light site. Colours set on the Design tab apply in both sets.
+It deliberately does not follow
 `prefers-color-scheme` — that describes the visitor's system, not the theme.
 
 ## Logos and emission stickers

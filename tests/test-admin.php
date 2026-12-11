@@ -51,6 +51,7 @@ foreach ( array(
 	'blocks',
 	'catalog',
 	'dashboard',
+	'style',
 ) as $wmds_class ) {
 	require_once dirname( __DIR__ ) . '/includes/class-wmds-' . $wmds_class . '.php';
 }
@@ -59,7 +60,7 @@ foreach ( array( 'smtp', 'cf7', 'facetwp' ) as $wmds_integration ) {
 	require_once dirname( __DIR__ ) . '/includes/integrations/class-wmds-' . $wmds_integration . '.php';
 }
 
-foreach ( array( 'overview', 'settings', 'enquiries', 'embed', 'tools' ) as $wmds_tab ) {
+foreach ( array( 'overview', 'settings', 'design', 'enquiries', 'embed', 'tools' ) as $wmds_tab ) {
 	require_once dirname( __DIR__ ) . '/includes/tabs/class-wmds-tab-' . $wmds_tab . '.php';
 }
 
@@ -128,13 +129,13 @@ wmds_assert( 'and the username is still there', 'dealer', WMDS_Settings::get( 'u
 wmds_run_action( 'save', array() );
 wmds_assert( 'a form without a tab saves nothing', 'dealer', WMDS_Settings::get( 'username' ) );
 
-wmds_section( 'The five tabs, the overview first' );
+wmds_section( 'The six tabs, the overview first' );
 
 wmds_admin_fake_reset();
 
-$tabs = array( 'overview', 'settings', 'enquiries', 'embed', 'tools' );
+$tabs = array( 'overview', 'settings', 'design', 'enquiries', 'embed', 'tools' );
 
-wmds_assert( 'five tabs, in this order', $tabs, array_keys( WMDS_Admin::tabs() ) );
+wmds_assert( 'six tabs, in this order', $tabs, array_keys( WMDS_Admin::tabs() ) );
 
 foreach ( $tabs as $tab ) {
 	$markup = wmds_render_tab( $tab );
@@ -318,6 +319,68 @@ wmds_run_action(
 wmds_assert( 'a slug that cleans up to nothing falls back to fahrzeuge', 'fahrzeuge', WMDS_Settings::slug() );
 wmds_assert_contains( 'the settings tab shows the slug in use', 'value="fahrzeuge"', wmds_render_tab( 'settings' ) );
 wmds_assert_contains( 'the embed tab names the archive under it', '/fahrzeuge/', wmds_render_tab( 'embed' ) );
+
+wmds_section( 'The design tab: colours, corners, preview' );
+
+$design = wmds_render_tab( 'design' );
+foreach ( WMDS_Tab_Design::fields() as $field ) {
+	wmds_assert_contains( 'design: ' . $field, 'name="wmds_' . $field . '"', $design );
+}
+wmds_assert_contains( 'design: a preview in the front-end markup', 'class="wmds-scope wmds-facets"', $design );
+wmds_assert_contains( 'design: the plugin\'s rounded corners are the default', 'value="standard"  selected', $design );
+
+wmds_run_action(
+	'save',
+	array(
+		'wmds_tab'             => 'design',
+		'wmds_style_accent'    => '#C8102E',
+		'wmds_style_surface'   => '#fff',
+		'wmds_style_line'      => 'red',
+		'wmds_style_scheme'    => 'dark',
+		'wmds_style_radius'    => 'square',
+		'wmds_style_on_accent' => '',
+	)
+);
+wmds_assert( 'a colour is stored in one spelling', '#c8102e', WMDS_Settings::get( 'style_accent' ) );
+wmds_assert( 'a short colour is spelt out', '#ffffff', WMDS_Settings::get( 'style_surface' ) );
+wmds_assert( 'a colour name is not a colour here', '', WMDS_Settings::get( 'style_line' ) );
+wmds_assert( 'the scheme is stored', true, WMDS_Style::is_dark() );
+wmds_assert( 'and the corners', 'square', WMDS_Settings::get( 'style_radius' ) );
+wmds_assert( 'the design tab left the sync settings alone', '', WMDS_Settings::get( 'username' ) );
+
+$_GET['tab'] = 'design';
+ob_start();
+WMDS_Admin::render();
+$design = (string) ob_get_clean();
+wmds_assert_contains( 'the saved colour is in its field', 'value="#c8102e"', $design );
+wmds_assert_contains( 'the preview starts from what was saved', '--wmds-accent:#c8102e;', $design );
+wmds_assert_contains( 'and in the saved scheme', 'wmds-design__page wmds-dark', $design );
+wmds_assert_contains( 'white cards in the dark scheme are pointed out', '<p class="wmds-design__warning">', $design );
+
+wmds_run_action(
+	'save',
+	array(
+		'wmds_tab'          => 'design',
+		'wmds_style_scheme' => 'sepia',
+		'wmds_style_radius' => 'blob',
+	)
+);
+wmds_assert( 'an unknown scheme falls back to light', 'light', WMDS_Settings::get( 'style_scheme' ) );
+wmds_assert( 'unknown corners fall back to the default', 'standard', WMDS_Settings::get( 'style_radius' ) );
+wmds_assert( 'an emptied colour is the plugin\'s own again', '', WMDS_Settings::get( 'style_accent' ) );
+
+$preview = WMDS_Style::preview(
+	array(
+		'wmds_style_accent' => '#ffe600',
+		'wmds_style_scheme' => 'dark',
+		'wmds_tab'          => 'design',
+		'wmds_username'     => 'not-for-the-preview',
+	)
+);
+wmds_assert( 'the preview answers with the properties the site would get', '#ffe600', $preview['properties']['--wmds-accent'] );
+wmds_assert( 'and the scheme', true, $preview['dark'] );
+wmds_assert( 'and whether text stays readable on the cards', true, $preview['readable'] );
+wmds_assert( 'the preview saves nothing', '', WMDS_Settings::get( 'style_accent' ) );
 
 wmds_section( 'An unticked checkbox is a no, not an absence' );
 

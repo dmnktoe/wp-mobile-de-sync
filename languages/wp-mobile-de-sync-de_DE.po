@@ -2918,3 +2918,90 @@ msgstr "Fahrzeuge der letzten sieben Tage als neu eingetroffen kennzeichnen"
 
 msgid "The struck-through price is the lowest price of the 30 days before the reduction, as the German Price Indication Ordinance (PAngV) requires. It is taken from the prices this site has seen, so a reduction is shown only once the site has watched the vehicle for 30 days before it."
 msgstr "Der durchgestrichene Preis ist der niedrigste Preis der 30 Tage vor der Senkung, wie es § 11 der Preisangabenverordnung (PAngV) verlangt. Er stammt aus den Preisen, die diese Website gesehen hat; eine Senkung wird deshalb erst gezeigt, wenn die Website das Fahrzeug die 30 Tage davor beobachtet hat."
+
+msgid "Design"
+msgstr "Design"
+
+msgid "Save design"
+msgstr "Design speichern"
+
+msgid "Colours"
+msgstr "Farben"
+
+msgid "An empty field keeps the plugin's own colour. Text colour and font always come from your theme."
+msgstr "Ein leeres Feld behält die eigene Farbe des Plugins. Textfarbe und Schrift kommen immer aus Ihrem Theme."
+
+msgid "The colours of your theme are offered below each colour picker."
+msgstr "Die Farben Ihres Themes werden unter jeder Farbauswahl angeboten."
+
+msgid "Colour scheme"
+msgstr "Farbschema"
+
+msgid "Light"
+msgstr "Hell"
+
+msgid "Dark"
+msgstr "Dunkel"
+
+msgid "Dark suits a theme with a dark background and light text."
+msgstr "Dunkel passt zu einem Theme mit dunklem Hintergrund und heller Schrift."
+
+msgid "Primary colour"
+msgstr "Hauptfarbe"
+
+msgid "Buttons, chosen filters, the price slider and the focus outline."
+msgstr "Buttons, gewählte Filter, der Preisregler und die Fokus-Umrandung."
+
+msgid "Text on the primary colour"
+msgstr "Text auf der Hauptfarbe"
+
+msgid "If empty, white or black, whichever is easier to read."
+msgstr "Wenn leer: Weiß oder Schwarz, je nachdem, was besser lesbar ist."
+
+msgid "Cards and fields"
+msgstr "Karten und Felder"
+
+msgid "Background of the vehicle cards, the filter bar, the price box and the form fields."
+msgstr "Hintergrund der Fahrzeugkarten, der Filterleiste, der Preisbox und der Formularfelder."
+
+msgid "Borders"
+msgstr "Rahmen"
+
+msgid "Outlines of cards and fields; field borders are drawn a little stronger."
+msgstr "Umrandungen von Karten und Feldern; Feldrahmen werden etwas kräftiger gezeichnet."
+
+msgid "Shape"
+msgstr "Form"
+
+msgid "Corners"
+msgstr "Ecken"
+
+msgid "Square"
+msgstr "Eckig"
+
+msgid "Slightly rounded"
+msgstr "Leicht abgerundet"
+
+msgid "Rounded (default)"
+msgstr "Abgerundet (Standard)"
+
+msgid "Strongly rounded"
+msgstr "Stark abgerundet"
+
+msgid "Cards, buttons, fields and pictures. Filter chips stay round."
+msgstr "Karten, Buttons, Felder und Bilder. Filter-Chips bleiben rund."
+
+msgid "Preview"
+msgstr "Vorschau"
+
+msgid "Estate car"
+msgstr "Kombi"
+
+msgid "Saloon"
+msgstr "Limousine"
+
+msgid "Text is hard to read on these cards in this colour scheme. Choose a light card colour for the light scheme and a dark one for the dark scheme."
+msgstr "Text ist auf diesen Karten in diesem Farbschema schwer lesbar. Wählen Sie für das helle Schema eine helle Kartenfarbe und für das dunkle eine dunkle."
+
+msgid "Changes show here at once; the site follows when you save. With a page cache, clear it after saving."
+msgstr "Änderungen erscheinen hier sofort, auf der Website nach dem Speichern. Leeren Sie einen Seiten-Cache nach dem Speichern."

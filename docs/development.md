@@ -39,6 +39,7 @@ Everything else is a class in `includes/`, loaded on first use.
 | `WMDS_Status`, `WMDS_Alerts` | the health verdict, and the mails about it |
 | `WMDS_Vehicle` | a vehicle as templates read it |
 | `WMDS_Templates`, `WMDS_Blocks` | template lookup, shortcodes and blocks |
+| `WMDS_Style` | the Design tab's settings as custom properties and the dark body class |
 | `WMDS_Facets` and `WMDS_Facet_*` | the filters: definitions, request, query, counts |
 | `WMDS_Similar`, `WMDS_Removed` | similar vehicles; the address of a removed vehicle |
 | `WMDS_Seo` | structured data and social previews |

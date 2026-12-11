@@ -114,6 +114,32 @@ class WMDS_Settings {
 				'type'    => 'bool',
 				'default' => 'yes',
 			),
+			'style_scheme'        => array(
+				'type'    => 'choice',
+				'default' => 'light',
+				'choices' => array( 'light', 'dark' ),
+			),
+			'style_accent'        => array(
+				'type'    => 'colour',
+				'default' => '',
+			),
+			'style_on_accent'     => array(
+				'type'    => 'colour',
+				'default' => '',
+			),
+			'style_surface'       => array(
+				'type'    => 'colour',
+				'default' => '',
+			),
+			'style_line'          => array(
+				'type'    => 'colour',
+				'default' => '',
+			),
+			'style_radius'        => array(
+				'type'    => 'choice',
+				'default' => 'standard',
+				'choices' => array( 'square', 'small', 'standard', 'large' ),
+			),
 			'cf7_store'           => array(
 				'type'    => 'bool',
 				'default' => 'yes',
@@ -215,6 +241,9 @@ class WMDS_Settings {
 
 			case 'html':
 				return wp_kses_post( (string) $raw );
+
+			case 'colour':
+				return WMDS_Style::hex( (string) $raw );
 
 			case 'slug':
 				return sanitize_title( (string) $raw );

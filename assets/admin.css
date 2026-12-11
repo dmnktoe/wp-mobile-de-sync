@@ -723,3 +723,59 @@
 .wmds-merchant-problem--hint {
 	color: #646970;
 }
+
+.wmds-design {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+	gap: 20px;
+	align-items: start;
+}
+
+.wmds-design__preview {
+	position: sticky;
+	top: 52px;
+}
+
+.wmds-design__page {
+	padding: 20px;
+	border-radius: 4px;
+	background: #f6f7f7;
+	color: #1d2327;
+}
+
+.wmds-design__page.wmds-dark {
+	background: #101215;
+	color: #f4f5f7;
+}
+
+.wmds-design__page .wmds-scope.wmds-facets {
+	margin: 0;
+}
+
+.wmds-design__page .wmds-scope .wmds-field {
+	margin: 18px 0;
+}
+
+.wmds-design__warning {
+	margin: 12px 0 0;
+	padding: 8px 12px;
+	border-left: 4px solid #dba617;
+	background: #fcf9e8;
+}
+
+.wmds-design__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+}
+
+@media (max-width: 1100px) {
+	.wmds-design {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.wmds-design__preview {
+		position: static;
+	}
+}
