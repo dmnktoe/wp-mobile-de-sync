@@ -362,7 +362,11 @@
 			return false;
 		}
 
-		return target.origin === window.location.origin && target.pathname.replace( /\/page\/\d+\/?$/, '/' ) === window.location.pathname.replace( /\/page\/\d+\/?$/, '/' );
+		return target.origin === window.location.origin && listPath( target.pathname ) === listPath( window.location.pathname );
+	}
+
+	function listPath( path ) {
+		return path.replace( /\/(?:page\/)?\d+\/?$/, '/' ).replace( /\/?$/, '/' );
 	}
 
 	function appliesItself( form ) {
