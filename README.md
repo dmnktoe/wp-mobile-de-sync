@@ -50,13 +50,9 @@ shortcodes — and works with any theme, including block themes.
 - **No dead ends.** The address of a removed vehicle leads to the overview, not to "page not found".
 - **Structured data.** `Car` / `Offer` in JSON-LD, Open Graph and Twitter cards.
 - **Google vehicle ads.** A Merchant Center feed with a checklist of what each vehicle is missing.
-- **Your theme, your look.** Primary colour, cards, borders, corners and a dark scheme on a Design tab with a live preview; every template can be overridden in the theme, and colours and radii are CSS custom properties.
-
-<p align="center"><img src="docs/screenshots/overview.jpg" alt="The vehicle overview: categories with icons, filters and vehicle cards (illustration)" width="860"></p>
+- **Your theme, your look.** Colours, corners and a dark scheme on a Design tab; every template can be overridden.
 
 <p align="center"><img src="docs/screenshots/vehicle.jpg" alt="A vehicle page: photo, price, key facts, CO₂ class and enquiry button (illustration)" width="860"></p>
-
-<p align="center"><img src="docs/screenshots/filters-phone.jpg" alt="Full-screen filters on a phone and body types as icon tiles (illustration)" width="860"></p>
 
 **[Enquiries that do not get lost](docs/enquiries.md)**
 - **A form on every vehicle page.** The mail names the vehicle; replies go to the enquirer.
@@ -68,7 +64,7 @@ shortcodes — and works with any theme, including block themes.
 
 **[An admin that tells you what is going on](docs/admin.md)**
 - **One health verdict everywhere.** Admin bar, dashboard widget, notice and overview tab tell the same story.
-- **Five tabs.** Overview · Settings · Enquiries · Embedding · Tools & system.
+- **Six tabs.** Overview · Settings · Design · Enquiries · Embedding · Tools & system.
 - **WP-CLI.** For the initial import and for scripts.
 
 <p align="center"><img src="docs/screenshots/admin.jpg" alt="One health verdict for the overview, the admin bar and the alert mail (illustration)" width="860"></p>

@@ -10,6 +10,8 @@
 	--button: #380050;
 	--button-text: #ffffff;
 	--shadow: 0 1px 0 rgba(34, 6, 47, .04), 0 24px 48px -28px rgba(34, 6, 47, .35);
+	--shot-ring: 0 0 0 1px rgba(34, 6, 47, .14);
+	--shot-shadow: 0 2px 4px rgba(34, 6, 47, .06), 0 36px 72px -32px rgba(34, 6, 47, .55);
 	--wrap: 68rem;
 	--measure: 44rem;
 	--font: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -29,6 +31,8 @@
 		--button: #fa3c00;
 		--button-text: #ffffff;
 		--shadow: 0 24px 48px -28px rgba(0, 0, 0, .7);
+		--shot-ring: 0 0 0 1px rgba(255, 255, 255, .14);
+		--shot-shadow: 0 36px 72px -32px rgba(0, 0, 0, .85);
 	}
 }
 
@@ -371,8 +375,22 @@ a:hover > strong > .arrow { transform: translateX(3px); }
 .feature p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.5; }
 .feature code { padding: .1em .4em; border-radius: 6px; background: var(--soft); font-size: .85em; }
 
+.chapter--grid { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+.chapter--grid .chapter__text { order: 0; }
+.chapter--grid .chapter__media { grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 60rem; margin: 0 auto; }
+
+@media (min-width: 640px) {
+	.chapter--grid .feature-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 2rem; }
+	.chapter--grid .feature { flex-direction: column; gap: .9rem; }
+}
+
+@media (min-width: 1000px) {
+	.chapter--grid { grid-template-columns: minmax(0, 1fr); }
+	.chapter--grid .feature-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.75rem 3rem; }
+}
+
 .chapter__media { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.shot { display: block; grid-column: 1 / -1; overflow: hidden; border-radius: 24px; box-shadow: var(--shadow); }
+.shot { display: block; grid-column: 1 / -1; overflow: hidden; border-radius: 24px; box-shadow: var(--shot-ring), var(--shot-shadow); }
 .shot + .shot { grid-column: auto; border-radius: 18px; }
 .shot:last-child:nth-child(even) { grid-column: 1 / -1; }
 .shot img { display: block; width: 100%; transition: transform .6s ease; }
