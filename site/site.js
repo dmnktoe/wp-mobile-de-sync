@@ -29,7 +29,24 @@
 		} );
 	}
 
-	var tocLinks = document.querySelectorAll( '.toc a[href^="#"]' );
+	var reveals = document.querySelectorAll( '.reveal' );
+	if ( reveals.length && 'IntersectionObserver' in window && ! window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
+		var revealer = new IntersectionObserver( function ( entries ) {
+			entries.forEach( function ( entry ) {
+				if ( entry.isIntersecting ) {
+					entry.target.classList.add( 'is-in' );
+					revealer.unobserve( entry.target );
+				}
+			} );
+		}, { rootMargin: '0px 0px -8% 0px' } );
+
+		root.classList.add( 'motion' );
+		reveals.forEach( function ( element ) {
+			revealer.observe( element );
+		} );
+	}
+
+	var tocLinks =document.querySelectorAll( '.toc a[href^="#"]' );
 	if ( tocLinks.length && 'IntersectionObserver' in window ) {
 		var byId = {};
 		var targets = [];
