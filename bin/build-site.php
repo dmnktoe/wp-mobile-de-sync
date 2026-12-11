@@ -341,6 +341,10 @@ class WMDS_Site_Builder {
 
 				$key = $this->slug( html_entity_decode( strip_tags( $head ), ENT_QUOTES, 'UTF-8' ) );
 
+				if ( '' !== $key && ! isset( $icons[ $key ] ) ) {
+					$this->errors[] = "README.md: the highlight {$key} has no icon in site/icons.php.";
+				}
+
 				$items[] = array(
 					'title' => $head,
 					'html'  => $entry,
