@@ -133,8 +133,12 @@ The bundled archive template already carries the bar, so `/fahrzeuge/` filters
 without a shortcode anywhere.
 
 The vehicle category and the body type come first, as tiles with an icon, the
-name and the count. A component only appears when it offers a choice, so a
-dealer who sells only cars sees no vehicle category. The body type shows as
+name and the count. A component only appears when the inventory offers a
+choice, so a dealer who sells only cars sees no vehicle category. Once it is
+there it stays while the visitor filters: a choice the rest of the selection
+leaves nothing for is greyed out instead of disappearing, and a chosen value
+stays in its tile or dropdown even when it finds nothing, so the bar shows why
+a list is empty. The body type shows as
 tiles when every type on offer has an icon — the body types of a car do; the
 dozens of types mobile.de lists for trucks or construction machines do not, and
 then it is a dropdown. Several tiles can be chosen at once. On a large screen
@@ -150,11 +154,15 @@ form stays where it is, as on a large screen.
 Every option states how many vehicles are behind it, counted against the rest
 of the selection rather than against the whole inventory — an option that
 would leave nothing says so rather than promising a result it cannot keep.
-Counts and slider bounds are cached for ten minutes and dropped whenever a
+The counts follow the form as it is filled in: ticking a body type or picking
+a make updates every other count and the button (*Show 3 vehicles*, *No
+matching vehicles*) before the form is sent, through
+`admin-ajax.php?action=wmds_facet_counts`. Counts and slider bounds are cached for ten minutes and dropped whenever a
 vehicle changes.
 
 The bar is a plain GET form. Without JavaScript the sliders fall back to the
-number fields they mirror and nothing else changes — the filters live in the
+number fields they mirror and the counts change when the form is sent; nothing
+else changes — the filters live in the
 URL, so a filtered list can be linked, bookmarked, paginated and cached.
 
 `[vehicle-count]` prints how many vehicles the current filters leave;

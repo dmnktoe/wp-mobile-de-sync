@@ -120,6 +120,10 @@ than a translation of the English source.
   cards; the price rating sits above the divider.
 * Fixed: a theme's heading style no longer enlarges the card titles.
 * Fixed: the consumption line keeps its distance from the facts.
+* Fixed: filter counts and the button follow the form as it is filled in, so
+  no choice is offered that finds nothing.
+* Fixed: filters no longer disappear while filtering; choices that find
+  nothing are greyed out and a chosen value stays in place.
 * Changed: specifications as a data sheet, every value under its label, two
   side by side on phones.
 

@@ -14,6 +14,17 @@ versioning follows [Semantic Versioning](https://semver.org/).
 - **A theme's heading style no longer enlarges the card titles.** Some themes
   turned them into large, thin headings that crowded the card.
 - **The consumption line keeps its distance** from the facts above it.
+- **The filters no longer offer a choice that finds nothing.** The counts used
+  to change only once the form was sent, so after ticking a body type the make
+  dropdown still counted every body type: *ALPINA (1)* for an ALPINA that is
+  an SUV, and the list came back empty. Now every count and the button
+  (*Show 3 vehicles*, *No matching vehicles*) follow the form as it is filled
+  in.
+- **Filters no longer disappear while filtering.** Choosing a make used to
+  remove the body type tiles when that make came in one body type only, and a
+  chosen value that found nothing vanished from its dropdown, which then read
+  *Any*. Tiles and dropdowns now stay; choices that find nothing are greyed
+  out, and a chosen value stays in place with its count of nought.
 
 ### Changed
 - **Specifications read like a data sheet.** Each group (vehicle, engine,

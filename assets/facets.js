@@ -138,6 +138,7 @@
 
 		setUpLogos( form );
 		setUpSheet( form );
+		setUpCounts( form, sort );
 
 		form.classList.add( 'wmds-facets--enhanced' );
 	}
@@ -177,6 +178,162 @@
 
 		for ( index = 0; index < wraps.length; index++ ) {
 			watch( wraps[ index ] );
+		}
+	}
+
+	function setUpCounts( form, sort ) {
+		var url = form.getAttribute( 'data-wmds-facets-counts' );
+		var button = form.querySelector( '[data-wmds-facets-submit]' );
+		var numbers = form.hasAttribute( 'data-wmds-counts' );
+		var timer = 0;
+		var ticket = 0;
+
+		if ( ! url || ! window.fetch || ! window.FormData || ! window.URLSearchParams ) {
+			return;
+		}
+
+		function query() {
+			var params = new window.URLSearchParams();
+
+			new window.FormData( form ).forEach( function ( value, name ) {
+				if ( '' !== value ) {
+					params.append( name, value );
+				}
+			} );
+
+			return params.toString();
+		}
+
+		function updatePills( name, entries ) {
+			var inputs = form.querySelectorAll( 'input[name="' + name + '"], input[name="' + name + '[]"]' );
+			var index;
+
+			for ( index = 0; index < inputs.length; index++ ) {
+				var input = inputs[ index ];
+				var entry = entries[ input.value ];
+				var pill = input.closest( '.wmds-pill' );
+				var count = pill ? pill.querySelector( '.wmds-pill__count' ) : null;
+				var empty = ! entry || ( 0 === entry.count && ! input.checked );
+
+				if ( '' === input.value ) {
+					continue;
+				}
+
+				if ( count ) {
+					count.textContent = entry ? entry.text : '0';
+				}
+
+				input.disabled = empty;
+
+				if ( pill ) {
+					pill.classList.toggle( 'wmds-pill--empty', empty );
+				}
+			}
+		}
+
+		function updateSelect( select, list ) {
+			var chosen = select.value;
+			var index;
+
+			while ( select.options.length > 1 ) {
+				select.remove( 1 );
+			}
+
+			for ( index = 0; index < list.length; index++ ) {
+				var entry = list[ index ];
+
+				if ( 0 === entry.count && entry.value !== chosen ) {
+					continue;
+				}
+
+				var option = new window.Option( numbers ? entry.value + ' (' + entry.text + ')' : entry.value, entry.value, false, entry.value === chosen );
+
+				if ( entry.logo ) {
+					option.setAttribute( 'data-logo', entry.logo );
+				}
+
+				select.add( option );
+			}
+
+			select.value = chosen;
+		}
+
+		function apply( data ) {
+			var key;
+
+			for ( key in data.facets ) {
+				if ( ! Object.prototype.hasOwnProperty.call( data.facets, key ) ) {
+					continue;
+				}
+
+				var name = 'wmds_' + key;
+				var list = data.facets[ key ];
+				var entries = {};
+				var index;
+
+				for ( index = 0; index < list.length; index++ ) {
+					entries[ list[ index ].value ] = list[ index ];
+				}
+
+				var select = form.querySelector( 'select[name="' + name + '"]' );
+
+				if ( select ) {
+					updateSelect( select, list );
+				} else {
+					updatePills( name, entries );
+				}
+			}
+
+			if ( button && data.button ) {
+				button.textContent = data.button;
+			}
+		}
+
+		function refresh() {
+			var mine = ++ticket;
+
+			form.setAttribute( 'aria-busy', 'true' );
+
+			window.fetch( url + '&' + query(), { credentials: 'same-origin' } )
+				.then( function ( response ) {
+					return response.ok ? response.json() : null;
+				} )
+				.then( function ( body ) {
+					if ( mine === ticket && body && body.success && body.data ) {
+						apply( body.data );
+					}
+				} )
+				.catch( function () {} )
+				.then( function () {
+					if ( mine === ticket ) {
+						form.removeAttribute( 'aria-busy' );
+					}
+				} );
+		}
+
+		function schedule( event, delay ) {
+			if ( event && event.target === sort ) {
+				return;
+			}
+
+			window.clearTimeout( timer );
+			timer = window.setTimeout( refresh, delay );
+		}
+
+		form.addEventListener( 'change', function ( event ) {
+			schedule( event, 150 );
+		} );
+
+		form.addEventListener( 'input', function ( event ) {
+			if ( 'search' === event.target.type || 'text' === event.target.type ) {
+				schedule( event, 400 );
+			}
+		} );
+
+		if ( window.jQuery ) {
+			window.jQuery( form ).on( 'change', 'select', function ( event ) {
+				schedule( event, 150 );
+			} );
 		}
 	}
 
