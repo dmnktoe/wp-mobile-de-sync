@@ -179,8 +179,8 @@ under `site/`. Links between documents become links between pages, headings get
 the anchors GitHub gives them, and a link to a file, page or section that does
 not exist fails the build. CI builds the site on every push.
 
-The README's *Highlights* become the bento grid on the home page. Each group
-is a bold line, linked to the document it is about, then a list and its
+The README's *Highlights* become the feature sections of the home page. Each
+group is a bold line, linked to the document it is about, then a list and its
 illustrations:
 
 ```markdown
@@ -190,11 +190,15 @@ illustrations:
 <p align="center"><img src="docs/screenshots/sync.jpg" alt="…" width="860"></p>
 ```
 
-Each illustration becomes a large tile next to two list items, the remaining
-items fill the row below, and the bold start of an item is the tile's
-headline. A headline can carry a small mock-up of the interface: `site/tiles.php`
-maps the headline's anchor (`changes-only-on-a-schedule`) to its HTML. Renaming
-a headline means renaming its key there too; a mock-up whose headline is gone
+The bold start of an item is its headline; keep the rest to about two lines.
+`site/icons.php` gives each headline its icon, keyed by the headline's anchor
+(`changes-only-on-a-schedule`). Renaming a headline means renaming its key
+there too; an icon whose headline is gone fails the build.
+
+Above them, the overview grid of tiles comes from `site/bento.php`: each tile
+has a short label, a tone, its place in the 12-column grid and either an
+illustration or a small mock-up of the interface. Files it shows from the
+plugin, such as make logos, are listed there under `assets`; a missing one
 fails the build.
 
 `.github/workflows/pages.yml` deploys it to GitHub Pages after every successful

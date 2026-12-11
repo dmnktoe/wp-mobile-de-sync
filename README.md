@@ -34,21 +34,21 @@ shortcodes — and works with any theme, including block themes.
 ## Highlights
 
 **[Sync that looks after itself](docs/sync.md)**
-- **Changes only, on a schedule.** Every 5 minutes to once a day, with a full reconciliation daily.
-- **Sold means gone.** A vehicle taken off mobile.de leaves the site with the next run — each run compares the size of the inventory and reads the full listing when it differs.
-- **Any size of inventory.** Large inventories are processed in batches across several runs; nothing times out.
-- **Guarded.** Three guards against mass deletion, a lock against overlapping runs, a log, and an e-mail when the sync stops.
+- **Changes only, on a schedule.** Every 5 minutes to once a day, plus a full reconciliation daily.
+- **Sold means gone.** A vehicle taken off mobile.de leaves the site with the next run.
+- **Any size of inventory.** Large inventories run in batches across several runs; nothing times out.
+- **Guarded.** Three guards against mass deletion, a lock, a log and an e-mail when the sync stops.
 
 <p align="center"><img src="docs/screenshots/sync.jpg" alt="A listing gone from mobile.de passes three guards before the vehicle leaves the site (illustration)" width="860"></p>
 
 **[A website that is ready](docs/website.md)**
-- **Vehicle overview with filters.** At `/fahrzeuge/`: vehicle category and body type as icon tiles, search, dropdowns, checkboxes and range sliders — counts per option, filters in the URL, full screen on phones, no FacetWP needed.
-- **A vehicle page with everything on it.** A full-screen gallery (thumbnails, keys, swipe), key facts, equipment, emission sticker, manufacturer logo and similar vehicles.
-- **Pkw-EnVKV included.** Consumption, CO₂ class and costs as required since 2024 — WLTP phases, electric cars and plug-in hybrids included.
-- **Share buttons.** WhatsApp, Facebook, e-mail and copying the link — plain links, no tracking.
-- **No dead ends.** The address of a removed vehicle leads to the overview with a note instead of "page not found".
+- **Vehicle overview with filters.** Category tiles, search, dropdowns and range sliders with counts at `/fahrzeuge/` — no FacetWP needed.
+- **A vehicle page with everything on it.** Full-screen gallery, key facts, equipment, emission sticker and similar vehicles.
+- **Pkw-EnVKV included.** Consumption, CO₂ class and costs as required since 2024, electric cars and plug-in hybrids included.
+- **Share buttons.** WhatsApp, Facebook, e-mail and copy link — plain links, no tracking.
+- **No dead ends.** The address of a removed vehicle leads to the overview, not to "page not found".
 - **Structured data.** `Car` / `Offer` in JSON-LD, Open Graph and Twitter cards.
-- **Google vehicle ads.** A feed for Merchant Center, with a checklist of what each vehicle is missing.
+- **Google vehicle ads.** A Merchant Center feed with a checklist of what each vehicle is missing.
 - **Your theme, your look.** Every template can be overridden in the theme; colours and radii are CSS custom properties.
 
 <p align="center"><img src="docs/screenshots/overview.jpg" alt="The vehicle overview: categories with icons, filters and vehicle cards (illustration)" width="860"></p>
@@ -58,15 +58,15 @@ shortcodes — and works with any theme, including block themes.
 <p align="center"><img src="docs/screenshots/filters-phone.jpg" alt="Full-screen filters on a phone and body types as icon tiles (illustration)" width="860"></p>
 
 **[Enquiries that do not get lost](docs/enquiries.md)**
-- **A form on every vehicle page.** The mail names the vehicle and replies go to the enquirer.
-- **Stored, not just mailed.** Every enquiry is also kept in WordPress, marked new until answered, with a count in the menu and a reply button.
-- **Spam protection without captcha.** Honeypot, minimum fill time, rate limit, an ALTCHA-style proof of work, spam words and a blocklist that learns from "Mark as spam". Spam is kept aside, mailed to nobody and deleted after 30 days.
-- **Contact Form 7 and mail checks.** Contact Form 7 integration and a mail-delivery check with test mail.
+- **A form on every vehicle page.** The mail names the vehicle; replies go to the enquirer.
+- **Stored, not just mailed.** Every enquiry is kept in WordPress, marked new until answered.
+- **Spam protection without captcha.** Honeypot, proof of work and a blocklist that learns — spam is mailed to nobody.
+- **Contact Form 7 and mail checks.** Works with Contact Form 7; a test mail checks that mail is delivered.
 
 <p align="center"><img src="docs/screenshots/enquiries.jpg" alt="The enquiry form with its unnoticed spam check, and the stored enquiries (illustration)" width="860"></p>
 
 **[An admin that tells you what is going on](docs/admin.md)**
-- **One health verdict everywhere.** Admin bar, dashboard widget, notice, overview tab.
+- **One health verdict everywhere.** Admin bar, dashboard widget, notice and overview tab tell the same story.
 - **Five tabs.** Overview · Settings · Enquiries · Embedding · Tools & system.
 - **WP-CLI.** For the initial import and for scripts.
 

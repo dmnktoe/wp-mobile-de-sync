@@ -2,21 +2,6 @@
 
 $wmds_latest = $releases ? $releases[0] : null;
 $wmds_arrow  = '<svg class="arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-$wmds_tile = function ( $item, $variant ) use ( $site ) {
-	$class = 'tile tile--text reveal' . ( '' !== $variant ? ' tile--' . $variant : '' );
-	$html  = '<div class="' . $class . '">';
-
-	if ( '' !== $item['visual'] ) {
-		$html .= '<div class="tile__visual" aria-hidden="true">' . $item['visual'] . '</div>';
-	}
-
-	if ( '' !== $item['title'] ) {
-		$html .= '<h4 class="tile__title">' . $item['title'] . '</h4>';
-	}
-
-	return $html . '<p class="tile__text">' . $item['html'] . '</p></div>';
-};
 ?>
 <div class="wrap wrap--wide">
 
@@ -64,47 +49,67 @@ $wmds_tile = function ( $item, $variant ) use ( $site ) {
 			<h2>Everything a dealer's site needs, kept in step with mobile.de</h2>
 		</header>
 
+		<?php if ( $bento ) : ?>
+			<div class="bento-grid">
+				<?php foreach ( $bento as $wmds_tile ) : ?>
+					<?php
+					$wmds_class = 'bt bt--' . $wmds_tile['tone'] . ( ! empty( $wmds_tile['wide'] ) ? ' bt--wide' : '' ) . ( ! empty( $wmds_tile['image'] ) ? ' bt--image' : '' );
+					$wmds_rows  = explode( '/', $wmds_tile['area'] );
+					?>
+					<div class="<?php echo $site->e( $wmds_class ); ?> reveal" style="--area: <?php echo $site->e( $wmds_tile['area'] ); ?>; --rows: <?php echo (int) $wmds_rows[2] - (int) $wmds_rows[0]; ?>">
+						<?php if ( 'hero' === $wmds_tile['tone'] ) : ?>
+							<div class="bt__brand">
+								<img src="icon.svg" alt="" width="72" height="72">
+								<p><?php echo $site->e( $meta['name'] ); ?></p>
+								<span>WordPress plugin · mobile.de Search API</span>
+							</div>
+						<?php else : ?>
+							<?php if ( ! empty( $wmds_tile['image'] ) ) : ?>
+								<p class="bt__label"><?php echo $site->e( $wmds_tile['label'] ); ?></p>
+								<img class="bt__img" src="<?php echo $site->e( $wmds_tile['image'][0] ); ?>" alt="" style="object-position: <?php echo $site->e( $wmds_tile['image'][1] ); ?>" loading="lazy" decoding="async">
+							<?php else : ?>
+								<div class="bt__visual" aria-hidden="true"><?php echo $wmds_tile['visual']; ?></div>
+								<p class="bt__label"><?php echo $site->e( $wmds_tile['label'] ); ?></p>
+							<?php endif; ?>
+						<?php endif; ?>
+					</div>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
+
 		<?php foreach ( $highlights as $wmds_index => $wmds_group ) : ?>
-			<?php
-			$wmds_rest = $wmds_group['items'];
-			$wmds_rows = array();
-
-			foreach ( $wmds_group['images'] as $wmds_n => $wmds_image ) {
-				$wmds_rows[] = array(
-					'image' => $wmds_image,
-					'items' => array_splice( $wmds_rest, 0, 2 ),
-					'flip'  => 1 === $wmds_n % 2,
-				);
-			}
-
-			$wmds_count = 0;
-			?>
-			<div class="chapter" id="<?php echo $site->e( 'highlight-' . ( $wmds_index + 1 ) ); ?>">
-				<div class="chapter__head">
+			<div class="chapter<?php echo 1 === $wmds_index % 2 ? ' chapter--flip' : ''; ?>" id="<?php echo $site->e( 'highlight-' . ( $wmds_index + 1 ) ); ?>">
+				<div class="chapter__text">
 					<span class="chapter__num" aria-hidden="true"><?php echo $site->e( sprintf( '%02d', $wmds_index + 1 ) ); ?></span>
 					<h3><?php echo $site->md( $wmds_group['title'] ); ?></h3>
+
+					<ul class="feature-list">
+						<?php foreach ( $wmds_group['items'] as $wmds_item ) : ?>
+							<li class="feature reveal">
+								<?php if ( '' !== $wmds_item['icon'] ) : ?>
+									<span class="feature__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?php echo $wmds_item['icon']; ?></svg></span>
+								<?php endif; ?>
+								<div>
+									<?php if ( '' !== $wmds_item['title'] ) : ?>
+										<h4><?php echo $wmds_item['title']; ?></h4>
+									<?php endif; ?>
+									<p><?php echo $wmds_item['html']; ?></p>
+								</div>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+
 					<?php if ( '' !== $wmds_group['href'] ) : ?>
 						<a class="more" href="<?php echo $site->e( $wmds_group['href'] ); ?>">Learn more <?php echo $wmds_arrow; ?></a>
 					<?php endif; ?>
 				</div>
 
-				<?php foreach ( $wmds_rows as $wmds_row ) : ?>
-					<div class="bento<?php echo $wmds_row['flip'] ? ' bento--flip' : ''; ?>">
-						<figure class="tile tile--media reveal">
-							<a href="<?php echo $site->e( $wmds_row['image']['src'] ); ?>">
-								<img src="<?php echo $site->e( $wmds_row['image']['src'] ); ?>" alt="<?php echo $site->e( $wmds_row['image']['alt'] ); ?>" width="<?php echo (int) $wmds_row['image']['width']; ?>" height="<?php echo (int) $wmds_row['image']['height']; ?>" loading="lazy" decoding="async">
+				<?php if ( $wmds_group['images'] ) : ?>
+					<div class="chapter__media">
+						<?php foreach ( $wmds_group['images'] as $wmds_image ) : ?>
+							<a class="shot reveal" href="<?php echo $site->e( $wmds_image['src'] ); ?>">
+								<img src="<?php echo $site->e( $wmds_image['src'] ); ?>" alt="<?php echo $site->e( $wmds_image['alt'] ); ?>" width="<?php echo (int) $wmds_image['width']; ?>" height="<?php echo (int) $wmds_image['height']; ?>" loading="lazy" decoding="async">
 							</a>
-						</figure>
-						<?php foreach ( $wmds_row['items'] as $wmds_item ) : ?>
-							<?php echo $wmds_tile( $wmds_item, 0 === $wmds_count++ ? 'dark' : '' ); ?>
-						<?php endforeach; ?>
-					</div>
-				<?php endforeach; ?>
-
-				<?php if ( $wmds_rest ) : ?>
-					<div class="bento-rest">
-						<?php foreach ( $wmds_rest as $wmds_item ) : ?>
-							<?php echo $wmds_tile( $wmds_item, 0 === $wmds_count++ ? 'dark' : '' ); ?>
 						<?php endforeach; ?>
 					</div>
 				<?php endif; ?>
