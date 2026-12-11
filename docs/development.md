@@ -86,6 +86,13 @@ reload never repeats it.
 by a factor of a thousand, so the two are named for what they read —
 `from_input()` and `from_feed()`.
 
+One case in `from_input()` is not a person's notation: a number field submits
+a decimal with a full stop whatever the visitor typed, `12500.5`. A full stop
+therefore groups thousands only when groups of three digits follow it
+(`12.500`, `1.234.567`); anything else is a decimal point. The filter writes
+its own bounds with two decimals at most, so a link it builds is never read as
+grouped.
+
 ## Tests
 
 The tests run without WordPress, without PHPUnit and without Composer. The

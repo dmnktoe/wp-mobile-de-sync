@@ -14,7 +14,13 @@ class WMDS_Num {
 			return null;
 		}
 
-		$value = str_replace( array( ' ', '.', ',' ), array( '', '', '.' ), $value );
+		$value = str_replace( ' ', '', $value );
+
+		if ( preg_match( '/^-?\d+\.\d+$/', $value ) && ! preg_match( '/^-?\d{1,3}(\.\d{3})+$/', $value ) ) {
+			return (float) $value;
+		}
+
+		$value = str_replace( array( '.', ',' ), array( '', '.' ), $value );
 
 		return is_numeric( $value ) ? (float) $value : null;
 	}
