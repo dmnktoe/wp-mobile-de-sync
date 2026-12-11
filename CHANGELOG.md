@@ -3,6 +3,21 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versioning follows [Semantic Versioning](https://semver.org/).
 
+## [2.10.2] – 2026-12-11
+
+### Fixed
+- **The filters no longer offer a choice that finds nothing.** The counts used
+  to change only once the form was sent, so after ticking a body type the make
+  dropdown still counted every body type: *ALPINA (1)* for an ALPINA that is
+  an SUV, and the list came back empty. Now every count and the button
+  (*Show 3 vehicles*, *No matching vehicles*) follow the form as it is filled
+  in.
+- **Filters no longer disappear while filtering.** Choosing a make used to
+  remove the body type tiles when that make came in one body type only, and a
+  chosen value that found nothing vanished from its dropdown, which then read
+  *Any*. Tiles and dropdowns now stay; choices that find nothing are greyed
+  out, and a chosen value stays in place with its count of nought.
+
 ## [2.10.1] – 2026-12-11
 
 ### Fixed

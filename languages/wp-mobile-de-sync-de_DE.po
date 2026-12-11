@@ -1547,6 +1547,17 @@ msgstr "Alle"
 msgid "Show vehicles"
 msgstr "Fahrzeuge anzeigen"
 
+#. translators: %s: number of vehicles
+#: includes/class-wmds-facets.php
+msgid "Show %s vehicle"
+msgid_plural "Show %s vehicles"
+msgstr[0] "%s Fahrzeug anzeigen"
+msgstr[1] "%s Fahrzeuge anzeigen"
+
+#: includes/class-wmds-facets.php
+msgid "No matching vehicles"
+msgstr "Keine passenden Fahrzeuge"
+
 #: templates/parts/filter-bar.php:210
 msgid "Reset"
 msgstr "Zurücksetzen"

@@ -8,6 +8,8 @@ class WMDS_Facets {
 
 	const HANDLE = 'wmds-facets';
 
+	const COUNTS_ACTION = 'wmds_facet_counts';
+
 	const CACHE     = 'wmds_facet_';
 	const CACHE_TTL = 600;
 
@@ -20,6 +22,9 @@ class WMDS_Facets {
 		add_shortcode( 'vehicle-count', array( __CLASS__, 'shortcode_count' ) );
 
 		add_action( 'pre_get_posts', array( __CLASS__, 'apply_to_archive' ) );
+
+		add_action( 'wp_ajax_' . self::COUNTS_ACTION, array( __CLASS__, 'ajax_counts' ) );
+		add_action( 'wp_ajax_nopriv_' . self::COUNTS_ACTION, array( __CLASS__, 'ajax_counts' ) );
 
 		add_action( 'save_post_' . WMDS_CPT, array( __CLASS__, 'flush' ) );
 		add_action( 'before_delete_post', array( __CLASS__, 'flush' ) );
@@ -230,9 +235,17 @@ class WMDS_Facets {
 			return (string) WMDS_Status::count();
 		}
 
+		return (string) self::total( self::selection() );
+	}
+
+	/**
+	 * @param array $selection
+	 * @return int
+	 */
+	public static function total( array $selection ) {
 		$query = new WP_Query(
 			WMDS_Facet_Query::query_args(
-				self::selection(),
+				$selection,
 				array(
 					'posts_per_page'         => 1,
 					'fields'                 => 'ids',
@@ -242,7 +255,71 @@ class WMDS_Facets {
 			)
 		);
 
-		return (string) (int) $query->found_posts;
+		return (int) $query->found_posts;
+	}
+
+	/** @return string */
+	public static function counts_url() {
+		return add_query_arg( 'action', self::COUNTS_ACTION, admin_url( 'admin-ajax.php' ) );
+	}
+
+	/**
+	 * @param int $total
+	 * @return string
+	 */
+	public static function button_label( $total ) {
+		if ( $total < 1 ) {
+			return __( 'No matching vehicles', 'wp-mobile-de-sync' );
+		}
+
+		/* translators: %s: number of vehicles */
+		return sprintf( _n( 'Show %s vehicle', 'Show %s vehicles', $total, 'wp-mobile-de-sync' ), number_format_i18n( $total ) );
+	}
+
+	/**
+	 * @param array $selection
+	 * @return array{total:int,button:string,facets:array<string, array<int, array<string, mixed>>>}
+	 */
+	public static function counts( array $selection ) {
+		$total = self::total( $selection );
+		$out   = array(
+			'total'  => $total,
+			'button' => self::button_label( $total ),
+			'facets' => array(),
+		);
+
+		foreach ( self::definitions() as $key => $facet ) {
+			$type = isset( $facet['type'] ) ? $facet['type'] : 'select';
+			if ( in_array( $type, array( 'search', 'range' ), true ) || empty( $facet['meta'] ) ) {
+				continue;
+			}
+
+			$logos = ! empty( $facet['logos'] ) && class_exists( 'WMDS_Logos' );
+			$list  = array();
+
+			foreach ( self::options( $key, $selection, true ) as $value => $count ) {
+				$entry = array(
+					'value' => (string) $value,
+					'count' => $count,
+					'text'  => number_format_i18n( $count ),
+				);
+				if ( $logos ) {
+					$logo = WMDS_Logos::url( (string) $value );
+					if ( '' !== $logo ) {
+						$entry['logo'] = $logo;
+					}
+				}
+				$list[] = $entry;
+			}
+
+			$out['facets'][ $key ] = $list;
+		}
+
+		return $out;
+	}
+
+	public static function ajax_counts() {
+		wp_send_json_success( self::counts( self::selection() ) );
 	}
 
 	public static function enqueue() {
@@ -374,6 +451,37 @@ class WMDS_Facets {
 
 	/**
 	 * @param string $key
+	 * @param array  $selection
+	 * @return bool
+	 */
+	public static function offered( $key, array $selection = array() ) {
+		return count( self::choices( $key ) ) > 1 || ! empty( $selection[ $key ] );
+	}
+
+	/**
+	 * @param string $key
+	 * @param array  $selection
+	 * @param bool   $every
+	 * @return array<string, int>
+	 */
+	public static function options( $key, array $selection = array(), $every = false ) {
+		$current = self::choices( $key, $selection );
+		$chosen  = isset( $selection[ $key ] ) ? array_map( 'strval', (array) $selection[ $key ] ) : array();
+		$values  = array_merge( array_map( 'strval', array_keys( self::choices( $key ) ) ), $chosen );
+
+		$out = array();
+		foreach ( array_unique( $values ) as $value ) {
+			$count = isset( $current[ $value ] ) ? (int) $current[ $value ] : 0;
+			if ( $every || $count > 0 || in_array( $value, $chosen, true ) ) {
+				$out[ $value ] = $count;
+			}
+		}
+
+		return $out;
+	}
+
+	/**
+	 * @param string $key
 	 * @return array<string, string>
 	 */
 	public static function icon_keys( $key ) {
@@ -386,7 +494,7 @@ class WMDS_Facets {
 	 * @return bool
 	 */
 	public static function tiles( $key, array $selection = array() ) {
-		$choices = self::choices( $key, $selection );
+		$choices = self::choices( $key );
 		$icons   = self::icon_keys( $key );
 
 		if ( count( $choices ) < 2 && empty( $selection[ $key ] ) ) {

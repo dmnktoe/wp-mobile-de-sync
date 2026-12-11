@@ -4,7 +4,7 @@ Tags: mobile.de, vehicles, dealership, facetwp, contact form 7
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.0
-Stable tag: 2.10.1
+Stable tag: 2.10.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,12 @@ Pkw-EnVKV, so the bundled German catalogue carries the statutory wording rather
 than a translation of the English source.
 
 == Changelog ==
+
+= 2.10.2 =
+* Fixed: filter counts and the button follow the form as it is filled in, so
+  no choice is offered that finds nothing.
+* Fixed: filters no longer disappear while filtering; choices that find
+  nothing are greyed out and a chosen value stays in place.
 
 = 2.10.1 =
 * Fixed: prices and the divider above them line up across a row of vehicle
