@@ -14,7 +14,7 @@ $wmds_found     = (int) $GLOBALS['wp_query']->found_posts;
 
 	<header class="wmds-archive__header">
 		<h1 class="wmds-archive__title"><?php post_type_archive_title(); ?></h1>
-		<p class="wmds-archive__lead">
+		<p class="wmds-archive__lead" data-wmds-swap="lead" aria-live="polite">
 			<?php
 			echo esc_html(
 				sprintf(
@@ -45,6 +45,7 @@ $wmds_found     = (int) $GLOBALS['wp_query']->found_posts;
 	);
 	?>
 
+	<div class="wmds-results" data-wmds-swap="results">
 	<?php if ( have_posts() ) : ?>
 
 		<ul class="wmds-grid">
@@ -87,6 +88,7 @@ $wmds_found     = (int) $GLOBALS['wp_query']->found_posts;
 			<p><?php esc_html_e( 'No vehicles are available at the moment.', 'wp-mobile-de-sync' ); ?></p>
 		</div>
 	<?php endif; ?>
+	</div>
 
 </div>
 

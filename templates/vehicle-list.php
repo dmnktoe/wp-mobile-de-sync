@@ -124,6 +124,7 @@ if ( 'list' === $wmds_layout ) {
 	}
 	?>
 
+	<div class="wmds-results" data-wmds-swap="results">
 	<?php if ( $wmds_vehicles->have_posts() ) : ?>
 		<ul class="<?php echo esc_attr( implode( ' ', $wmds_classes ) ); ?>">
 			<?php
@@ -166,6 +167,7 @@ if ( 'list' === $wmds_layout ) {
 	<?php else : ?>
 		<p class="wmds-empty"><?php esc_html_e( 'No vehicles are available at the moment.', 'wp-mobile-de-sync' ); ?></p>
 	<?php endif; ?>
+	</div>
 </div>
 <?php
 

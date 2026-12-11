@@ -119,7 +119,12 @@ class WMDS_Updater {
 
 	/** @return array<string,string> */
 	private static function icons() {
-		$url = WMDS_URL . 'assets/icon.svg';
+		$file = WMDS_DIR . 'assets/icon.svg';
+		$url  = WMDS_URL . 'assets/icon.svg';
+
+		if ( is_readable( $file ) ) {
+			$url .= '?ver=' . substr( (string) md5_file( $file ), 0, 8 );
+		}
 
 		return array(
 			'svg'     => $url,

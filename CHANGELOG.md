@@ -3,6 +3,25 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versioning follows [Semantic Versioning](https://semver.org/).
 
+## [2.11.0] – 2026-12-11
+
+### Added
+- **Filters and pages change without reloading the page.** A ticked body
+  type, a chosen make, a moved slider or a new sort order shows its vehicles
+  at once; page numbers, the filter chips and *Reset* swap the list in place,
+  and a new page scrolls back to the top of the list. The address follows
+  along, so the back button, bookmarks and shared links keep working, and page
+  caches serve these lists like any other page. On a phone the full-screen
+  filters still apply with *Show vehicles*. Without JavaScript everything
+  works as before.
+
+### Fixed
+- **The update screen shows the current plugin icon.** Browsers kept showing
+  the old icon because its address never changed; it now changes whenever the
+  icon does.
+- **Compatibility with WordPress 7.2** is stated, so the update screen no
+  longer reports it as unknown.
+
 ## [2.10.2] – 2026-12-11
 
 ### Fixed

@@ -10,6 +10,10 @@ if ( ! defined( 'WMDS_FILE' ) ) {
 	define( 'WMDS_FILE', '/wp-content/plugins/wp-mobile-de-sync/wp-mobile-de-sync.php' );
 }
 
+if ( ! defined( 'WMDS_DIR' ) ) {
+	define( 'WMDS_DIR', dirname( __DIR__ ) . '/' );
+}
+
 if ( ! defined( 'WMDS_URL' ) ) {
 	define( 'WMDS_URL', 'https://example.invalid/wp-content/plugins/wp-mobile-de-sync/' );
 }
@@ -218,6 +222,11 @@ wmds_assert( 'slug', 'wp-mobile-de-sync', $update['slug'] );
 wmds_assert( 'plugin file', $basename, $update['plugin'] );
 wmds_assert_contains( 'ZIP', 'wp-mobile-de-sync.zip', $update['package'] );
 wmds_assert( 'a different plugin is left alone', false, WMDS_Updater::check( false, array(), 'other/other.php' ) );
+wmds_assert(
+	'the icon address changes with the icon, so no browser keeps an old one',
+	WMDS_URL . 'assets/icon.svg?ver=' . substr( md5_file( WMDS_DIR . 'assets/icon.svg' ), 0, 8 ),
+	$update['icons']['svg']
+);
 
 wmds_section( 'A cached lookup cannot hide a new release' );
 

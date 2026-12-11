@@ -42,7 +42,7 @@ shortcodes — and works with any theme, including block themes.
 <p align="center"><img src="docs/screenshots/sync.jpg" alt="A listing gone from mobile.de passes three guards before the vehicle leaves the site (illustration)" width="860"></p>
 
 **[A website that is ready](docs/website.md)**
-- **Vehicle overview with filters.** Category tiles, search, dropdowns and range sliders with counts at `/fahrzeuge/` — no FacetWP needed.
+- **Vehicle overview with filters.** Category tiles, search, dropdowns and range sliders with live counts at `/fahrzeuge/`; filters and pages change without a reload — no FacetWP needed.
 - **A vehicle page with everything on it.** Full-screen gallery, key facts, equipment, emission sticker and similar vehicles.
 - **Pkw-EnVKV included.** Consumption, CO₂ class and costs as required since 2024, electric cars and plug-in hybrids included.
 - **Price signals.** The mobile.de price rating as a badge and a filter, reductions with the previous price struck through, new arrivals marked.

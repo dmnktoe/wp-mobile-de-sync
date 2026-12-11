@@ -44,6 +44,7 @@ jobs:
           fi
 
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tested=$(sed -n 's/^Tested up to: *//p' readme.txt | tr -d '[:space:]')" >> "$GITHUB_OUTPUT"
 
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         if: steps.version.outputs.publish == 'true'
@@ -95,4 +96,4 @@ jobs:
 
             Requires at least: 5.8
             Requires PHP: 7.0
-            Tested up to: 7.0
+            Tested up to: ${{ steps.version.outputs.tested }}

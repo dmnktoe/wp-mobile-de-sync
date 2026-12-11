@@ -2,9 +2,9 @@
 Contributors: dmnktoe
 Tags: mobile.de, vehicles, dealership, facetwp, contact form 7
 Requires at least: 5.8
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 2.10.2
+Stable tag: 2.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,13 @@ Pkw-EnVKV, so the bundled German catalogue carries the statutory wording rather
 than a translation of the English source.
 
 == Changelog ==
+
+= 2.11.0 =
+* Added: filters and pages change without reloading the page; the address,
+  the back button and page caches keep working, and without JavaScript
+  everything works as before.
+* Fixed: the update screen shows the current plugin icon.
+* Fixed: compatibility with WordPress 7.2 is stated.
 
 = 2.10.2 =
 * Fixed: filter counts and the button follow the form as it is filled in, so
