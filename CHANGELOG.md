@@ -14,6 +14,17 @@ versioning follows [Semantic Versioning](https://semver.org/).
   of your theme are offered in the colour picker. Nothing changes on your site
   until you save; fields left empty keep the plugin's own colours.
 
+### Changed
+- **Specifications read like a data sheet.** Each group (vehicle, engine,
+  exterior and interior, …) is a row of its own, with every value under its
+  label, so long values wrap instead of running past their column. Phones show
+  two values side by side.
+- **Tidier vehicle cards.** Prices and the divider above them line up across a
+  row, whatever a card holds above them; the price rating sits above the
+  divider, a former price beside the price. The consumption line keeps its
+  distance from the facts, and a theme's heading style no longer enlarges the
+  card titles.
+
 ## [2.9.0] – 2026-12-11
 
 ### Added

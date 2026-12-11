@@ -120,6 +120,11 @@ than a translation of the English source.
   colour, cards and fields, borders and corners, with a live preview and the
   theme's colours in the colour picker. Fields left empty keep the plugin's
   own look.
+* Changed: specifications as a data sheet, every value under its label, two
+  side by side on phones.
+* Changed: tidier vehicle cards - prices line up across a row, the price
+  rating sits above them, and a theme's heading style no longer enlarges the
+  card titles.
 
 = 2.9.0 =
 * Added: price signals - the mobile.de price rating as a badge and a filter,
