@@ -108,7 +108,21 @@ class WMDS_Vehicle {
 
 		$signals = apply_filters( 'wmds_vehicle_signals', $signals, $this->post_id );
 
-		return is_array( $signals ) ? $signals : array();
+		return array_values( array_filter( is_array( $signals ) ? $signals : array(), array( __CLASS__, 'is_signal' ) ) );
+	}
+
+	/**
+	 * @param mixed $signal
+	 * @return bool
+	 */
+	private static function is_signal( $signal ) {
+		foreach ( array( 'label', 'type' ) as $key ) {
+			if ( ! is_array( $signal ) || ! isset( $signal[ $key ] ) || ! is_string( $signal[ $key ] ) || '' === $signal[ $key ] ) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	/**

@@ -90,10 +90,16 @@ German Price Indication Ordinance (PAngV) requires, and the vehicle page says
 so in words. It is taken from the prices this site has seen, so a reduction is
 shown only when the site watched the vehicle for the full 30 days before it:
 on a new installation, the first reductions appear after 30 days. A price that
-rises again ends the reduction at once.
+rises again ends the reduction at once. So does a gap: a vehicle that left the
+site and comes back, or one that had no price for a while, starts a new
+history, because a price nobody could buy at is no reference.
 
 **Just arrived.** A vehicle that went online on mobile.de in the last seven days
 carries a *Just arrived* badge (`wmds_new_vehicle_days`).
+
+*Price reduced* and *Just arrived* are decided when a page is built, from
+today's date. A page cache that keeps vehicle pages or the overview longer
+than a day shows them past their end; set its lifetime to a day or less.
 
 The badges come from `WMDS_Vehicle::signals()`, which `wmds_vehicle_signals`
 can extend; the rating from `price_rating()`, the struck-through price from

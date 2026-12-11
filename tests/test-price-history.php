@@ -17,6 +17,12 @@ function update_post_meta( $post_id, $key, $value ) {
 	return true;
 }
 
+function delete_post_meta( $post_id, $key ) {
+	unset( $GLOBALS['wmds_test_meta'][ $post_id ][ $key ] );
+
+	return true;
+}
+
 function wmds_fake_reset() {
 	$GLOBALS['wmds_test_meta'] = array();
 }
@@ -35,9 +41,6 @@ wmds_assert( 'and nothing is derived from it', '', $derived['price_reference'] )
 
 WMDS_Price_History::record( $post, 50000, $start + $day );
 wmds_assert( 'an unchanged price adds nothing', 1, count( WMDS_Price_History::load( $post ) ) );
-
-WMDS_Price_History::record( $post, '', $start + 2 * $day );
-wmds_assert( 'neither does a missing one', 1, count( WMDS_Price_History::load( $post ) ) );
 
 wmds_section( 'A reduction after 30 days of watching' );
 
@@ -89,6 +92,31 @@ $derived = WMDS_Price_History::derive(
 	)
 );
 wmds_assert( 'a rise derives nothing', '', $derived['price_reduced'] );
+
+wmds_section( 'A gap is not a price' );
+
+wmds_fake_reset();
+WMDS_Price_History::record( $post, 50000, $start );
+$derived = WMDS_Price_History::record( $post, '', $start + 35 * $day );
+wmds_assert( 'a vehicle without a price forgets what it cost', array(), WMDS_Price_History::load( $post ) );
+wmds_assert( 'and shows no reduction', '', $derived['price_reference'] );
+$derived = WMDS_Price_History::record( $post, 46000, $start + 40 * $day );
+wmds_assert( 'a lower price after the gap is a first price, not a reduction', '', $derived['price_reference'] );
+
+WMDS_Price_History::forget( $post );
+wmds_assert( 'a removed vehicle forgets it too', array(), WMDS_Price_History::load( $post ) );
+
+wmds_section( 'A change is dated to when mobile.de saw it' );
+
+wmds_fake_reset();
+WMDS_Price_History::record( $post, 50000, $start, $start - 90 * $day );
+wmds_assert( 'the first price is dated to when the site saw it', $start, WMDS_Price_History::load( $post )[0][0] );
+WMDS_Price_History::record( $post, 46000, $start + 41 * $day, $start + 40 * $day );
+wmds_assert( 'a change to the moment the ad changed', $start + 40 * $day, WMDS_Price_History::load( $post )[1][0] );
+WMDS_Price_History::record( $post, 45000, $start + 50 * $day, $start + 60 * $day );
+wmds_assert( 'a date in the future is not believed', $start + 50 * $day, WMDS_Price_History::load( $post )[2][0] );
+WMDS_Price_History::record( $post, 44000, $start + 55 * $day, $start + 45 * $day );
+wmds_assert( 'nor one before the last change', $start + 55 * $day, WMDS_Price_History::load( $post )[3][0] );
 
 wmds_section( 'The history stays short' );
 

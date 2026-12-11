@@ -269,4 +269,138 @@ function wmds_test_return_false( $value ) {
 	return false;
 }
 
+wmds_section( 'Price signals on a card' );
+
+require_once __DIR__ . '/../includes/class-wmds-str.php';
+require_once __DIR__ . '/../includes/class-wmds-num.php';
+require_once __DIR__ . '/../includes/class-wmds-date.php';
+require_once __DIR__ . '/../includes/class-wmds-settings.php';
+require_once __DIR__ . '/../includes/class-wmds-logos.php';
+require_once __DIR__ . '/../includes/class-wmds-energy.php';
+require_once __DIR__ . '/../includes/class-wmds-vehicle.php';
+
+$GLOBALS['wmds_test_meta']    = array();
+$GLOBALS['wmds_test_options'] = array();
+
+function get_the_ID() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid -- stands in for the WordPress function of that name.
+	return 7;
+}
+
+function get_post_meta( $post_id, $key = '', $single = false ) {
+	return $GLOBALS['wmds_test_meta'];
+}
+
+function get_option( $key, $default = false ) {
+	return isset( $GLOBALS['wmds_test_options'][ $key ] ) ? $GLOBALS['wmds_test_options'][ $key ] : $default;
+}
+
+function current_time( $type ) {
+	return '2026-07-30';
+}
+
+function esc_attr( $text ) {
+	return htmlspecialchars( (string) $text, ENT_QUOTES, 'UTF-8' );
+}
+
+function esc_html( $text ) {
+	return htmlspecialchars( (string) $text, ENT_QUOTES, 'UTF-8' );
+}
+
+function esc_url( $url ) {
+	return (string) $url;
+}
+
+function has_post_thumbnail( $post = null ) {
+	return false;
+}
+
+function the_permalink() {
+	echo 'https://example.invalid/vehicles/one/';
+}
+
+function the_title() {
+	echo 'Test vehicle';
+}
+
+/**
+ * @param array $meta
+ * @return string
+ */
+function wmds_test_card( array $meta ) {
+	$GLOBALS['wmds_test_meta'] = array();
+	foreach ( $meta as $key => $value ) {
+		$GLOBALS['wmds_test_meta'][ $key ] = array( $value );
+	}
+
+	ob_start();
+	WMDS_Templates::render( 'parts/vehicle-card.php' );
+
+	return (string) ob_get_clean();
+}
+
+wmds_test_reset();
+$wmds_signals = array(
+	'price'             => '46,000',
+	'price_reference'   => '50,000',
+	'price_reduced'     => '2026-07-20',
+	'creationDate'      => '2026-07-27',
+	'priceRating_key'   => 'GOOD_PRICE',
+	'priceRating_badge' => 'Good price',
+);
+$wmds_card    = wmds_test_card( $wmds_signals );
+
+wmds_assert_contains( 'the reduction as a badge', 'wmds-badge--reduced', $wmds_card );
+wmds_assert_contains( 'the arrival as a badge', 'wmds-badge--new', $wmds_card );
+wmds_assert_contains( 'the previous price struck through', '<s class="wmds-price__was">', $wmds_card );
+wmds_assert_contains( 'with its amount', '50,000 €', $wmds_card );
+wmds_assert_contains( 'the current price marked as reduced', 'wmds-card__amount wmds-price--reduced', $wmds_card );
+wmds_assert_contains( 'the rating with its level', 'wmds-rating wmds-rating--good-price', $wmds_card );
+wmds_assert_contains( 'and its label', 'Good price', $wmds_card );
+
+$wmds_card = wmds_test_card( array( 'price' => '46,000' ) );
+wmds_assert( 'a vehicle without signals shows none', 0, preg_match( '/wmds-badge--|wmds-price__was|wmds-price--reduced|wmds-rating/', $wmds_card ) );
+wmds_assert_contains( 'but its price', '46,000 €', $wmds_card );
+
+$GLOBALS['wmds_test_options'][ WMDS_Settings::OPTION ] = array(
+	'price_rating'  => 'no',
+	'price_reduced' => 'no',
+	'new_badge'     => 'no',
+);
+$wmds_card = wmds_test_card( $wmds_signals );
+wmds_assert( 'switched off, the same vehicle shows none either', 0, preg_match( '/wmds-badge--|wmds-price__was|wmds-price--reduced|wmds-rating/', $wmds_card ) );
+$GLOBALS['wmds_test_options'] = array();
+
+wmds_section( 'The rating part on its own' );
+
+wmds_test_card( $wmds_signals );
+ob_start();
+WMDS_Templates::render( 'parts/price-rating.php', array( 'vehicle' => new WMDS_Vehicle( 7 ) ) );
+$wmds_rating = (string) ob_get_clean();
+wmds_assert_contains( 'renders the vehicle it is given', 'wmds-rating--good-price', $wmds_rating );
+wmds_assert( 'a meter of five steps', 5, substr_count( $wmds_rating, '<i></i>' ) );
+
+wmds_test_card( array( 'price' => '46,000' ) );
+ob_start();
+WMDS_Templates::render( 'parts/price-rating.php', array( 'vehicle' => new WMDS_Vehicle( 7 ) ) );
+wmds_assert( 'and nothing without a rating', '', trim( (string) ob_get_clean() ) );
+
+wmds_section( 'A theme adds its own badge' );
+
+add_filter(
+	'wmds_vehicle_signals',
+	function ( $signals ) {
+		$signals[] = array(
+			'label' => 'Top deal',
+			'type'  => 'deal',
+		);
+		$signals[] = array( 'label' => 'No type' );
+		$signals[] = 'not a badge';
+
+		return $signals;
+	}
+);
+$wmds_card = wmds_test_card( array( 'price' => '46,000' ) );
+wmds_assert_contains( 'a complete badge is shown', 'wmds-badge--deal', $wmds_card );
+wmds_assert( 'an incomplete one is left out', false, strpos( $wmds_card, 'No type' ) );
+
 wmds_result();

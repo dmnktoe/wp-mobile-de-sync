@@ -409,6 +409,7 @@ foreach ( array( '1', '2', '3', '4', '5', '6', '7', '8', '9', '10' ) as $id ) {
 	wmds_fake_seed_vehicle( $id );
 }
 $sold = wmds_post_for( '10' );
+update_post_meta( $sold, WMDS_Price_History::META, array( array( time() - 40 * 86400, 34900 ) ) );
 
 $ads = array();
 foreach ( array( '1', '2', '3', '4', '5', '6', '7', '8', '9' ) as $id ) {
@@ -421,6 +422,7 @@ wmds_assert( 'one removed', 1, $stats['removed'] );
 wmds_assert( 'exactly the sold post', array( $sold ), wmds_fake( 'trashed' ) );
 wmds_assert( 'trashed, not deleted', 'trash', wmds_fake( 'posts' )[ $sold ]['post_status'] );
 wmds_assert( 'all posts still present', 10, count( wmds_fake( 'posts' ) ) );
+wmds_assert( 'its price history is forgotten, so a return is no reduction', array(), WMDS_Price_History::load( $sold ) );
 
 wmds_section( 'Guard 1: never remove after a partial pass' );
 

@@ -209,6 +209,19 @@ fetch "the filter form keeps the query string of its action" "/?post_type=fahrze
 fetch "a vehicle" "/?fahrzeuge=$vehicle" 'wmds-single'
 fetch "a vehicle carries its enquiry form" "/?fahrzeuge=$vehicle" 'wmds-enquiry__form'
 fetch "a vehicle offers sharing" "/?fahrzeuge=$vehicle" 'data-wmds-share'
+rated_id=$(wpcli post list --post_type=fahrzeuge --meta_key=mobileAdId --meta_value=424776053 --field=ID)
+rated=$(wpcli post list --post_type=fahrzeuge --meta_key=mobileAdId --meta_value=424776053 --field=post_name)
+fetch "the archive shows a price rating" "/?post_type=fahrzeuge" 'wmds-rating--reasonable-price'
+fetch "a vehicle shows its price rating" "/?fahrzeuge=$rated" 'wmds-rating--reasonable-price'
+wpcli post meta update "$rated_id" price_reference '45,999' > /dev/null
+wpcli post meta update "$rated_id" price_reduced "$(date -u +%F)" > /dev/null
+wpcli post meta update "$rated_id" creationDate "$(date -u +%F)" > /dev/null
+fetch "a reduced vehicle names the lowest price of the 30 days before" "/?fahrzeuge=$rated" 'wmds-price__reference'
+fetch "and carries its badges" "/?fahrzeuge=$rated" 'wmds-badge--reduced'
+fetch "a vehicle listed today has just arrived" "/?fahrzeuge=$rated" 'wmds-badge--new'
+wpcli post meta delete "$rated_id" price_reference > /dev/null
+wpcli post meta delete "$rated_id" price_reduced > /dev/null
+wpcli post meta update "$rated_id" creationDate '2026-07-23' > /dev/null
 bare=$(wpcli post create --post_type=fahrzeuge --post_status=publish --post_title="Without pictures" --porcelain)
 fetch "a vehicle without pictures keeps the place of the gallery" "/?post_type=fahrzeuge&p=$bare" 'wmds-gallery__main--empty'
 wpcli post delete "$bare" --force > /dev/null

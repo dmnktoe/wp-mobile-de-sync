@@ -357,6 +357,7 @@ wmds_assert( 'the rating', 'Good price', $v->price_rating() );
 wmds_assert( 'its key for the styling', 'good-price', $v->price_rating_key() );
 wmds_assert( 'listed three days ago is new', true, $v->is_new() );
 wmds_assert( 'both badges, newest first', array( 'new', 'reduced' ), array_column( $v->signals(), 'type' ) );
+wmds_assert( 'each with a label and a type', array( 'label', 'type' ), array_keys( $v->signals()[0] ) );
 
 $old = wmds_vehicle_with(
 	array(

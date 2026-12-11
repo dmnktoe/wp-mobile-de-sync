@@ -14,13 +14,17 @@ class WMDS_Price_History {
 	 * @param int        $post_id
 	 * @param int|string $price
 	 * @param int|null   $now
+	 * @param int        $changed
 	 * @return array{price_reference:string,price_reference_raw:int|string,price_reduced:string}
 	 */
-	public static function record( $post_id, $price, $now = null ) {
+	public static function record( $post_id, $price, $now = null, $changed = 0 ) {
 		$now     = null === $now ? time() : (int) $now;
+		$changed = (int) $changed;
 		$history = self::load( $post_id );
 
 		if ( '' === $price || null === $price || ! is_numeric( $price ) ) {
+			self::forget( $post_id );
+
 			return self::derive( array() );
 		}
 
@@ -28,12 +32,18 @@ class WMDS_Price_History {
 		$last  = end( $history );
 
 		if ( ! $last || (int) $last[1] !== $price ) {
-			$history[] = array( $now, $price );
+			$at        = ( $last && $changed > $last[0] && $changed <= $now ) ? $changed : $now;
+			$history[] = array( $at, $price );
 			$history   = self::prune( $history );
 			update_post_meta( $post_id, self::META, $history );
 		}
 
 		return self::derive( $history );
+	}
+
+	/** @param int $post_id */
+	public static function forget( $post_id ) {
+		delete_post_meta( $post_id, self::META );
 	}
 
 	/**

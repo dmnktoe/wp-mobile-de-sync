@@ -145,7 +145,8 @@ within a major version:
   `creationDate` (the day the ad went online, `Y-m-d`); after a reduction
   `price_reference` / `price_reference_raw` (the lowest price of the 30 days
   before it) and `price_reduced` (its day). The prices the site has seen are
-  kept in `_wmds_price_history`, which no run deletes
+  kept in `_wmds_price_history`, apart from the keys a run rewrites; it
+  starts afresh when a vehicle is removed or has no price
 - consumption and emissions under their WLTP names: `emissionFuelConsumption_Combined`
   and its phases `_Inner`, `_Suburban`, `_Rural`, `_Outer`;
   `combinedPowerConsumption` and `powerConsumption_City` … `_Highway`;
