@@ -19,7 +19,7 @@
 
 <br>
 
-<img src="docs/screenshots/archive.jpg" alt="The vehicle overview with its filter bar" width="860">
+<img src="docs/screenshots/cover.jpg" alt="mobile.de Sync: a vehicle card on the dealer's own site, in sync with mobile.de" width="860">
 
 </div>
 
@@ -39,7 +39,7 @@ shortcodes — and works with any theme, including block themes.
 - Large inventories are processed in batches across several runs; nothing times out.
 - Three guards against mass deletion, a lock against overlapping runs, a log, and an e-mail when the sync stops.
 
-<p align="center"><img src="docs/screenshots/vehicle.jpg" alt="A vehicle page with gallery, key facts and enquiry button" width="860"></p>
+<p align="center"><img src="docs/screenshots/sync.jpg" alt="A listing gone from mobile.de passes three guards before the vehicle leaves the site (illustration)" width="860"></p>
 
 **A website that is ready**
 - Vehicle overview at `/fahrzeuge/` with vehicle category and body type as icon tiles, search, dropdowns, checkboxes and range sliders — counts per option, filters in the URL, full screen on phones, no FacetWP needed.
@@ -51,6 +51,12 @@ shortcodes — and works with any theme, including block themes.
 - A **Google vehicle ads** feed for Merchant Center, with a checklist of what each vehicle is missing.
 - Every template can be overridden in the theme; colours and radii are CSS custom properties.
 
+<p align="center"><img src="docs/screenshots/overview.jpg" alt="The vehicle overview: categories with icons, filters and vehicle cards (illustration)" width="860"></p>
+
+<p align="center"><img src="docs/screenshots/vehicle.jpg" alt="A vehicle page: photo, price, key facts, CO₂ class and enquiry button (illustration)" width="860"></p>
+
+<p align="center"><img src="docs/screenshots/filters-phone.jpg" alt="Full-screen filters on a phone and body types as icon tiles (illustration)" width="860"></p>
+
 **Enquiries that do not get lost**
 - A form on every vehicle page; the mail names the vehicle and replies go to the enquirer.
 - Every enquiry is also stored in WordPress, marked **new** until answered, with a count in the menu and a reply button.
@@ -59,12 +65,14 @@ shortcodes — and works with any theme, including block themes.
   "Mark as spam". Spam is kept aside, mailed to nobody and deleted after 30 days.
 - Contact Form 7 integration and a mail-delivery check with test mail.
 
-<p align="center"><img src="docs/screenshots/admin-overview.jpg" alt="The overview tab of the settings screen" width="860"></p>
+<p align="center"><img src="docs/screenshots/enquiries.jpg" alt="The enquiry form with its unnoticed spam check, and the stored enquiries (illustration)" width="860"></p>
 
 **An admin that tells you what is going on**
 - One health verdict everywhere: admin bar, dashboard widget, notice, overview tab.
 - Five tabs: Overview · Settings · Enquiries · Embedding · Tools & system.
 - WP-CLI for the initial import and for scripts.
+
+<p align="center"><img src="docs/screenshots/admin.jpg" alt="One health verdict for the overview, the admin bar and the alert mail (illustration)" width="860"></p>
 
 ## Requirements
 

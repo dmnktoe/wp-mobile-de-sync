@@ -2,6 +2,8 @@
 
 [← README](../README.md)
 
+<img src="screenshots/sync.jpg" alt="A listing gone from mobile.de passes three guards before the vehicle leaves the site (illustration)" width="860">
+
 - [What a run does](#what-a-run-does)
 - [Scheduling](#scheduling)
 - [Removal and its guards](#removal-and-its-guards)
