@@ -2887,3 +2887,34 @@ msgstr "Bilder des Fahrzeugs"
 
 msgid "Show the picture in full size"
 msgstr "Bild in voller Größe anzeigen"
+
+msgid "Price rating"
+msgstr "Preisbewertung"
+
+msgid "Just arrived"
+msgstr "Neu eingetroffen"
+
+msgid "Price reduced"
+msgstr "Preis gesenkt"
+
+msgid "Previous price:"
+msgstr "Bisheriger Preis:"
+
+#. translators: %s: the lowest price of the 30 days before the reduction, with currency.
+msgid "Lowest price in the 30 days before the reduction: %s"
+msgstr "Niedrigster Preis der letzten 30 Tage vor der Senkung: %s"
+
+msgid "Price signals"
+msgstr "Preis-Signale"
+
+msgid "Show the mobile.de price rating and offer it as a filter"
+msgstr "Preisbewertung von mobile.de anzeigen und als Filter anbieten"
+
+msgid "Mark a price reduction with the previous price struck through"
+msgstr "Preissenkungen mit durchgestrichenem bisherigem Preis kennzeichnen"
+
+msgid "Mark vehicles listed in the last seven days as just arrived"
+msgstr "Fahrzeuge der letzten sieben Tage als neu eingetroffen kennzeichnen"
+
+msgid "The struck-through price is the lowest price of the 30 days before the reduction, as the German Price Indication Ordinance (PAngV) requires. It is taken from the prices this site has seen, so a reduction is shown only once the site has watched the vehicle for 30 days before it."
+msgstr "Der durchgestrichene Preis ist der niedrigste Preis der 30 Tage vor der Senkung, wie es § 11 der Preisangabenverordnung (PAngV) verlangt. Er stammt aus den Preisen, die diese Website gesehen hat; eine Senkung wird deshalb erst gezeigt, wenn die Website das Fahrzeug die 30 Tage davor beobachtet hat."

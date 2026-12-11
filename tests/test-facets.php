@@ -21,7 +21,7 @@ function home_url( $path = '/' ) {
 }
 
 function get_option( $key, $default = false ) {
-	return $default;
+	return isset( $GLOBALS['wmds_test_options'][ $key ] ) ? $GLOBALS['wmds_test_options'][ $key ] : $default;
 }
 
 require_once __DIR__ . '/../includes/class-wmds-str.php';
@@ -32,6 +32,7 @@ require_once __DIR__ . '/../includes/class-wmds-num.php';
 require_once __DIR__ . '/../includes/class-wmds-facet-request.php';
 require_once __DIR__ . '/../includes/class-wmds-facet-query.php';
 require_once __DIR__ . '/../includes/class-wmds-facet-store.php';
+require_once __DIR__ . '/../includes/class-wmds-settings.php';
 require_once __DIR__ . '/../includes/class-wmds-facets.php';
 require_once __DIR__ . '/../includes/class-wmds-templates.php';
 
@@ -409,5 +410,16 @@ wmds_assert( 'body types without icons are a dropdown', false, WMDS_Facets::tile
 
 wmds_assert( 'a facet without icons asks for none', array(), WMDS_Facets::icon_keys( 'make' ) );
 wmds_assert( 'nor does an unknown one', array(), WMDS_Facets::icon_keys( 'nope' ) );
+
+wmds_section( 'Price rating' );
+
+$wmds_definitions = WMDS_Facets::definitions();
+wmds_assert( 'offered as a filter', 'checkbox', $wmds_definitions['rating']['type'] );
+wmds_assert( 'on the ratings worth showing only', 'priceRating_badge', $wmds_definitions['rating']['meta'] );
+wmds_assert( 'right after the price', 'rating', array_keys( $wmds_definitions )[ array_search( 'price', array_keys( $wmds_definitions ), true ) + 1 ] );
+
+$GLOBALS['wmds_test_options'][ WMDS_Settings::OPTION ] = array( 'price_rating' => 'no' );
+wmds_assert( 'gone when the rating is switched off', false, isset( WMDS_Facets::definitions()['rating'] ) );
+unset( $GLOBALS['wmds_test_options'][ WMDS_Settings::OPTION ] );
 
 wmds_result();

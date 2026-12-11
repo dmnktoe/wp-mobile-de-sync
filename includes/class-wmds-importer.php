@@ -195,6 +195,10 @@ class WMDS_Importer {
 		$reconcile = $inventory['full'] && ! $inventory['truncated'] && ! $inventory['capped'];
 		$removed   = self::remove_gone( $plan['seen'], $known, $reconcile );
 
+		if ( $reconcile ) {
+			WMDS_Signals::refresh();
+		}
+
 		if ( $complete && ! $counts['failed'] ) {
 			self::advance_watermark( $inventory['ads'] );
 		} elseif ( ! $complete && $reschedule ) {
@@ -337,6 +341,7 @@ class WMDS_Importer {
 		foreach ( $removal['remove'] as $post_id ) {
 			if ( wp_trash_post( $post_id ) ) {
 				WMDS_Images::release( $post_id );
+				WMDS_Price_History::forget( $post_id );
 				++$removed;
 			}
 		}
@@ -567,6 +572,9 @@ class WMDS_Importer {
 
 		update_post_meta( $post_id, self::META_AD_ID, $ad_id );
 
+		$changed        = strtotime( '' !== $listed ? $listed : $mapped['modified'] );
+		$mapped['meta'] = array_merge( $mapped['meta'], WMDS_Price_History::record( $post_id, $mapped['meta']['price_raw'], null, (int) $changed ) );
+
 		$hash = WMDS_Sync_Plan::content_hash( $mapped );
 		if ( (string) get_post_meta( $post_id, self::META_HASH, true ) !== $hash ) {
 			$this->write_meta( $post_id, $mapped['meta'] );
@@ -576,6 +584,8 @@ class WMDS_Importer {
 		$complete = self::store_images( $post_id, $mapped, $images );
 
 		self::settle( $post_id, $complete, '' !== $listed ? $listed : $mapped['modified'] );
+
+		WMDS_Signals::remember( $post_id );
 
 		do_action( 'wmds_vehicle_stored', $post_id, $ad_id, $mode );
 

@@ -94,7 +94,7 @@ function wmds_mock_catalog( array $state ) {
  * @return array
  */
 function wmds_mock_generate( array $template, $count ) {
-	$models = array(
+	$models  = array(
 		array( 'VOLKSWAGEN', 'Golf', 'Limousine', 'PETROL', 'MANUAL_GEAR' ),
 		array( 'VOLKSWAGEN', 'Passat', 'EstateCar', 'DIESEL', 'AUTOMATIC_GEAR' ),
 		array( 'BMW', '320', 'Limousine', 'DIESEL', 'AUTOMATIC_GEAR' ),
@@ -104,7 +104,8 @@ function wmds_mock_generate( array $template, $count ) {
 		array( 'TESLA', 'Model 3', 'Limousine', 'ELECTRICITY', 'AUTOMATIC_GEAR' ),
 		array( 'VOLVO', 'XC60', 'OffRoad', 'DIESEL', 'AUTOMATIC_GEAR' ),
 	);
-	$colors = array( 'BLACK', 'WHITE', 'GREY', 'BLUE', 'RED' );
+	$colors  = array( 'BLACK', 'WHITE', 'GREY', 'BLUE', 'RED' );
+	$ratings = array( 'GOOD_PRICE', 'VERY_GOOD_PRICE', 'REASONABLE_PRICE', 'INCREASED_PRICE', 'GOOD_PRICE', 'HIGH_PRICE', 'NO_RATING' );
 
 	$out = array();
 	for ( $i = 0; $i < $count; $i++ ) {
@@ -127,6 +128,7 @@ function wmds_mock_generate( array $template, $count ) {
 			'mileage'           => $new ? 0 : 8000 + ( $i * 7919 ) % 190000,
 			'power'             => 66 + ( $i * 17 ) % 240,
 			'exteriorColor'     => $colors[ $i % count( $colors ) ],
+			'priceRating'       => array( 'label' => $ratings[ $i % count( $ratings ) ] ),
 			'modificationDate'  => sprintf( '2026-07-%02dT10:00:00+02:00', 1 + $i % 27 ),
 			'creationDate'      => sprintf( '2026-06-%02dT10:00:00+02:00', 1 + $i % 27 ),
 			'detailPageUrl'     => 'https://suchen.mobile.de/auto-inserat/platzhalter/' . $id . '.html',
@@ -272,6 +274,14 @@ function wmds_mock_refdata() {
 		),
 		'usagetypes'             => array(
 			'USED' => 'Used',
+		),
+		'pricerating'            => array(
+			'VERY_GOOD_PRICE'  => 'Very good price',
+			'GOOD_PRICE'       => 'Good price',
+			'REASONABLE_PRICE' => 'Fair price',
+			'INCREASED_PRICE'  => 'Increased price',
+			'HIGH_PRICE'       => 'High price',
+			'NO_RATING'        => 'No rating',
 		),
 		'climatisations'         => array(
 			'MANUAL_CLIMATISATION'            => 'Air conditioning',

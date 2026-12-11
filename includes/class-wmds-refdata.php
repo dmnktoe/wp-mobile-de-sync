@@ -28,6 +28,7 @@ class WMDS_Refdata {
 		'climatisation'   => 'climatisations',
 		'airbag'          => 'airbags',
 		'countryVersion'  => 'countries',
+		'priceRating'     => 'pricerating',
 		'category'        => 'classes/%class%/categories',
 		'make'            => 'classes/%class%/makes',
 	);

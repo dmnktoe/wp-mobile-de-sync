@@ -85,6 +85,11 @@ class WMDS_Facets {
 				'unit'  => '€',
 				'step'  => 500,
 			),
+			'rating'    => array(
+				'type'  => 'checkbox',
+				'label' => __( 'Price rating', 'wp-mobile-de-sync' ),
+				'meta'  => 'priceRating_badge',
+			),
 			'mileage'   => array(
 				'type'  => 'range',
 				'label' => __( 'Mileage', 'wp-mobile-de-sync' ),
@@ -108,6 +113,10 @@ class WMDS_Facets {
 				'grouping' => false,
 			),
 		);
+
+		if ( ! WMDS_Settings::flag( 'price_rating' ) ) {
+			unset( $facets['rating'] );
+		}
 
 		$facets = apply_filters( 'wmds_facets', $facets );
 

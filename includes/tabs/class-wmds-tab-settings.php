@@ -16,6 +16,9 @@ class WMDS_Tab_Settings {
 			'slug',
 			'similar_enabled',
 			'share_enabled',
+			'price_rating',
+			'price_reduced',
+			'new_badge',
 			'alerts_enabled',
 			'alerts_recipient',
 			'alerts_cooldown',
@@ -284,6 +287,31 @@ class WMDS_Tab_Settings {
 						</label>
 						<p class="description">
 							<?php esc_html_e( 'Plain links: nothing is loaded from those services and nothing is sent to them until a visitor clicks. Copying the link is offered as well, and on phones the system\'s own share menu.', 'wp-mobile-de-sync' ); ?>
+						</p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Price signals', 'wp-mobile-de-sync' ); ?></th>
+					<td>
+						<fieldset>
+							<label>
+								<input type="checkbox" name="wmds_price_rating" value="yes"
+									<?php checked( WMDS_Settings::flag( 'price_rating' ) ); ?>>
+								<?php esc_html_e( 'Show the mobile.de price rating and offer it as a filter', 'wp-mobile-de-sync' ); ?>
+							</label><br>
+							<label>
+								<input type="checkbox" name="wmds_price_reduced" value="yes"
+									<?php checked( WMDS_Settings::flag( 'price_reduced' ) ); ?>>
+								<?php esc_html_e( 'Mark a price reduction with the previous price struck through', 'wp-mobile-de-sync' ); ?>
+							</label><br>
+							<label>
+								<input type="checkbox" name="wmds_new_badge" value="yes"
+									<?php checked( WMDS_Settings::flag( 'new_badge' ) ); ?>>
+								<?php esc_html_e( 'Mark vehicles listed in the last seven days as just arrived', 'wp-mobile-de-sync' ); ?>
+							</label>
+						</fieldset>
+						<p class="description">
+							<?php esc_html_e( 'The struck-through price is the lowest price of the 30 days before the reduction, as the German Price Indication Ordinance (PAngV) requires. It is taken from the prices this site has seen, so a reduction is shown only once the site has watched the vehicle for 30 days before it.', 'wp-mobile-de-sync' ); ?>
 						</p>
 					</td>
 				</tr>
