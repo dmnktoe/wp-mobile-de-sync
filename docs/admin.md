@@ -22,12 +22,13 @@ surface reads it from the same place, so they cannot contradict each other:
 
 ## The settings screen
 
-*Vehicles → Sync Settings* has five tabs:
+*Vehicles → Sync Settings* has six tabs:
 
 | Tab | Holds |
 |---|---|
 | **Overview** | the status, the getting-started checklist, *Sync now* with live progress, the newest enquiries and log entries — the page it opens on |
 | **Settings** | credentials and which inventory, interval and label language, the address on the site, similar vehicles, share buttons, price signals, notifications about problems |
+| **Design** | colour scheme, primary colour and its text colour, cards and fields, borders, corners — with a live preview; see [Styling](website.md#styling) |
 | **Enquiries** | the form on a vehicle page, its recipients and privacy notice, mail delivery and the test mail |
 | **Embedding** | blocks, shortcodes and widgets; Contact Form 7, FacetWP and the [Google vehicle ads](website.md#google-vehicle-ads) feed with its checklist |
 | **Tools & system** | the connection test, maintenance, the log, the server requirements, version and help |

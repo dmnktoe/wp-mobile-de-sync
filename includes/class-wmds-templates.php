@@ -350,5 +350,10 @@ class WMDS_Templates {
 		}
 
 		wp_register_style( self::HANDLE, WMDS_URL . 'assets/wmds.css', array(), WMDS_VERSION );
+
+		$style = WMDS_Style::css();
+		if ( '' !== $style ) {
+			wp_add_inline_style( self::HANDLE, $style );
+		}
 	}
 }

@@ -4,7 +4,7 @@ Tags: mobile.de, vehicles, dealership, facetwp, contact form 7
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.0
-Stable tag: 2.9.0
+Stable tag: 2.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,12 @@ Pkw-EnVKV, so the bundled German catalogue carries the statutory wording rather
 than a translation of the English source.
 
 == Changelog ==
+
+= 2.10.0 =
+* Added: a Design tab under Vehicles → Sync Settings — colour scheme, primary
+  colour, cards and fields, borders and corners, with a live preview and the
+  theme's colours in the colour picker. Fields left empty keep the plugin's
+  own look.
 
 = 2.9.0 =
 * Added: price signals - the mobile.de price rating as a badge and a filter,

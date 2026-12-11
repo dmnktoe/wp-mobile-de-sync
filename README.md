@@ -50,7 +50,7 @@ shortcodes — and works with any theme, including block themes.
 - **No dead ends.** The address of a removed vehicle leads to the overview, not to "page not found".
 - **Structured data.** `Car` / `Offer` in JSON-LD, Open Graph and Twitter cards.
 - **Google vehicle ads.** A Merchant Center feed with a checklist of what each vehicle is missing.
-- **Your theme, your look.** Every template can be overridden in the theme; colours and radii are CSS custom properties.
+- **Your theme, your look.** Primary colour, cards, borders, corners and a dark scheme on a Design tab with a live preview; every template can be overridden in the theme, and colours and radii are CSS custom properties.
 
 <p align="center"><img src="docs/screenshots/overview.jpg" alt="The vehicle overview: categories with icons, filters and vehicle cards (illustration)" width="860"></p>
 

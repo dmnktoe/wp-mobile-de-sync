@@ -5,6 +5,7 @@ $GLOBALS['wmds_test_styles']      = array();
 $GLOBALS['wmds_test_scripts']     = array();
 $GLOBALS['wmds_test_theme_files'] = array();
 $GLOBALS['wmds_test_query']       = array();
+$GLOBALS['wmds_test_options']     = array();
 
 function add_filter( $hook, $callback, $priority = 10, $accepted_args = 1 ) {
 	$GLOBALS['wmds_test_filters'][ $hook ][] = $callback;
@@ -104,6 +105,12 @@ function wp_enqueue_style( $handle ) {
 	$GLOBALS['wmds_test_styles'][ $handle ]['enqueued'] = true;
 }
 
+function wp_add_inline_style( $handle, $css ) {
+	$GLOBALS['wmds_test_styles'][ $handle ]['inline'] = $css;
+
+	return true;
+}
+
 function wp_script_is( $handle, $state = 'enqueued' ) {
 	if ( 'registered' === $state ) {
 		return isset( $GLOBALS['wmds_test_scripts'][ $handle ] );
@@ -146,6 +153,8 @@ define( 'WMDS_URL', 'https://example.invalid/wp-content/plugins/wp-mobile-de-syn
 define( 'WMDS_VERSION', '0.0.0-test' );
 define( 'WMDS_CPT', 'fahrzeuge' );
 
+require_once __DIR__ . '/../includes/class-wmds-settings.php';
+require_once __DIR__ . '/../includes/class-wmds-style.php';
 require_once __DIR__ . '/../includes/class-wmds-templates.php';
 require_once __DIR__ . '/../includes/class-wmds-blocks.php';
 
@@ -155,6 +164,7 @@ function wmds_test_reset() {
 	$GLOBALS['wmds_test_theme_files'] = array();
 	$GLOBALS['wmds_test_query']       = array();
 	$GLOBALS['wmds_test_filters']     = array();
+	$GLOBALS['wmds_test_options']     = array();
 }
 
 wmds_section( 'Template resolution: the theme wins, the plugin fills in' );
@@ -255,6 +265,13 @@ wmds_assert(
 	0,
 	preg_match( '/<label\b(?:(?!<\/label>).)*<select/s', $wmds_filter_bar )
 );
+
+wmds_assert( 'nothing set on the design tab: the stylesheet goes out as it is', false, isset( $GLOBALS['wmds_test_styles']['wmds']['inline'] ) );
+
+wmds_test_reset();
+$GLOBALS['wmds_test_options']['wmds_settings'] = array( 'style_accent' => '#c8102e' );
+WMDS_Templates::maybe_enqueue( true );
+wmds_assert_contains( 'the design tab\'s colours follow the stylesheet', '--wmds-accent:#c8102e;', $GLOBALS['wmds_test_styles']['wmds']['inline'] );
 
 wmds_test_reset();
 WMDS_Templates::maybe_enqueue( false );
