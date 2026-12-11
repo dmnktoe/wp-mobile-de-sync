@@ -4,7 +4,7 @@ Tags: mobile.de, vehicles, dealership, facetwp, contact form 7
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.0
-Stable tag: 2.10.0
+Stable tag: 2.10.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,14 @@ Pkw-EnVKV, so the bundled German catalogue carries the statutory wording rather
 than a translation of the English source.
 
 == Changelog ==
+
+= 2.10.1 =
+* Fixed: prices and the divider above them line up across a row of vehicle
+  cards; the price rating sits above the divider.
+* Fixed: a theme's heading style no longer enlarges the card titles.
+* Fixed: the consumption line keeps its distance from the facts.
+* Changed: specifications as a data sheet, every value under its label, two
+  side by side on phones.
 
 = 2.10.0 =
 * Added: a Design tab under Vehicles → Sync Settings — colour scheme, primary

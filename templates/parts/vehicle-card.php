@@ -101,15 +101,20 @@ $wmds_meta = trim( $vehicle->get( 'category' ) . ' · ' . $vehicle->first_regist
 				<p class="wmds-card__energy"><?php echo esc_html( $wmds_energy ); ?></p>
 			<?php endif; ?>
 
+			<?php if ( $vehicle->price() ) : ?>
+				<?php WMDS_Templates::render( 'parts/price-rating.php', array( 'vehicle' => $vehicle ) ); ?>
+			<?php endif; ?>
+
 			<div class="wmds-card__footer">
 				<?php if ( $vehicle->price() ) : ?>
 					<p class="wmds-card__price">
-						<?php if ( $vehicle->previous_price() ) : ?>
-							<s class="wmds-price__was"><span class="screen-reader-text"><?php esc_html_e( 'Previous price:', 'wp-mobile-de-sync' ); ?></span> <?php echo esc_html( $vehicle->previous_price() ); ?></s>
-						<?php endif; ?>
-						<span class="wmds-card__amount<?php echo $vehicle->previous_price() ? ' wmds-price--reduced' : ''; ?>"><?php echo esc_html( $vehicle->price() ); ?></span>
+						<span class="wmds-card__amounts">
+							<span class="wmds-card__amount<?php echo $vehicle->previous_price() ? ' wmds-price--reduced' : ''; ?>"><?php echo esc_html( $vehicle->price() ); ?></span>
+							<?php if ( $vehicle->previous_price() ) : ?>
+								<s class="wmds-price__was"><span class="screen-reader-text"><?php esc_html_e( 'Previous price:', 'wp-mobile-de-sync' ); ?></span> <?php echo esc_html( $vehicle->previous_price() ); ?></s>
+							<?php endif; ?>
+						</span>
 						<small><?php echo esc_html( $vehicle->vat_note() ); ?></small>
-						<?php WMDS_Templates::render( 'parts/price-rating.php', array( 'vehicle' => $vehicle ) ); ?>
 					</p>
 				<?php endif; ?>
 				<span class="wmds-card__more">

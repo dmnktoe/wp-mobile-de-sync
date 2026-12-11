@@ -75,8 +75,8 @@ Three signals help a visitor spot a good offer. Each can be switched off under
 *Settings → Website → Price signals*.
 
 **Price rating.** mobile.de rates every price against the market: *very good*,
-*good*, *fair*, *increased* or *high*. The rating shows under the price on the
-card and the vehicle page, with a five-step meter, and the filter offers it as
+*good*, *fair*, *increased* or *high*. The rating shows above the price on the
+card and under it on the vehicle page, with a five-step meter, and the filter offers it as
 checkboxes. Only the three favourable ratings are shown; *increased* and *high*
 stay in the data but never on the page (`wmds_price_rating_badges` changes
 that). The label comes in the site's language like every other label, so a
