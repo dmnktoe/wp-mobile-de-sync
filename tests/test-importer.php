@@ -15,6 +15,7 @@ require_once dirname( __DIR__ ) . '/includes/class-wmds-json-mapper.php';
 require_once dirname( __DIR__ ) . '/includes/class-wmds-sync-plan.php';
 require_once dirname( __DIR__ ) . '/includes/class-wmds-log.php';
 require_once dirname( __DIR__ ) . '/includes/class-wmds-images.php';
+require_once dirname( __DIR__ ) . '/includes/class-wmds-price-history.php';
 require_once dirname( __DIR__ ) . '/includes/class-wmds-importer.php';
 require_once __DIR__ . '/wp-fake.php';
 
@@ -228,6 +229,34 @@ wmds_assert( 'new mileage', '79,500', get_post_meta( wmds_post_for( '111' ), 'mi
 wmds_assert( 'content hash changed', true, get_post_meta( wmds_post_for( '111' ), WMDS_Importer::META_HASH, true ) !== $before );
 wmds_assert( 'same images, no reload', 0, $stats['images'] );
 wmds_assert( 'no second post for 111', 2, count( wmds_fake( 'posts' ) ) );
+
+wmds_section( 'The price drops' );
+
+$post_111 = wmds_post_for( '111' );
+wmds_assert( 'the price seen at the import is remembered', 1, count( WMDS_Price_History::load( $post_111 ) ) );
+
+update_post_meta( $post_111, WMDS_Price_History::META, array( array( time() - 40 * 86400, 34900 ) ) );
+list( $importer, $client ) = wmds_setup(
+	array(
+		wmds_ad( '111', '2026-07-29T10:30:00+02:00', array( 'price' => array( 'consumerPriceGross' => '31900' ) ) ),
+		wmds_ad( '222' ),
+	)
+);
+$importer->run();
+
+wmds_assert( 'the new price joins the history', array( 34900, 31900 ), array_column( WMDS_Price_History::load( $post_111 ), 1 ) );
+wmds_assert( 'the previous price is written for the page', '34,900', get_post_meta( $post_111, 'price_reference', true ) );
+wmds_assert( 'with the day of the reduction', true, '' !== get_post_meta( $post_111, 'price_reduced', true ) );
+
+list( $importer, $client ) = wmds_setup(
+	array(
+		wmds_ad( '111', '2026-07-29T11:00:00+02:00', array( 'price' => array( 'consumerPriceGross' => '33900' ) ) ),
+		wmds_ad( '222' ),
+	)
+);
+$importer->run();
+
+wmds_assert( 'a rise takes the reduction back', '', get_post_meta( $post_111, 'price_reference', true ) );
 
 wmds_section( 'The dealer swaps a photo' );
 

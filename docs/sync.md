@@ -140,6 +140,12 @@ within a major version:
 - one meta key per vehicle property — `make`, `model`, `price_raw`, `mileage`,
   `firstRegistration` … — plus every equipment feature the feed sets
 - `mobileAdId` links a post to its ad
+- the price signals: `priceRating` (label), `priceRating_key` (`GOOD_PRICE` …)
+  and `priceRating_badge` (the label, only for a rating worth showing);
+  `creationDate` (the day the ad went online, `Y-m-d`); after a reduction
+  `price_reference` / `price_reference_raw` (the lowest price of the 30 days
+  before it) and `price_reduced` (its day). The prices the site has seen are
+  kept in `_wmds_price_history`, which no run deletes
 - consumption and emissions under their WLTP names: `emissionFuelConsumption_Combined`
   and its phases `_Inner`, `_Suburban`, `_Rural`, `_Outer`;
   `combinedPowerConsumption` and `powerConsumption_City` … `_Highway`;

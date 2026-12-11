@@ -45,6 +45,7 @@ shortcodes — and works with any theme, including block themes.
 - **Vehicle overview with filters.** Category tiles, search, dropdowns and range sliders with counts at `/fahrzeuge/` — no FacetWP needed.
 - **A vehicle page with everything on it.** Full-screen gallery, key facts, equipment, emission sticker and similar vehicles.
 - **Pkw-EnVKV included.** Consumption, CO₂ class and costs as required since 2024, electric cars and plug-in hybrids included.
+- **Price signals.** The mobile.de price rating as a badge and a filter, reductions with the previous price struck through, new arrivals marked.
 - **Share buttons.** WhatsApp, Facebook, e-mail and copy link — plain links, no tracking.
 - **No dead ends.** The address of a removed vehicle leads to the overview, not to "page not found".
 - **Structured data.** `Car` / `Offer` in JSON-LD, Open Graph and Twitter cards.

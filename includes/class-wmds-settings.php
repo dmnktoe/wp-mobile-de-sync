@@ -102,6 +102,18 @@ class WMDS_Settings {
 				'type'    => 'bool',
 				'default' => 'yes',
 			),
+			'price_rating'        => array(
+				'type'    => 'bool',
+				'default' => 'yes',
+			),
+			'price_reduced'       => array(
+				'type'    => 'bool',
+				'default' => 'yes',
+			),
+			'new_badge'           => array(
+				'type'    => 'bool',
+				'default' => 'yes',
+			),
 			'cf7_store'           => array(
 				'type'    => 'bool',
 				'default' => 'yes',

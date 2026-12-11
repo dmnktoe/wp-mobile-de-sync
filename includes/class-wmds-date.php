@@ -25,6 +25,18 @@ class WMDS_Date {
 	 * @param mixed $value
 	 * @return string
 	 */
+	public static function iso_day( $value ) {
+		if ( preg_match( '/^(\d{4}-\d{2}-\d{2})/', self::text( $value ), $m ) ) {
+			return $m[1];
+		}
+
+		return '';
+	}
+
+	/**
+	 * @param mixed $value
+	 * @return string
+	 */
 	public static function month_year( $value ) {
 		$value = self::text( $value );
 

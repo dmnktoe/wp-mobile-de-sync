@@ -32,6 +32,11 @@ class WMDS_Refdata_Fake extends WMDS_Refdata {
 				'EURO6D' => 'Euro6d',
 			),
 			'emissionstickers'       => array( 'EMISSIONSSTICKER_GREEN' => '4 (Gruen)' ),
+			'pricerating'            => array(
+				'GOOD_PRICE'       => 'Guter Preis',
+				'REASONABLE_PRICE' => 'Fairer Preis',
+				'HIGH_PRICE'       => 'Hoher Preis',
+			),
 			'classes/Car/categories' => array(
 				'OffRoad'   => 'SUV/Gelaendewagen',
 				'EstateCar' => 'Kombi',
@@ -344,5 +349,24 @@ $stated = $plain->map(
 	)
 );
 wmds_assert( 'a unit the feed states wins', 'CUBIC_METER', $stated['meta']['consumption_unit'] );
+
+wmds_section( 'Price rating: from the detail call, in the site language' );
+
+wmds_assert( 'the label is resolved', 'Fairer Preis', $merged['meta']['priceRating'] );
+wmds_assert( 'the key stays as mobile.de sends it', 'REASONABLE_PRICE', $merged['meta']['priceRating_key'] );
+wmds_assert( 'a fair price is one worth showing', 'Fairer Preis', $merged['meta']['priceRating_badge'] );
+wmds_assert( 'the search result alone carries none', '', $defender['meta']['priceRating'] );
+
+$high = $mapper->map( array( 'priceRating' => array( 'label' => 'HIGH_PRICE' ) ) );
+wmds_assert( 'a high price is stored', 'Hoher Preis', $high['meta']['priceRating'] );
+wmds_assert( 'but not offered as a badge', '', $high['meta']['priceRating_badge'] );
+
+$garbled = $mapper->map( array( 'priceRating' => 'GOOD_PRICE' ) );
+wmds_assert( 'a rating that is not an object is ignored', '', $garbled['meta']['priceRating_key'] );
+
+wmds_section( 'Listing date' );
+
+wmds_assert( 'the day the ad went online', '2026-07-23', $defender['meta']['creationDate'] );
+wmds_assert( 'missing -> empty', '', $high['meta']['creationDate'] );
 
 wmds_result();

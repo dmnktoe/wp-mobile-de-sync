@@ -22,6 +22,9 @@ if ( $vehicle->has( 'condition' ) ) {
 		'type'  => 'neutral',
 	);
 }
+foreach ( $vehicle->signals() as $wmds_signal ) {
+	$wmds_badges[] = $wmds_signal;
+}
 if ( 'true' === $vehicle->get( 'available_now' ) ) {
 	$wmds_badges[] = array(
 		'label' => __( 'Available now', 'wp-mobile-de-sync' ),
@@ -101,8 +104,12 @@ $wmds_meta = trim( $vehicle->get( 'category' ) . ' · ' . $vehicle->first_regist
 			<div class="wmds-card__footer">
 				<?php if ( $vehicle->price() ) : ?>
 					<p class="wmds-card__price">
-						<span class="wmds-card__amount"><?php echo esc_html( $vehicle->price() ); ?></span>
+						<?php if ( $vehicle->previous_price() ) : ?>
+							<s class="wmds-price__was"><span class="screen-reader-text"><?php esc_html_e( 'Previous price:', 'wp-mobile-de-sync' ); ?></span> <?php echo esc_html( $vehicle->previous_price() ); ?></s>
+						<?php endif; ?>
+						<span class="wmds-card__amount<?php echo $vehicle->previous_price() ? ' wmds-price--reduced' : ''; ?>"><?php echo esc_html( $vehicle->price() ); ?></span>
 						<small><?php echo esc_html( $vehicle->vat_note() ); ?></small>
+						<?php WMDS_Templates::render( 'parts/price-rating.php', array( 'vehicle' => $vehicle ) ); ?>
 					</p>
 				<?php endif; ?>
 				<span class="wmds-card__more">

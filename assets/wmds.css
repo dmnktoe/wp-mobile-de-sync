@@ -11,6 +11,7 @@
 
 	--wmds-positive: #157347;
 	--wmds-danger: #b42318;
+	--wmds-fair: #1f6fb2;
 
 	--wmds-radius: 16px;
 	--wmds-radius-md: 12px;
@@ -39,6 +40,7 @@
 	--wmds-muted: rgba(255, 255, 255, .62);
 	--wmds-positive: #4cc38a;
 	--wmds-danger: #ff8a7f;
+	--wmds-fair: #7cb8ec;
 	--wmds-shadow: none;
 	--wmds-shadow-lg: 0 18px 40px -16px rgba(0, 0, 0, .7);
 }
@@ -1355,6 +1357,125 @@ html.wmds-locked body {
 .wmds-scope .wmds-badge--warning {
 	background: var(--wmds-danger);
 	color: #fff;
+}
+
+.wmds-scope .wmds-badge--new {
+	gap: 6px;
+}
+
+.wmds-scope .wmds-badge--new::before {
+	content: "";
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #157347;
+	box-shadow: 0 0 0 3px rgba(21, 115, 71, .18);
+}
+
+.wmds-scope .wmds-badge--reduced {
+	background: #b42318;
+	color: #fff;
+}
+
+.wmds-scope .wmds-signals {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+}
+
+.wmds-scope .wmds-signals .wmds-badge {
+	margin: 0;
+	border: 1px solid var(--wmds-line);
+	box-shadow: none;
+}
+
+.wmds-scope .wmds-signals .wmds-badge--reduced {
+	background: var(--wmds-danger);
+	color: var(--wmds-surface);
+}
+
+.wmds-scope .wmds-price__was {
+	display: block;
+	color: var(--wmds-muted);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.3;
+	font-variant-numeric: tabular-nums;
+	text-decoration-thickness: 1px;
+}
+
+.wmds-scope .wmds-price--reduced {
+	color: var(--wmds-danger);
+}
+
+.wmds-scope .wmds-price .wmds-price__was {
+	font-size: 16px;
+}
+
+.wmds-scope .wmds-price .wmds-price__reference {
+	margin-top: 8px;
+	font-size: 12px;
+}
+
+.wmds-scope .wmds-rating {
+	--wmds-rating: var(--wmds-muted);
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: fit-content;
+	margin-top: 10px;
+	color: var(--wmds-rating);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.wmds-scope .wmds-rating__meter {
+	display: inline-flex;
+	gap: 2px;
+}
+
+.wmds-scope .wmds-rating__meter i {
+	width: 9px;
+	height: 5px;
+	border-radius: 2px;
+	background: var(--wmds-line-strong);
+}
+
+.wmds-scope .wmds-rating__meter i:nth-child(-n+1) {
+	background: var(--wmds-rating);
+}
+
+.wmds-scope .wmds-rating--very-good-price {
+	--wmds-rating: var(--wmds-positive);
+}
+
+.wmds-scope .wmds-rating--good-price {
+	--wmds-rating: var(--wmds-positive);
+}
+
+.wmds-scope .wmds-rating--reasonable-price {
+	--wmds-rating: var(--wmds-fair);
+}
+
+.wmds-scope .wmds-rating--increased-price,
+.wmds-scope .wmds-rating--high-price {
+	--wmds-rating: var(--wmds-danger);
+}
+
+.wmds-scope .wmds-rating--very-good-price .wmds-rating__meter i:nth-child(-n+5),
+.wmds-scope .wmds-rating--good-price .wmds-rating__meter i:nth-child(-n+4),
+.wmds-scope .wmds-rating--reasonable-price .wmds-rating__meter i:nth-child(-n+3),
+.wmds-scope .wmds-rating--increased-price .wmds-rating__meter i:nth-child(-n+2) {
+	background: var(--wmds-rating);
+}
+
+.wmds-scope .wmds-summary > .wmds-rating {
+	margin-top: 12px;
+	font-size: 13px;
 }
 
 .wmds-scope .wmds-card__body {

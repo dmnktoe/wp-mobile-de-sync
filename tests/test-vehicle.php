@@ -17,8 +17,10 @@ require_once dirname( __DIR__ ) . '/includes/class-wmds-json-mapper.php';
 require_once dirname( __DIR__ ) . '/includes/class-wmds-sync-plan.php';
 require_once dirname( __DIR__ ) . '/includes/class-wmds-log.php';
 require_once dirname( __DIR__ ) . '/includes/class-wmds-images.php';
+require_once dirname( __DIR__ ) . '/includes/class-wmds-price-history.php';
 require_once dirname( __DIR__ ) . '/includes/class-wmds-importer.php';
 require_once dirname( __DIR__ ) . '/includes/class-wmds-logos.php';
+require_once dirname( __DIR__ ) . '/includes/class-wmds-settings.php';
 require_once dirname( __DIR__ ) . '/includes/class-wmds-vehicle.php';
 require_once dirname( __DIR__ ) . '/includes/class-wmds-energy.php';
 require_once __DIR__ . '/wp-fake.php';
@@ -335,5 +337,50 @@ wmds_assert( 'several specification groups', true, count( $v->specifications() )
 wmds_assert( 'features detected', true, count( $v->features() ) > 5 );
 wmds_assert( 'images from the detail call', 2, count( $v->images() ) );
 wmds_assert( 'VAT note present', true, '' !== $v->vat_note() );
+
+wmds_section( 'Price signals' );
+
+wmds_fake_reset();
+$v = wmds_vehicle_with(
+	array(
+		'price'             => '46,000',
+		'price_reference'   => '50,000',
+		'price_reduced'     => '2026-07-20',
+		'creationDate'      => '2026-07-27',
+		'priceRating_key'   => 'GOOD_PRICE',
+		'priceRating_badge' => 'Good price',
+	)
+);
+
+wmds_assert( 'the previous price with its currency', '50,000 €', $v->previous_price() );
+wmds_assert( 'the rating', 'Good price', $v->price_rating() );
+wmds_assert( 'its key for the styling', 'good-price', $v->price_rating_key() );
+wmds_assert( 'listed three days ago is new', true, $v->is_new() );
+wmds_assert( 'both badges, newest first', array( 'new', 'reduced' ), array_column( $v->signals(), 'type' ) );
+
+$old = wmds_vehicle_with(
+	array(
+		'price'           => '46,000',
+		'price_reference' => '50,000',
+		'price_reduced'   => '2026-06-20',
+		'creationDate'    => '2026-07-23',
+	)
+);
+wmds_assert( 'a reduction older than 30 days is no longer shown', '', $old->previous_price() );
+wmds_assert( 'a vehicle listed seven days ago is no longer new', false, $old->is_new() );
+wmds_assert( 'no badges then', array(), $old->signals() );
+
+update_option(
+	WMDS_Settings::OPTION,
+	array(
+		'price_rating'  => 'no',
+		'price_reduced' => 'no',
+		'new_badge'     => 'no',
+	)
+);
+wmds_assert( 'switched off: no previous price', '', $v->previous_price() );
+wmds_assert( 'no rating', '', $v->price_rating() );
+wmds_assert( 'no badges', array(), $v->signals() );
+delete_option( WMDS_Settings::OPTION );
 
 wmds_result();

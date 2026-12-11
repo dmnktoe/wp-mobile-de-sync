@@ -308,7 +308,14 @@ if ( ! function_exists( 'wp_list_pluck' ) ) {
 
 if ( ! function_exists( 'current_time' ) ) {
 	function current_time( $type = 'mysql' ) {
-		return 'mysql' === $type ? '2026-07-30 12:00:00' : 1785585600;
+		if ( 'mysql' === $type ) {
+			return '2026-07-30 12:00:00';
+		}
+		if ( 'timestamp' === $type || 'U' === $type ) {
+			return 1785585600;
+		}
+
+		return gmdate( $type, strtotime( '2026-07-30 12:00:00 UTC' ) );
 	}
 }
 

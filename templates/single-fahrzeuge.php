@@ -60,11 +60,31 @@ while ( have_posts() ) :
 		<?php WMDS_Templates::render( 'parts/vehicle-gallery.php', array( 'images' => $images ) ); ?>
 
 		<aside class="wmds-summary">
+			<?php if ( $vehicle->signals() ) : ?>
+				<ul class="wmds-signals">
+					<?php foreach ( $vehicle->signals() as $signal ) : ?>
+						<li class="wmds-badge wmds-badge--<?php echo esc_attr( $signal['type'] ); ?>"><?php echo esc_html( $signal['label'] ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
+
 			<?php if ( $vehicle->price() ) : ?>
 				<p class="wmds-price">
-					<span class="wmds-price__amount"><?php echo esc_html( $vehicle->price() ); ?></span>
+					<?php if ( $vehicle->previous_price() ) : ?>
+						<s class="wmds-price__was"><span class="screen-reader-text"><?php esc_html_e( 'Previous price:', 'wp-mobile-de-sync' ); ?></span> <?php echo esc_html( $vehicle->previous_price() ); ?></s>
+					<?php endif; ?>
+					<span class="wmds-price__amount<?php echo $vehicle->previous_price() ? ' wmds-price--reduced' : ''; ?>"><?php echo esc_html( $vehicle->price() ); ?></span>
 					<small><?php echo esc_html( $vehicle->vat_note() ); ?></small>
+					<?php if ( $vehicle->previous_price() ) : ?>
+						<small class="wmds-price__reference">
+							<?php
+							/* translators: %s: the lowest price of the 30 days before the reduction, with currency. */
+							echo esc_html( sprintf( __( 'Lowest price in the 30 days before the reduction: %s', 'wp-mobile-de-sync' ), $vehicle->previous_price() ) );
+							?>
+						</small>
+					<?php endif; ?>
 				</p>
+				<?php WMDS_Templates::render( 'parts/price-rating.php', array( 'vehicle' => $vehicle ) ); ?>
 			<?php endif; ?>
 
 			<?php if ( $vehicle->availability_note() ) : ?>

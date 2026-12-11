@@ -370,7 +370,11 @@ if ( ! function_exists( 'get_gmt_from_date' ) ) {
 
 if ( ! function_exists( 'current_time' ) ) {
 	function current_time( $type = 'mysql', $gmt = 0 ) {
-		return ( 'timestamp' === $type ) ? time() : gmdate( 'Y-m-d H:i:s' );
+		if ( 'timestamp' === $type || 'U' === $type ) {
+			return time();
+		}
+
+		return gmdate( 'mysql' === $type ? 'Y-m-d H:i:s' : $type );
 	}
 }
 

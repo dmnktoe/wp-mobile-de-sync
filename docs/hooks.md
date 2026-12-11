@@ -15,6 +15,10 @@ Every filter and action the plugin offers. All names start with `wmds_`.
 | `wmds_archive_per_page` | `int $per_page` | vehicles per archive page (default 12) |
 | `wmds_facets` | `array $facets` | add, remove or reorder the filter components; `icons` names the meta key whose value picks a facet's icon (`class_key`, `category_key`); `logos` shows the manufacturer logo of the chosen value in a dropdown (`make`) |
 | `wmds_facet_sorts` | `array $sorts` | change the sort orders on offer |
+| `wmds_price_rating_badges` | `string[] $keys` | choose which mobile.de price ratings are shown and filtered (default `VERY_GOOD_PRICE`, `GOOD_PRICE`, `REASONABLE_PRICE`); applied at import, so a change takes effect with the next full sync |
+| `wmds_price_reduced_days` | `int $days, int $post_id` | how long a price reduction is shown (default 30) |
+| `wmds_new_vehicle_days` | `int $days, int $post_id` | how long a vehicle counts as just arrived (default 7) |
+| `wmds_vehicle_signals` | `array $signals, int $post_id` | add, remove or reorder the badges of a vehicle; each is `array( 'label', 'type' )` and `type` becomes the class `wmds-badge--<type>` |
 | `wmds_logo_url` | `string $url, string $make` | point a make at a different logo |
 | `wmds_emission_sticker_url` | `string $url, string $sticker` | point a sticker at a different file |
 | `wmds_jsonld` | `array $schema, array $data` | change the structured data before it is printed |

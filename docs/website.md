@@ -69,6 +69,36 @@ services until a visitor clicks, so they need no consent banner. On a phone a
 under *Settings → Website*, and `wmds_share_links` adds, removes or reorders
 them.
 
+## Price signals
+
+Three signals help a visitor spot a good offer. Each can be switched off under
+*Settings → Website → Price signals*.
+
+**Price rating.** mobile.de rates every price against the market: *very good*,
+*good*, *fair*, *increased* or *high*. The rating shows under the price on the
+card and the vehicle page, with a five-step meter, and the filter offers it as
+checkboxes. Only the three favourable ratings are shown; *increased* and *high*
+stay in the data but never on the page (`wmds_price_rating_badges` changes
+that). The label comes in the site's language like every other label, so a
+change takes effect with the next full sync.
+
+**Price reduced.** When a price goes down, the card and the vehicle page show
+the new price in red with the previous one struck through and a *Price
+reduced* badge, for 30 days (`wmds_price_reduced_days`). The struck-through
+price is the lowest price of the 30 days before the reduction, as § 11 of the
+German Price Indication Ordinance (PAngV) requires, and the vehicle page says
+so in words. It is taken from the prices this site has seen, so a reduction is
+shown only when the site watched the vehicle for the full 30 days before it:
+on a new installation, the first reductions appear after 30 days. A price that
+rises again ends the reduction at once.
+
+**Just arrived.** A vehicle that went online on mobile.de in the last seven days
+carries a *Just arrived* badge (`wmds_new_vehicle_days`).
+
+The badges come from `WMDS_Vehicle::signals()`, which `wmds_vehicle_signals`
+can extend; the rating from `price_rating()`, the struck-through price from
+`previous_price()`.
+
 ## Filtering
 
 The inventory filters itself. `[vehicle-filter]` renders one component per
@@ -80,7 +110,7 @@ field the feed fills:
 | Search box | title and description |
 | Dropdown | make, model |
 | Radio buttons | condition |
-| Checkboxes | fuel, transmission, exterior colour |
+| Checkboxes | fuel, transmission, exterior colour, price rating |
 | Range slider | price, mileage, power, first registration |
 | Sort | price, mileage, first registration, power, newest |
 
@@ -183,6 +213,7 @@ Every template is resolved through the same hierarchy, first match wins:
 | `parts/vehicle-gallery.php` | the photos on the detail page |
 | `parts/vehicle-energy.php` | consumption, emissions, CO₂ class and costs on the detail page |
 | `parts/share-buttons.php` | the share buttons on the detail page |
+| `parts/price-rating.php` | the mobile.de price rating under a price; reads `$args['vehicle']` |
 | `parts/filter-bar.php` | the filter components |
 | `parts/enquiry-form.php` | the enquiry form |
 | `parts/similar-vehicles.php` | similar vehicles at the end of the detail page |

@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class WMDS_Json_Mapper {
-	const VERSION = 2;
+	const VERSION = 3;
 
 	/** @var array<string, array> */
 	private static $features = array(
@@ -163,6 +163,7 @@ class WMDS_Json_Mapper {
 		$meta = array_merge(
 			$this->identity_meta( $ad, $class ),
 			$this->price_meta( $ad ),
+			$this->rating_meta( $ad ),
 			$this->technical_meta( $ad, $class ),
 			$this->history_meta( $ad ),
 			$this->appearance_meta( $ad, $class ),
@@ -251,6 +252,23 @@ class WMDS_Json_Mapper {
 	}
 
 	/**
+	 * @param array $ad
+	 * @return array<string, string>
+	 */
+	private function rating_meta( array $ad ) {
+		$rating = isset( $ad['priceRating'] ) && is_array( $ad['priceRating'] ) ? $ad['priceRating'] : array();
+		$key    = $this->str( $rating, 'label' );
+		$label  = $this->label( 'priceRating', $key, 'Car' );
+		$shown  = apply_filters( 'wmds_price_rating_badges', array( 'VERY_GOOD_PRICE', 'GOOD_PRICE', 'REASONABLE_PRICE' ) );
+
+		return array(
+			'priceRating'       => $label,
+			'priceRating_key'   => $key,
+			'priceRating_badge' => in_array( $key, (array) $shown, true ) ? $label : '',
+		);
+	}
+
+	/**
 	 * @param array  $ad
 	 * @param string $class
 	 * @return array<string, mixed>
@@ -290,6 +308,7 @@ class WMDS_Json_Mapper {
 		}
 
 		return array(
+			'creationDate'           => WMDS_Date::iso_day( $this->str( $ad, 'creationDate' ) ),
 			'firstRegistration'      => self::format_month( $first_reg ),
 			'firstRegistration_year' => self::year( $first_reg ),
 			'nextInspection'         => self::format_month( $this->str( $ad, 'generalInspection' ) ),

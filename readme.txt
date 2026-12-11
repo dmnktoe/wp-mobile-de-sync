@@ -4,7 +4,7 @@ Tags: mobile.de, vehicles, dealership, facetwp, contact form 7
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.0
-Stable tag: 2.8.3
+Stable tag: 2.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -114,6 +114,13 @@ Pkw-EnVKV, so the bundled German catalogue carries the statutory wording rather
 than a translation of the English source.
 
 == Changelog ==
+
+= 2.9.0 =
+* Added: price signals - the mobile.de price rating as a badge and a filter,
+  price reductions with the lowest price of the previous 30 days struck
+  through (§ 11 PAngV), and a "Just arrived" badge for new vehicles. Each can
+  be switched off under Settings - Website.
+* Changed: the first run after the update reads every vehicle once more.
 
 = 2.8.3 =
 * Fixed: a price, mileage or power limit typed with a decimal (12500,50) was

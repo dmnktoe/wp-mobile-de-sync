@@ -567,6 +567,8 @@ class WMDS_Importer {
 
 		update_post_meta( $post_id, self::META_AD_ID, $ad_id );
 
+		$mapped['meta'] = array_merge( $mapped['meta'], WMDS_Price_History::record( $post_id, $mapped['meta']['price_raw'] ) );
+
 		$hash = WMDS_Sync_Plan::content_hash( $mapped );
 		if ( (string) get_post_meta( $post_id, self::META_HASH, true ) !== $hash ) {
 			$this->write_meta( $post_id, $mapped['meta'] );

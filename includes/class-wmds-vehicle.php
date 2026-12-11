@@ -55,6 +55,78 @@ class WMDS_Vehicle {
 	}
 
 	/** @return string */
+	public function previous_price() {
+		if ( ! WMDS_Settings::flag( 'price_reduced' ) || ! $this->has( 'price' ) || ! $this->has( 'price_reference' ) ) {
+			return '';
+		}
+
+		$days = (int) apply_filters( 'wmds_price_reduced_days', 30, $this->post_id );
+		if ( ! self::within( $this->get( 'price_reduced' ), $days ) ) {
+			return '';
+		}
+
+		$currency = $this->get( 'currency', 'EUR' );
+
+		return $this->get( 'price_reference' ) . ' ' . ( 'EUR' === $currency ? '€' : $currency );
+	}
+
+	/** @return string */
+	public function price_rating() {
+		return WMDS_Settings::flag( 'price_rating' ) ? $this->get( 'priceRating_badge' ) : '';
+	}
+
+	/** @return string */
+	public function price_rating_key() {
+		return '' !== $this->price_rating() ? strtolower( str_replace( '_', '-', $this->get( 'priceRating_key' ) ) ) : '';
+	}
+
+	/** @return bool */
+	public function is_new() {
+		if ( ! WMDS_Settings::flag( 'new_badge' ) ) {
+			return false;
+		}
+
+		return self::within( $this->get( 'creationDate' ), (int) apply_filters( 'wmds_new_vehicle_days', 7, $this->post_id ) );
+	}
+
+	/** @return array<int, array{label:string,type:string}> */
+	public function signals() {
+		$signals = array();
+
+		if ( $this->is_new() ) {
+			$signals[] = array(
+				'label' => __( 'Just arrived', 'wp-mobile-de-sync' ),
+				'type'  => 'new',
+			);
+		}
+		if ( '' !== $this->previous_price() ) {
+			$signals[] = array(
+				'label' => __( 'Price reduced', 'wp-mobile-de-sync' ),
+				'type'  => 'reduced',
+			);
+		}
+
+		$signals = apply_filters( 'wmds_vehicle_signals', $signals, $this->post_id );
+
+		return is_array( $signals ) ? $signals : array();
+	}
+
+	/**
+	 * @param string $day
+	 * @param int    $days
+	 * @return bool
+	 */
+	private static function within( $day, $days ) {
+		if ( $days < 1 || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $day ) ) {
+			return false;
+		}
+
+		$age = ( strtotime( current_time( 'Y-m-d' ) . ' 00:00:00 UTC' ) - strtotime( $day . ' 00:00:00 UTC' ) ) / 86400;
+
+		return $age >= 0 && $age < $days;
+	}
+
+	/** @return string */
 	public function vat_note() {
 		if ( 'false' === $this->get( 'vatable' ) ) {
 			return __( 'VAT not reclaimable', 'wp-mobile-de-sync' );

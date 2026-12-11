@@ -3,6 +3,24 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versioning follows [Semantic Versioning](https://semver.org/).
 
+## [2.9.0] – 2026-12-11
+
+### Added
+- **Price signals.** Three things help a visitor spot a good offer, each with
+  its own switch under *Settings → Website → Price signals*:
+  - **The mobile.de price rating** (*very good*, *good*, *fair*) under the
+    price on the card and the vehicle page, and as a filter. *Increased* and
+    *high* are never shown.
+  - **Price reduced.** A lower price is shown in red with the previous one
+    struck through, for 30 days. The struck-through price is the lowest price
+    of the 30 days before the reduction, as § 11 PAngV requires, so the
+    first reductions appear once the site has watched a vehicle for 30 days.
+  - **Just arrived** on vehicles that went online in the last seven days.
+
+### Changed
+- The first run after the update reads every vehicle once more, so existing
+  vehicles get their rating and listing date.
+
 ## [2.8.3] – 2026-12-11
 
 ### Fixed
